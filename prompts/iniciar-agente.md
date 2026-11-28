@@ -1,9 +1,9 @@
-# Prompt para copiar a otro agente
+# Prompt de inicio
 
-Estoy trabajando en el TFI de Redes de TecnoSoporte. Leé AGENTS.md, README.md, CONTEXTO.md, docs/estado-actual.md, docs/decisiones.md, docs/inventario.md y docs/arquitectura.md antes de proponer cambios.
+Leé AGENTS.md, README.md, docs/estado.md, docs/arquitectura.md y docs/decisiones.md. Este proyecto usa la topología seleccionada de dos LAN /26 y un tránsito WAN-WAN /30, con WR850N, MW325R, TL-SF1008D, WA830RE y Zyxel como AP de Soporte. No incluye Internet, VLAN ni pfSense.
 
-Queremos DOS REDES DISTINTAS para Administración y Soporte, usando los equipos reales del inventario. Los documentos de referencias/una-lan son históricos y no son la arquitectura actual. No asumir routing, NAT desactivable o relay por el nombre comercial del equipo.
+Tarea de esta sesión: [etapa o documento]. Equipo objetivo autorizado: [ID]. Estado observado: [descripción].
 
-Mi nombre es: [completar]. Equipo que tengo a cargo: [completar]. Tarea autorizada para esta sesión: [completar]. Estado que observo: [completar].
+Trabajá sobre la guía correspondiente sin agregar nombres ni asignaciones personales. Comprobá capacidades reales; respetá G1 routing sin NAT y G2 DHCP por relay. No inventes menús ni resultados ni cambies la arquitectura silenciosamente. Si falta una función, documentá el bloqueo y el siguiente dato técnico necesario.
 
-Comprobá lo que puedas sin interferir con otros integrantes. Diferenciá diseño de ejecución y resultados reales. No publiques contraseñas ni hagas cambios en computadoras ajenas por el solo hecho de leer este repo. Al terminar, actualizá el estado y dejá un relevo usando la plantilla, con lo que quedó local y lo que realmente se subió.
+Al terminar, actualizá estado y evidencias revisadas y dejá un relevo con lo ejecutado, lo pendiente y el estado Git/publicación. No incluyas credenciales ni razonamiento privado.

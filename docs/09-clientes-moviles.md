@@ -1,0 +1,26 @@
+# 09 Clientes Windows y móviles
+
+## Clientes cableados
+
+1. Verificar G1/G2, DNS .10 y hora correcta. Windows Home no admite unión clásica a AD: usar Pro, Education, Enterprise u otro cliente compatible con la consigna.
+2. Renombrar equipos a PC-ADM y PC-SOP, reiniciar si se solicita.
+3. Verificar ipconfig /all: PC-ADM en .20-.49/26 con gateway .1; PC-SOP en .80-.109/26 con gateway .65. Ambos DNS .10 y sufijo tecno.test.
+4. Probar resolución del servidor, intranet y registros SRV desde ambos clientes. Confirmar que no queda un adaptador Wi-Fi conectado a otra red que esté ocultando un fallo del montaje.
+5. Desde propiedades del sistema unir a dominio tecno.test con una cuenta autorizada. Reiniciar e iniciar sesión con TECNO\adm01 o TECNO\sop01 según prueba.
+6. En AD mover los objetos de las PC a OU Equipos. Comprobar whoami, grupos y aplicación de GPO.
+7. Abrir recursos por nombre, probar permisos positivos y negativos. El mínimo de consigna es un cliente unido; el objetivo del diseño es demostrar dominio desde ambas LAN.
+
+## Dos móviles
+
+1. Conectar uno a TFI-Administracion y otro a TFI-Soporte, ambos con DHCP automático.
+2. Registrar IP/máscara/gateway/DNS y comprobar su concesión en SRV-01. Si el sistema cambia MAC privada, conservarla durante la prueba o documentar el cambio.
+3. Usar aplicación de archivos compatible con SMB 2/3. No habilitar SMB1 para compensar una aplicación antigua.
+4. Agregar SRV-01.tecno.test o .10 como destino, dominio TECNO y cuenta genérica del área. No publicar la contraseña.
+5. Probar lectura y creación/edición de archivos según la aplicación. Intentar abrir carpeta del otro grupo y registrar rechazo.
+6. Abrir intranet.tecno.test en navegador. Probar por IP solo para distinguir DNS de servicio; el uso normal debe resolver nombres.
+
+Los móviles se autentican contra SMB con credenciales de AD; no se afirma que estén unidos al dominio como Windows. El aviso «sin Internet» es esperado en este montaje aislado. Si los datos móviles o un VPN cambian el recorrido, desactivarlos temporalmente durante la prueba local y restaurar después.
+
+## Resultado esperado
+
+Clientes y móviles alcanzan los servicios internos desde ambas LAN, reciben el ámbito correcto y respetan permisos por identidad. Conectarse al SSID por sí solo no demuestra nada de lo anterior.

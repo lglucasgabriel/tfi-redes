@@ -1,15 +1,27 @@
-# Fuentes técnicas consultadas
+# Fuentes oficiales
 
-Consultar siempre la revisión de hardware y el firmware reales. Estos documentos no prueban que una función esté disponible en un equipo de proveedor o en otra revisión.
+## Académica
 
-- [MW325R — ficha oficial](https://www.mercusys.com/cac/product/wifi-router/mw325r/).
-- [MW325R V2 — manual con rutas estáticas](https://static.mercusys.com/manual/1910080033_MW325R%28EU%29_UG_REV2.0.020190409071419.pdf).
-- [Mercusys — configurar como AP](https://www.mercusys.com/cac/faq-123/).
-- [TL-WR850N V2 — manual](https://static.tp-link.com/2020/202012/20201216/1910020832_TL-WR850N%28SP%29%202.0_UG_REV2.0.0.pdf).
-- [TL-WA830RE V2 — manual](https://static.tp-link.com/res/down/doc/TL-WA830RE_V2_UG.pdf).
-- [TL-SF1008D — ficha oficial](https://www.tp-link.com/us/home-networking/8-port-switch/tl-sf1008d/).
-- [Microsoft — conmutador virtual Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines).
-- [Microsoft — instalación AD DS](https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-).
-- [Microsoft — instalación y configuración DHCP](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server).
+- [Trabajo Final Integrador 2026](../consigna/TFI-Redes-2026.pdf), fuente original provista para este proyecto. La consigna prevalece sobre ejemplos.
 
-La consigna original del TFI incluida en consigna/ es la referencia académica. Si exige algo diferente a una guía o ejemplo, adaptar el proyecto y documentar la decisión.
+## Equipos
+
+- [TL-WR850N V2, manual](https://static.tp-link.com/2020/202012/20201216/1910020832_TL-WR850N%28SP%29%202.0_UG_REV2.0.0.pdf): referencia de rutas y funciones; no garantiza disponibilidad en otra revisión/firmware.
+- [MW325R V2, manual](https://static.mercusys.com/manual/1910080033_MW325R%28EU%29_UG_REV2.0.020190409071419.pdf): referencia de interfaces y rutas. No demuestra relay ni NAT desactivable en el equipo real.
+- [TL-SF1008D, ficha](https://www.tp-link.com/us/home-networking/8-port-switch/tl-sf1008d/): switch de ocho puertos, Auto MDI/MDIX.
+- [TL-WA830RE V2, manual](https://static.tp-link.com/res/down/doc/TL-WA830RE_V2_UG.pdf): Access Point; cotejar revisión real.
+- [Zyxel, guía genérica VMG](https://download.zyxel.com/VMG3625-T50B/user_guide/VMG3625-T50B_2.pdf): contexto de la familia, **no manual del VMG5940-T20K**. No usarla como prueba de sus menús o compatibilidad.
+
+No se dispone de documentación oficial específica que confirme todas las funciones del firmware del Zyxel elegido. Registrar la interfaz real. Nunca usar un manual de otro modelo para afirmar una función ya verificada.
+
+## Servidor, routing y servicios
+
+- [Microsoft: AD sobre NAT](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/support-for-active-directory-over-nat). Microsoft indica que no probó ni da soporte a Active Directory sobre NAT. Por eso el diseño exige routing sin traducción entre sectores.
+- [Microsoft: AD DS](https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-).
+- [Microsoft: DHCP](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server).
+- [Microsoft: puertos de dominio](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts).
+- [Microsoft: conmutador Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines).
+- [Microsoft: políticas de contraseña](https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/password-policy).
+- [Cisco: DHCP relay](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/config-dhcp-relay.html), referencia conceptual/IOS para simulación, no comando aplicable al firmware doméstico.
+
+Los valores IP, nombres genéricos, pools y criterios de aceptación son decisiones del proyecto; se prueban en el montaje. No constituyen resultados observados.

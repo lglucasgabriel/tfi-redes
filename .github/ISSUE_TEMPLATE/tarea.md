@@ -1,23 +1,21 @@
 ---
-name: Tarea técnica
-about: Coordinar configuración o documentación del TFI
+name: Etapa o incidencia técnica
+about: Registrar trabajo o bloqueo sin asignaciones personales
 title: ''
 labels: ''
 assignees: ''
 ---
 
-## Objetivo
-
-## Equipo y responsable
-
-Modelo, revisión, firmware y quién puede operarlo.
+## Etapa e ID de equipo
 
 ## Estado observado
 
-## Pasos propuestos
+## Objetivo y procedimiento
 
 ## Criterio de aceptación
 
-## Evidencia y resultado real
+## Resultado real y evidencia revisada
 
-No incluir contraseñas, tokens ni datos privados.
+## Bloqueo y siguiente paso
+
+No incluir nombres ni contraseñas. No marcar aprobado un paso no ejecutado.

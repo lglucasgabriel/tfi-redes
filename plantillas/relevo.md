@@ -1,17 +1,15 @@
 # Relevo de sesión
 
-- Fecha y zona horaria:
-- Integrante:
-- Agente/herramienta usada:
-- Rama y commit:
-- Equipo, revisión y firmware:
-- Objetivo autorizado:
-- Estado anterior observado:
+- Fecha:
+- Etapa y equipo:
+- Estado anterior comprobado:
 - Acciones realmente ejecutadas:
 - Resultado y evidencia:
-- Decisiones nuevas y motivo:
-- Pendientes/bloqueos:
-- Próximo paso concreto:
-- Cambios locales/commit/push/PR:
+- Cambios de configuración confirmados:
+- Limitaciones o bloqueos:
+- Próximo paso técnico:
+- Archivos actualizados:
+- Rama/commit/PR:
+- Qué quedó local y qué se publicó:
 
-No incluir contraseñas, tokens ni razonamiento privado.
+No asignar trabajo a personas ni incluir nombres, secretos o razonamiento privado.

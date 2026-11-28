@@ -1,0 +1,40 @@
+# 14 Pruebas, evidencias y entrega
+
+Registrar resultados con plantillas/resultado.md. Estado inicial de todos los casos: pendiente. No reemplazar resultado observado por «debería funcionar».
+
+| ID | Acción | Aceptación |
+|---|---|---|
+| T01 | Revisar siete cables y puertos | Coinciden con tabla y enlace activo |
+| T02 | Relevar revisiones/firmware | Capacidades documentadas sin suposiciones |
+| T03/G1 | Tráfico .60 ↔ .120 y capturas | Bidireccional sin NAT ni puente LAN-LAN |
+| T04 | Asociar móvil a cada AP | Acceso en su LAN, seguridad y bridge correctos |
+| T05 | Reiniciar AP | Gestión, SSID y DHCP apagado persisten |
+| T06 | VM y Server | .10/26 accesible desde ambos sectores |
+| T07 | DNS A y SRV desde ambas LAN | Nombres y localización del DC correctos |
+| T08/G2 | Renovar clientes y móviles | Ámbito correcto y opciones de .10 en ambas LAN |
+| T09 | Unir e iniciar sesión en dominio | Cuenta de OU TFI2026 autentica en cliente |
+| T10 | adm01 sobre carpetas | Modifica Administración, no accede a Soporte |
+| T11 | sop01 sobre carpetas | Modifica Soporte, no accede a Administración |
+| T12 | Ambas cuentas sobre Comun | Lectura/creación/modificación permitidas |
+| T13 | Dos móviles sobre SMB | Accesos y rechazos según matriz |
+| T14 | gpresult y bloqueo | Políticas efectivas verificadas |
+| T15 | IIS desde ambos sectores y móviles | Página por IP y nombre |
+| T16 | Wireshark | Intercambios identificados y explicados |
+| T17 | Disponibilidad, contadores, eventos | Evidencia real con tiempo/interfaz/contexto |
+| T18 | Reinicio de routers y Server | Configuración persiste; servicios vuelven a operar |
+| T19 | Comparar .pkt, plano y montaje | Direcciones y funciones coherentes |
+
+## Orden de cierre
+
+1. Resolver fallos y repetir solo pruebas afectadas; no ocultar limitaciones de firmware.
+2. Completar estado y registro de cambios. Distinguir evidencia física de simulada.
+3. Preparar informe técnico con escenario, requisitos, diseño, subnetting, cableado, configuraciones, servicios, seguridad, TCP/IP, resultados, riesgos y conclusión.
+4. Insertar imágenes/capturas reales pertinentes, tablas legibles y fuentes oficiales. No hay un informe Word final vigente hasta escribirlo para este montaje y revisar su render.
+5. Exportar informe final a PDF, revisar todas las páginas y conservar fuente editable. No subir secretos, datos reales ni evidencia sin revisar.
+6. Conservar topología, .pkt revisado, PDF y evidencias necesarias. Respaldos sensibles de routers y Server se guardan fuera del repositorio.
+
+## Defensa sugerida
+
+Explicar las dos LAN y por qué el tránsito es una tercera subred sin usuarios. Mostrar una ruta de ida y vuelta, DHCP desde Soporte, resolución DNS y una sesión del dominio. Demostrar permisos permitidos/rechazados, móviles, GPO, intranet y una captura TCP/UDP.
+
+No afirmar que dos SSID crean separación ni que un ping demuestra todos los servicios. Explicar la falta de Internet, los puntos únicos de falla y el alcance de simplificar roles en una VM. Si el hardware impide G1/G2, informar esa condición y acordar la revisión del diseño antes de declarar cumplida la implementación.

@@ -1,14 +1,13 @@
-## Cambio
+## Cambio y motivo
 
-Qué cambia y por qué.
+## Etapa y equipos afectados
 
-## Estado y evidencia
+## Validación
 
-Qué se ejecutó realmente, en qué equipo y con qué resultado. Diferenciar diseño de implementación.
+- [ ] Se conserva el diseño seleccionado o se documenta una decisión explícita.
+- [ ] Se diferencian procedimiento, ejecución y resultado real.
+- [ ] No hay nombres personales, asignaciones ni secretos.
+- [ ] Enlaces y parámetros pasan scripts/verificar_documentacion.py.
+- [ ] Se actualiza estado cuando existe evidencia nueva.
 
-## Revisión
-
-- [ ] Conserva dos redes distintas o documenta una decisión explícita de cambio.
-- [ ] Actualiza estado y tareas cuando corresponde.
-- [ ] No publica secretos ni capturas sin revisar.
-- [ ] No presenta la variante histórica de una LAN como arquitectura actual.
+## Pendientes

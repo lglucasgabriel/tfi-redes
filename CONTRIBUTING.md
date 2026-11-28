@@ -1,14 +1,12 @@
-# Cómo trabajar en grupo
+# Trabajo colaborativo
 
-1. Clonar `https://github.com/lglucasgabriel/tfi-redes.git` y abrir esa carpeta en el agente/editor.
-2. Leer AGENTS.md y el estado actual antes de ejecutar cambios.
-3. Crear rama: `git switch -c codex/descripcion-tarea` o `<nombre>/<tarea>`.
-4. Coordinar quién modifica cada dispositivo. No ejecutar configuraciones concurrentes sobre el mismo equipo.
-5. Modificar la guía de su componente y registrar evidencia revisada, fecha y equipo.
-6. Actualizar estado/tareas y agregar un relevo en `sesiones/`.
-7. Revisar `git diff` y `git status`; no incluir secretos ni archivos personales.
-8. Hacer commit, push de la rama y pull request a main. No usar push forzado sobre main.
+1. Clonar el repo y leer AGENTS.md y docs/estado.md.
+2. Revisar git status y cambios remotos antes de editar. Crear rama `codex/<tarea>` o `docs/<tarea>`.
+3. Trabajar por etapa y por equipo, coordinando para que no existan dos sesiones modificando el mismo dispositivo.
+4. Mantener documentación neutral. No escribir nombres de integrantes ni asignar tareas a personas.
+5. Registrar resultados con plantillas/resultado.md. No marcar aprobado lo que solo se escribió como procedimiento.
+6. Actualizar estado y añadir relevo en sesiones/ con plantillas/relevo.md.
+7. Ejecutar `python scripts/verificar_documentacion.py` y revisar diff. Revisar secretos también en binarios: el validador no reemplaza esa inspección.
+8. Hacer commit, push de la rama y PR. No forzar main ni sobrescribir cambios ajenos.
 
-Si no tienen permisos de escritura, el propietario debe agregar sus usuarios como colaboradores. No se conocen aún las cuentas del grupo. Cada agente requiere acceso desde la cuenta y máquina de su integrante; no copiar credenciales entre agentes.
-
-Para iniciar una sesión nueva, copiar el prompt de `prompts/iniciar-agente.md`. Git sincroniza archivos, no pensamientos ni memoria en vivo. Revisar cambios remotos antes de empezar y no hacer pull sobre trabajo sin guardar sin revisar conflictos.
+La documentación no configura equipos automáticamente. Los agentes necesitan autorización para cada entorno; compartir el repo no comparte credenciales ni permisos de control remoto.

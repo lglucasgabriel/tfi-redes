@@ -1,0 +1,34 @@
+{
+  "estado": "seleccionado_pendiente_de_validacion",
+  "internet": false,
+  "nat_entre_lans": false,
+  "segmentos": {
+    "administracion": "192.168.50.0/26",
+    "soporte": "192.168.50.64/26",
+    "transito": "192.168.50.128/30"
+  },
+  "interfaces": {
+    "R-ADM-LAN": "192.168.50.1/26",
+    "R-ADM-WAN": "192.168.50.129/30",
+    "R-SOP-LAN": "192.168.50.65/26",
+    "R-SOP-WAN": "192.168.50.130/30",
+    "AP-ADM": "192.168.50.2/26",
+    "AP-SOP": "192.168.50.66/26",
+    "SRV-01": "192.168.50.10/26",
+    "HOST-01": "192.168.50.11/26",
+    "PC-ADM-TEMP": "192.168.50.60/26",
+    "PC-SOP-TEMP": "192.168.50.120/26"
+  },
+  "dhcp": {
+    "administracion": {"inicio": "192.168.50.20", "fin": "192.168.50.49", "gateway": "192.168.50.1"},
+    "soporte": {"inicio": "192.168.50.80", "fin": "192.168.50.109", "gateway": "192.168.50.65"}
+  },
+  "servidor_dhcp_dns": "192.168.50.10",
+  "relay_soporte_giaddr_esperado": "192.168.50.65",
+  "dominio": "tecno.test",
+  "netbios": "TECNO",
+  "ou": "TFI2026",
+  "cuentas_genericas": ["adm01", "adm02", "sop01", "sop02", "sop03"],
+  "grupos": ["GG_Administracion", "GG_Soporte"],
+  "cables_en_uso": 7
+}

@@ -1,9 +1,9 @@
-# Información que no se publica
+# Credenciales y evidencias
 
-No subir contraseñas, claves Wi-Fi, tokens, cookies, DSRM, exportaciones de routers sin revisar, ISO, VHD/VHDX ni capturas con datos personales o credenciales. No pegar secretos en issues, PR o chat de agentes.
+No publicar claves Wi-Fi, contraseñas de administración, DSRM, tokens, exportaciones de router con secretos, ISO ni discos de VM. Usar cuentas genéricas y datos ficticios para pruebas.
 
-Las capturas de tráfico pueden contener nombres, archivos y credenciales: conservar solo evidencia necesaria y revisada. Usar archivos y cuentas de laboratorio.
+Revisar capturas de pantalla, Packet Tracer y tráfico antes de subirlos. Un .pkt puede contener claves; un pcap puede contener archivos o datos privados. Guardar respaldos sensibles fuera de Git.
 
-El .gitignore ayuda, pero no detecta secretos dentro de documentos o binarios. Revisar cada archivo antes de agregarlo. Un repo privado tampoco sustituye esa revisión.
+No utilizar DMZ, firewall apagado o port forwarding masivo como prueba de routing de dominio. No conectar DHCP del laboratorio a redes externas. El montaje no incluye acceso desde Internet.
 
-El Packet Tracer anterior contiene configuración de Wi-Fi y no se publica hasta revisar/sanitizar sus credenciales. Si se detecta un secreto publicado, informar al propietario para revocarlo y acordar limpieza del historial; eliminar el archivo en un commit nuevo no borra el historial anterior.
+Si se publica un secreto, revocarlo y acordar limpieza de historial. Un commit que borra el archivo no elimina las versiones anteriores.

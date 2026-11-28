@@ -1,17 +1,17 @@
-# Decisiones y alternativas
+# Decisiones vigentes
 
 | ID | Decisión | Estado |
 |---|---|---|
-| D01 | Empresa TecnoSoporte con Administración y Soporte | Vigente |
-| D02 | Tres VLAN y router-on-a-stick del .pkt original | Histórica; sin hardware físico validado |
-| D03 | Una LAN /27 con dos AP | Histórica; informe generado para ella |
-| D04 | Exigencia del usuario de DOS redes distintas | Vigente; reemplaza la red plana como objetivo |
-| D05 | Routing y cableado entre esas dos redes | Pendientes de validar hardware y firmware |
-| D06 | Dominio tecno.test, cinco usuarios, dos grupos y servicios | Se mantienen como diseño; implementación no verificada |
-| D07 | Usar equipos disponibles, sin compras accesorias innecesarias | Vigente |
+| D01 | TecnoSoporte con dos áreas, Administración y Soporte | Seleccionada |
+| D02 | Dos LAN /26 y tránsito /30 entre routers físicos | Seleccionada; implementación por verificar |
+| D03 | TL-WR850N como R-ADM y MW325R como R-SOP, WAN-WAN | Seleccionada; G1 pendiente |
+| D04 | TL-SF1008D solo en Administración | Seleccionada |
+| D05 | WA830RE como AP-ADM y Zyxel como AP-SOP | Seleccionada; puente/DHCP por verificar |
+| D06 | Windows Server virtual con una NIC en Administración | Seleccionada |
+| D07 | DHCP central y relay en R-SOP, sin NAT para AD | Seleccionada; G2 pendiente |
+| D08 | Sin Internet en el diseño base | Seleccionada |
+| D09 | Sin nombres ni asignaciones personales en documentación | Obligatoria |
 
-El ejemplo de dos routers separaba Taller/Soporte, tránsito y Administración: son tres subredes. Se puede conservar el negocio sin copiar esa topología literalmente.
+El reinicio documental reemplaza las variantes anteriores. No quedan como instrucciones vigentes una red plana /27, un único router, NAT en cascada ni un router virtual. El historial Git se conserva como historial, no como guía operativa.
 
-Los manuales de ciertas versiones de MW325R y WR850N incluyen rutas estáticas. Esto es un dato documental, no una prueba de que el firmware real permita NAT desactivable, relay o comunicación apropiada para el dominio.
-
-Antes de cambiar el diseño, registrar fecha, autor, evidencia, razón, consecuencias y archivos afectados. Actualizar IP, puertos, DHCP, DNS, pruebas, .pkt e informe de manera coherente.
+Si el hardware no pasa G1/G2, registrar limitación y pedir una decisión nueva. No cambiar silenciosamente la arquitectura para conseguir un ping. Una decisión nueva debe indicar causa técnica, prueba, impacto en IP/puertos/DHCP/DNS, plan de migración y validaciones afectadas, sin asignaciones personales.

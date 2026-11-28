@@ -30,3 +30,6 @@ __pycache__/
 Thumbs.db
 ~$*
 *.log
+
+# Resultados locales sin revisión
+salidas-locales/

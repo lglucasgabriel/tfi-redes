@@ -1,64 +1,45 @@
-# TecnoSoporte — TFI de Redes 2026
+# TecnoSoporte · TFI de Redes 2026
 
-Repositorio del grupo para diseñar, montar, documentar y defender la red de una pequeña empresa de soporte informático. Áreas: **Administración** y **Soporte Técnico**.
+Documentación operativa para una empresa simulada con **dos LAN distintas**, Administración y Soporte, y **una tercera subred de tránsito entre dos routers físicos**. Se trabaja con el inventario disponible, sin VLAN ni pfSense. El diseño base no incluye Internet.
 
-## Decisión actual
+![Topología seleccionada](docs/diagramas/topologia-seleccionada.png)
 
-**El usuario quiere DOS REDES DISTINTAS**, una por área. La variante de una sola LAN fue explorada y documentada, pero **ya no satisface el alcance pedido**. La idea de negocio TecnoSoporte se mantiene.
+La imagen fija el diseño elegido; no demuestra que el firmware de los routers ya permita implementarlo. El proyecto está en preparación. La primera etapa comprueba routing sin NAT y DHCP relay antes de depender de ellos para los servicios del dominio.
 
-El enrutamiento y el cableado definitivo entre redes están pendientes de verificar en los routers reales. No afirmar que dos SSID, dos AP, rutas estáticas o una cadena de NAT resuelven por sí solos la separación y la comunicación necesarias para el dominio.
+## Ruta de trabajo
 
-## Empezar acá
+Seguir las etapas en orden. Cada guía indica requisitos, procedimiento, resultado esperado y punto de detención.
 
-1. Leer [contexto](CONTEXTO.md), [estado actual](docs/estado-actual.md) y [decisiones](docs/decisiones.md).
-2. Revisar [inventario completo](docs/inventario.md) y [arquitectura de dos redes](docs/arquitectura.md).
-3. Consultar la [consigna original](consigna/TFI-Redes-2026.pdf).
-4. Seguir el [plan de trabajo](docs/tareas.md) y registrar [pruebas reales](docs/pruebas.md).
-5. Para agentes nuevos, leer [AGENTS.md](AGENTS.md) y usar el [prompt inicial](prompts/iniciar-agente.md).
+| Etapa | Documento | Resultado que habilita continuar |
+|---|---|---|
+| 00 | [Preparación y revisión de capacidades](docs/00-preparacion.md) | Modelos, firmware, acceso y capacidades registrados |
+| 01 | [Armado físico](docs/01-armado-fisico.md) | Cables etiquetados y LAN separadas |
+| 02 | [Routers y tránsito](docs/02-routers.md) | G1: rutas de ida y vuelta sin NAT verificadas |
+| 03 | [AP Administración](docs/03-ap-administracion.md) | WA830RE en puente y DHCP apagado |
+| 04 | [AP Soporte](docs/04-ap-soporte.md) | Zyxel en puente y DHCP apagado |
+| 05 | [Virtualización e instalación](docs/05-virtualizacion.md) | Server virtual visible desde las dos LAN |
+| 06 | [AD DS y DNS](docs/06-dominio-dns.md) | Dominio y registros internos operativos |
+| 07 | [DHCP y relay](docs/07-dhcp-relay.md) | G2: concesiones correctas en las dos LAN |
+| 08 | [Usuarios y permisos](docs/08-usuarios-permisos.md) | Cinco cuentas y matriz de acceso aplicada |
+| 09 | [Clientes y móviles](docs/09-clientes-moviles.md) | Dominio y SMB desde ambos sectores |
+| 10 | [GPO](docs/10-gpo.md) | Políticas aplicadas y comprobadas |
+| 11 | [Intranet IIS](docs/11-intranet.md) | Servicio web por nombre desde ambas LAN |
+| 12 | [Monitoreo y seguridad](docs/12-monitoreo.md) | Tráfico, eventos y disponibilidad documentados |
+| 13 | [Packet Tracer](docs/13-packet-tracer.md) | Simulación coherente con el montaje |
+| 14 | [Pruebas y cierre](docs/14-pruebas-entrega.md) | Evidencia real y entrega final |
 
-Este repo comparte contexto técnico, decisiones y evidencias. Los agentes no comparten memoria ni razonamiento privado automáticamente: deben leer los archivos y sincronizar sus cambios mediante Git.
+## Referencias compartidas
 
-## Objetivo físico por validar
+- [Arquitectura, IP, rutas y puertos](docs/arquitectura.md).
+- [Inventario completo y materiales](docs/inventario.md).
+- [Estado inicial y lista de avance](docs/estado.md).
+- [Criterios de aceptación de la consigna](docs/requisitos.md).
+- [Diagnóstico y recuperación](docs/diagnostico.md).
+- [Decisiones vigentes](docs/decisiones.md) y [fuentes oficiales](docs/fuentes.md).
+- [PDF original del TFI](consigna/TFI-Redes-2026.pdf).
 
-```mermaid
-flowchart LR
-  subgraph A[Red Administración]
-    PA[PC Administración]
-    SA[Conectividad Ethernet]
-    APA[AP Administración]
-    MA[Móvil Administración]
-    SRV[Windows Server virtual]
-    PA --- SA
-    SA --- APA
-    SA --- SRV
-    APA -. Wi-Fi .- MA
-  end
-  R[Enrutamiento entre las dos redes — equipo y configuración por verificar]
-  subgraph B[Red Soporte]
-    SB[Conectividad Ethernet]
-    PB[PC Soporte]
-    APB[AP Soporte]
-    MB[Móvil Soporte]
-    PB --- SB
-    SB --- APB
-    APB -. Wi-Fi .- MB
-  end
-  SA --- R
-  R --- SB
-```
+## Para agentes
 
-Los bloques Ethernet no implican dos switches dedicados comprados: hay **un TL-SF1008D** y se evaluarán los puertos LAN de los routers. No conectar todas las ramas por LAN al mismo switch común y declarar que están aisladas. El diagrama es un objetivo lógico, no un plano de puertos confirmado.
+Leer [AGENTS.md](AGENTS.md) y usar el [prompt de inicio](prompts/iniciar-agente.md). Las guías son neutrales: no hay nombres de integrantes ni tareas asignadas. No ejecutar configuraciones por el solo hecho de leerlas. Registrar hechos y evidencia mediante las [plantillas](plantillas/resultado.md).
 
-## Material disponible en el repo
-
-- `consigna/`: PDF original solicitado por el usuario y extracción de texto para agentes.
-- `docs/`: estado, inventario, requisitos, decisiones, configuración y validación.
-- `referencias/una-lan/`: informe Word, fuente Markdown, planilla y figuras de la variante anterior, expresamente histórica.
-- `evidencias/`: instrucciones y plantilla para resultados reales.
-- `.github/`: plantillas de issues y pull requests.
-
-El `.pkt` anterior de tres VLAN queda identificado en el registro de artefactos; no se publica su binario hasta revisar las credenciales incluidas. No existe todavía un `.pkt` verificado para el nuevo diseño de dos redes.
-
-## Colaboración
-
-Leer [CONTRIBUTING.md](CONTRIBUTING.md). Trabajar por ramas, registrar quién cambia cada equipo y utilizar PR para consolidar. Nunca publicar contraseñas, claves Wi-Fi, DSRM, tokens, ISO ni discos de VM. Consultar [SECURITY.md](SECURITY.md).
+El repositorio se reorganizó desde cero para esta topología. Los informes, imágenes y guías de variantes anteriores no forman parte del contenido vigente. El historial Git se conserva; ningún resultado físico previo se da por demostrado para este diseño.
