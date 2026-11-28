@@ -1,0 +1,32 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*secret*
+*credential*
+*.key
+*.pfx
+*.p12
+
+# Máquinas virtuales e instaladores
+*.iso
+*.vhd
+*.vhdx
+*.avhdx
+*.vmdk
+*.vdi
+*.vmcx
+*.vmrs
+
+# Capturas crudas: revisar antes de publicar una evidencia de tráfico
+*.pcap
+*.pcapng
+
+# Herramientas y temporales
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+~$*
+*.log

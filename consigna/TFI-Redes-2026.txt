@@ -1,0 +1,93 @@
+PAGINA 1
+TRABAJO FINAL INTEGRADOR 2026 
+Redes de Información/Redes de Datos 
+ 
+1. Fundamentación 
+El presente Trabajo Final Integrador (TFI) tiene como objetivo diseñ ar, implement ar, 
+documentar y defender el Desarrollo de una infraestructura de red moderna, integrando 
+servicios de red, conectividad cableada e inalámbrica, administración centralizada y 
+monitoreo. 
+2. Objetivo General 
+Diseñar e implementar una infraestructura de red funcional y segura basada en el modelo 
+TCP/IP, integrando servicios de red, dominio Windows Server, conectividad inalámbrica y 
+herramientas de monitoreo y administración. 
+3. Escenario Propuesto 
+El grupo deberá simular la infraestructura de una pequeña o mediana organización con al 
+menos dos áreas funcionales (por ejemplo: Administración y Soporte Técnico), 
+contemplando usuarios, políticas de acceso y recursos compartidos. 
+4. Requisitos Técnicos Obligatorios 
+4.1 Diseño de Red 
+• Diseñar un esquema lógico y físico de la red. 
+• Presentar topología utilizando Packet Tracer. 
+• Incluir direccionamiento IP, dispositivos y segmentación propuesta. 
+• Justificar las decisiones de diseño adoptadas. 
+4.2 Direccionamiento IP y Segmentación 
+• Implementar direccionamiento IPv4 privado. 
+• Aplicar subnetting acorde a la cantidad de dispositivos. 
+• Configurar DHCP para asignación automática. 
+• Reservar direcciones IP para servidores y dispositivos críticos. 
+• Documentar tabla de direccionamiento. 
+PAGINA 2
+4.3 Infraestructura Cableada 
+• Utilizar al menos un switch. 
+• Conectar todos los equipos principales mediante cableado. 
+• Documentar puertos y conexiones utilizadas. 
+4.4 Infraestructura Wireless 
+• Configurar al menos dos Access Points. 
+• Configurar según diseño como AP, Bridge o Repetidor. 
+• Implementar seguridad WPA2 o WPA3. 
+• Integrar al menos dos dispositivos móviles. 
+4.5 Windows Server y Active Directory 
+• Implementar un servidor Windows Server en entorno virtual. 
+• Instalar y configurar Active Directory. 
+• Integrar al dominio al menos un equipo físico o virtual. 
+• Crear la OU denominada TFI2026. 
+• Crear cinco usuarios y dos grupos de seguridad. 
+• Asignar permisos diferenciados sobre recursos compartidos. 
+• Implementar políticas básicas de seguridad mediante GPO. 
+4.6 Servicios de Red 
+• Implementar DHCP. 
+• Configurar carpetas compartidas. 
+• Implementar un servicio adicional a elección: FTP, Web, Syslog, VPN, NAS o similar. 
+4.7 Monitoreo y Seguridad 
+• Implementar una herramienta de monitoreo o análisis de tráfico. 
+• Capturar tráfico utilizando Wireshark o similar. 
+• Implementar herramientas de monitoreo y análisis de red que permitan visualizar 
+tráfico, disponibilidad, eventos y comportamiento de la infraestructura.  Identificar 
+posibles riesgos y proponer mejoras de seguridad. Ej. PRTG Network Monitor 
+5. Requisitos Conceptuales 
+• Explicar la aplicación práctica del modelo TCP/IP dentro de la infraestructura 
+implementada. 
+• Relacionar protocolos y servicios utilizados con cada capa del modelo. 
+• Explicar diferencias entre TCP y UDP mediante ejemplos reales. 
+• Analizar ventajas y limitaciones del diseño propuesto. 
+PAGINA 3
+6. Documentación Técnica 
+• Capturas de pantalla de configuraciones relevantes. 
+• Comandos utilizados y explicación funcional. 
+• Diagramas de red actualizados. 
+• Tabla de direccionamiento IP. 
+• Usuarios, grupos y permisos configurados. 
+• Resultados de pruebas y validaciones. 
+• Conclusiones técnicas del proyecto. 
+7. Validaciones Obligatorias 
+• Prueba de conectividad entre todos los dispositivos. 
+• Acceso exitoso al dominio desde clientes. 
+• Acceso a recursos compartidos desde dispositivos móviles. 
+• Pruebas de funcionamiento de AP, router o Bridge. 
+• Validación de permisos y grupos. 
+• Evidencia de monitoreo y captura de tráfico. 
+8. Entregables 
+1. Informe técnico completo en formato PDF. 
+2. Diagrama de red. 
+3. Presentación oral y defensa técnica. 
+9. Criterios de Evaluación 
+Criterio Descripción 
+Diseño de Red Calidad técnica y coherencia del diseño implementado. 
+Implementación Técnica Correcta configuración de servicios y conectividad. 
+Documentación Claridad, orden y calidad de la documentación. 
+Seguridad y Monitoreo Implementación de controles y análisis de tráfico. 
+Defensa Oral Capacidad de explicar y defender técnicamente el 
+proyecto. 
+ 
+ 
