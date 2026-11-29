@@ -1,3 +1,6 @@
 # Relevos técnicos
 
 Guardar relevos por fecha y etapa usando plantillas/relevo.md. No hay asignaciones personales. Cada entrada distingue cambios reales de procedimientos escritos y enlaza evidencia cuando existe.
+
+- [Migración inicial](2026-11-29-migracion-r01.md).
+- [Continuación: routing sin NAT y reinicio](2026-11-29-routing-verificado.md), estado posterior a la migración.

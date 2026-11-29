@@ -33,3 +33,13 @@ Conservar privadamente respaldo de router/AP, credenciales administrativas y doc
 Respaldar archivos del laboratorio fuera de la VM. Para AD, planificar respaldo compatible de estado del sistema; copiar carpetas no restaura el dominio. Un checkpoint no sustituye respaldo ni se acumula sin revisar espacio.
 
 Si un firmware impide routing sin NAT o relay, registrar bloqueo técnico y detener la etapa dependiente. El informe debe explicar la limitación y la decisión necesaria; no presentar un montaje parcial como cumplimiento completo.
+
+## Incidentes resueltos el 29/11/2026
+
+- Find-NetRoute en ADM elegía Wi-Fi doméstico aunque el destino fuera Soporte; desconectarlo dejó Ethernet .60 vía .1. ping -S por sí solo no sustituye comprobar ruta.
+- SOP perdió asociación Wi-Fi y no tenía IPv4: ping -S .120 daba Error general. Reiniciar PC y reconectar TFI-Soporte recuperó el control local.
+- Con rutas correctas, ADM→SOP no llegaba con SPI IPv4 activo. Desactivarlo de forma autorizada en R-01 permitió ping bidireccional; Windows Firewall quedó activo. No extrapolar a otros dispositivos ni desactivar seguridad sin diagnóstico.
+- Tras reiniciar R-01, SOP había quedado en Wi-Fi doméstico: ADM recibía Destination host unreachable desde .1. Corregir SSID devolvió 4/4 en ambos sentidos. Los errores ICMP recibidos no son respuestas exitosas del destino.
+- Pktmon captura el mismo paquete en varios componentes: comparar id/secuencia y sentido; no sumar duplicados. Una captura vacía o un filtro sin coincidencias exige control local y revisión de interfaz/filtros.
+
+Comandos nativos y reglas para equipos nuevos: [incorporación](incorporar-dispositivos.md).

@@ -1,5 +1,7 @@
 # 09 Clientes Windows y móviles
 
+Antes de DHCP/AD, seguir [incorporación de dispositivos](incorporar-dispositivos.md): conexión por sector, IP manual única, rutas y reglas ICMP. Los rangos automáticos siguientes son futuros, no el estado actual.
+
 ## Clientes cableados
 
 1. Verificar G1/G2, DNS .10 y hora correcta. Windows Home no admite unión clásica a AD: usar Pro, Education, Enterprise u otro cliente compatible con la consigna.

@@ -9,7 +9,7 @@
 | VMG5940-T20K | 1 | Reserva; 2.00(ABMS.1)b1; panel limitado, sin configurar como AP |
 | Belkin F7D5301 v1 | 1 | Reserva desconectada |
 | Huawei SmartAX MT882 | 1 | Reserva fuera del montaje |
-| PC-ADM / PC-SOP | 2 para pruebas | ADM Ethernet, SOP Wi-Fi; identidades e ipconfig de ambas pendientes de cierre |
+| PC-ADM / PC-SOP | 2 para pruebas | Dos equipos distintos confirmados; ADM Ethernet .60, SOP Wi-Fi .120; pruebas y capturas bidireccionales |
 | Adaptador ASIX USB–Gigabit Ethernet | 1 observado | Ethernet de la PC usada para configuración y pruebas ADM |
 | HOST-01 y VM SRV-01 | Previstos | Hardware, edición Windows, recursos e instalación por confirmar |
 | Móviles | 2 previstos | Validaciones de DHCP/SMB aún pendientes |
