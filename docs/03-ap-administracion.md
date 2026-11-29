@@ -1,30 +1,23 @@
-# 03 AP Administración — TL-WA830RE
+# 03 AP-ADM — WA830RE V2
 
-## Parámetros
+Firmware observado: 3.14.8 Build 140901 Rel.58502n. Preparado aislado por Ethernet, con respaldo privado previo. Acceso original 192.168.0.254; PC temporal .0.10/24 sin gateway/DNS. tplinkrepeater.net no sustituyó la necesidad de IP compatible.
 
-| Campo | Valor |
+## Aplicado y comprobación
+
+| Ajuste | Valor |
 |---|---|
-| Identificador | AP-ADM |
-| IP fija | 192.168.50.2 |
-| Máscara | 255.255.255.192 |
-| Gateway de gestión | 192.168.50.1, si admite configurarlo |
-| DNS de gestión | .10 cuando esté operativo, si existe ese campo |
+| Operation Mode | Access Point, antes Range Extender |
+| IP estática / máscara | 192.168.50.2 / 255.255.255.192 |
+| Gateway de gestión configurado | 192.168.50.1 |
 | SSID | TFI-Administracion |
-| Seguridad | WPA2 Personal / WPA2-PSK, AES |
-| DHCP propio | Desactivado explícitamente, no Auto |
-| Canal/ancho inicial 2.4 GHz | 1 / 20 MHz |
+| Canal / ancho | 1 / 20 MHz |
+| Modo | 11bgn mixed |
+| Seguridad | WPA2-PSK, AES; clave privada, configuración confirmada por operador |
+| WPS | Desactivado, confirmado por operador |
+| DHCP | Disable, confirmado por operador tras reinicio |
 
-## Procedimiento
+Tras cambio IP y reinicio, PC aún estaba en .0.10: el panel .50.2 no respondía. Al cambiar Ethernet a .50.60/26 sin gateway/DNS se recuperó. Captura posterior al reinicio confirma AP, .2/26, SSID, canal 1 y 20 MHz. Wireless Rate mostró 130 Mbps; no exigir 300 Mbps ni confundir tasa radio con rendimiento real.
 
-1. Desconectar el equipo del montaje. Conectar una PC directamente por Ethernet y desactivar temporalmente la conexión Wi-Fi de esa PC para evitar otro camino.
-2. Identificar revisión y dirección de acceso de etiqueta/manual. El equipo puede no ofrecer DHCP al estar aislado; usar una IP temporal de la subred de gestión actual si hace falta. No asumir la misma IP inicial para todas las revisiones.
-3. Acceder con credenciales privadas. Seleccionar modo **Access Point**, guardar y esperar reinicio. No elegir Range Extender.
-4. Configurar SSID, WPA2/AES y clave privada de al menos doce caracteres. Apagar WPS/QSS. Ajustar país/región al lugar real si ofrece esa opción.
-5. Desactivar DHCP propio y fijar IP .2/26. Guardar; se perderá la sesión al cambiar de subred.
-6. Poner la PC de configuración en .60/26 y abrir http://192.168.50.2. Si no admite /26 o no deja fijar IP, registrar la limitación antes de conectarlo.
-7. Apagar aislamiento de clientes o red de invitados si bloquean el acceso autorizado a los servicios internos. El control de recursos se implementa en servidor y reglas de red.
-8. Conectar Ethernet al switch puerto 3. Solo un uplink, sin repetición Wi-Fi entre áreas.
-9. Conectar móvil a TFI-Administracion. Antes de DHCP operativo puede probarse una IP manual libre del sector; no registrar eso como prueba DHCP.
-10. Reiniciar AP y comprobar IP, seguridad y persistencia. Registrar evidencia sin clave visible.
+El equipo volvió a encender luces tras revisar alimentación; no se estableció una avería. PC en switch ADM con .120 no accedía al panel; al pasar a .60 se recuperó. Ping ADM → .2: 4/4, <1 ms, TTL 64.
 
-Los canales son valores iniciales, no un estudio de cobertura. Ajustar si hay interferencia y anotar el cambio. Pasar PC y móvil a automático al activar DHCP.
+Uplink Ethernet al switch ADM; no a Soporte. Falta asociación/seguridad de cliente ADM y validaciones integradas DHCP/servicios. La preparación y persistencia de parámetros no equivalen a G1/G2.

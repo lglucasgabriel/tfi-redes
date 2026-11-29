@@ -1,9 +1,5 @@
-# Prompt de inicio
+# Inicio de sesión
 
-Leé AGENTS.md, README.md, docs/estado.md, docs/arquitectura.md y docs/decisiones.md. Este proyecto usa la topología seleccionada de dos LAN /26 y un tránsito WAN-WAN /30, con WR850N, MW325R, TL-SF1008D, WA830RE y Zyxel como AP de Soporte. No incluye Internet, VLAN ni pfSense.
+Leer AGENTS.md, README.md, docs/estado.md, docs/arquitectura.md, docs/decisiones.md y sesiones/2026-11-29-migracion-r01.md. Prueba actual: WR850N R-01 WAN ADM / LAN SOP, WA830RE AP-ADM y MW325R AP-SOP. Un switch externo ADM, sin tránsito ni Internet.
 
-Tarea de esta sesión: [etapa o documento]. Equipo objetivo autorizado: [ID]. Estado observado: [descripción].
-
-Trabajá sobre la guía correspondiente sin agregar nombres ni asignaciones personales. Comprobá capacidades reales; respetá G1 routing sin NAT y G2 DHCP por relay. No inventes menús ni resultados ni cambies la arquitectura silenciosamente. Si falta una función, documentá el bloqueo y el siguiente dato técnico necesario.
-
-Al terminar, actualizá estado y evidencias revisadas y dejá un relevo con lo ejecutado, lo pendiente y el estado Git/publicación. No incluyas credenciales ni razonamiento privado.
+Retomar primero identidades/ipconfig de ambas PC y ping SOP→ADM tras regla ICMP, sin apagar SPI/firewall. G1/G2 pendientes, gateway WAN .10 provisional abierto. No volver a configurar automáticamente la variante histórica ni afirmar servicios instalados sin evidencia. Equipo y cambio concreto requieren autorización; publicación documental no es aprobación técnica final. Registrar hechos y evidencia anonimizada, sin cuentas personales ni credenciales.

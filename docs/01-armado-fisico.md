@@ -1,37 +1,16 @@
-# 01 Armado físico
+# 01 Armado físico actual
 
-## Antes de conectar
+Prueba controlada, sin Internet. Configurar AP aislados antes de unirlos. Los resultados siguen en [estado](estado.md).
 
-Revisar preparación, inventario y tabla IP. Configurar IP/DHCP de los AP aislados antes de unirlos a las LAN, para no introducir servidores DHCP ajenos. Dejar el tránsito C05 desconectado hasta preparar los dos routers.
+| Cable de prueba | Conexión | Observación |
+|---|---|---|
+| P01 | PC-ADM Ethernet → SW-ADM puerto 1 | PC .60/26 |
+| P02 | AP-ADM Ethernet → SW-ADM puerto 2 | WA830RE .2/26 |
+| P03 | SW-ADM puerto 3 → WAN R-01 | WAN .1/26; no LAN amarillo |
+| P04 | LAN 2 R-01 → LAN 1 AP-SOP | Mercusys .66/26; LAN 1 de R-01 también puede usarse si libre |
 
-## Administración
+PC-SOP → Wi-Fi TFI-Soporte → AP-SOP. Son cuatro cables para esta variante; relevar números finales y longitudes, no confundir esta numeración con la histórica. HOST-01 futuro va al switch ADM; un cliente SOP cableado va a un LAN libre del WR850N.
 
-1. Colocar SW-ADM, R-ADM y HOST-01 en la mesa del sector, con ventilación y fuentes identificadas.
-2. Conectar PC-ADM a puerto 1 del switch con C01.
-3. Conectar HOST-01 a puerto 2 con C02.
-4. Una vez configurado AP-ADM, conectar su Ethernet al puerto 3 con C03.
-5. Conectar LAN 1 de R-ADM al puerto 4 con C04. No usar su WAN para este cable.
+**Prohibido unir el switch ADM a un LAN amarillo de R-01:** puentearía los sectores. WAN Mercusys vacía; Zyxel, Belkin y Huawei desconectados. No hay enlace WAN-WAN. Ver [esquema](diagramas/topologia-r01.svg).
 
-## Soporte
-
-6. Conectar PC-SOP a LAN 1 de R-SOP con C06.
-7. Una vez configurado AP-SOP, conectar LAN 1 del Zyxel a LAN 2 de R-SOP con C07.
-8. Dejar WAN y DSL del Zyxel vacíos. Su función es AP, no módem ni router entre redes.
-
-## Tránsito
-
-9. Tras asignar .129/30 y .130/30 a las WAN y preparar rutas/reglas, unir WAN de R-ADM a WAN de R-SOP con C05.
-10. Verificar indicadores de enlace y negociación. Si no hay enlace, comprobar cable/Auto MDI-X; no cambiar rutas para corregir una falla física.
-11. No agregar cable entre LAN de los routers, switches o AP de distintos sectores. Eso uniría los bridges y anularía la separación física prevista.
-12. Etiquetar los dos extremos de cada cable y fotografiar el montaje sin claves visibles.
-
-## Plano esquemático
-
-```text
-PC-ADM ── SW-ADM ── LAN R-ADM WAN ── WAN R-SOP LAN1 ── PC-SOP
-            │                                      LAN2 ── LAN AP-SOP
-            ├── HOST-01 → VM SRV-01                            ⋮ Wi-Fi
-            └── AP-ADM → Wi-Fi → móvil ADM                  móvil SOP
-```
-
-El plano no fija medidas arquitectónicas ni longitudes. Confirmar siete cables reales y anotar los puertos si la serigrafía difiere. Sin Internet en esta fase; no conectar al proveedor.
+Durante gestión se mantuvo Wi-Fi doméstico para chatear y Ethernet manual sin gateway/DNS. Para pruebas entre LAN, desconectar redes ajenas y VPN en ambos hosts y documentar interfaces. No crear Internet Connection Sharing ni puentes Windows. La red doméstica y Zyxel coincidieron en 192.168.1.0/24 durante preparación; eso requirió Wi-Fi temporalmente apagado para identificar el equipo correcto.

@@ -1,10 +1,12 @@
 # TecnoSoporte · TFI de Redes 2026
 
-Documentación operativa para una empresa simulada con **dos LAN distintas**, Administración y Soporte, y **una tercera subred de tránsito entre dos routers físicos**. Se trabaja con el inventario disponible, sin VLAN ni pfSense. El diseño base no incluye Internet.
+Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D único switch externo en ADM. Sin Internet, VLAN ni pfSense. **G1/G2 siguen pendientes y gateway WAN .10 es provisional, no solución final.**
 
-![Topología seleccionada](docs/diagramas/topologia-seleccionada.png)
+![Topología experimental actual](docs/diagramas/topologia-r01.svg)
 
-La imagen fija el diseño elegido; no demuestra que el firmware de los routers ya permita implementarlo. El proyecto está en preparación. La primera etapa comprueba routing sin NAT y DHCP relay antes de depender de ellos para los servicios del dominio.
+Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–29/11/2026 y no declara validación final. Server y servicios siguen previstos.
+
+La [imagen WAN-WAN anterior](docs/diagramas/topologia-seleccionada.png) y el [registro previo](docs/historial-router-dos-lan-transito.md) se conservan como historia, no instrucciones de montaje actual.
 
 ## Ruta de trabajo
 
@@ -14,9 +16,9 @@ Seguir las etapas en orden. Cada guía indica requisitos, procedimiento, resulta
 |---|---|---|
 | 00 | [Preparación y revisión de capacidades](docs/00-preparacion.md) | Modelos, firmware, acceso y capacidades registrados |
 | 01 | [Armado físico](docs/01-armado-fisico.md) | Cables etiquetados y LAN separadas |
-| 02 | [Routers y tránsito](docs/02-routers.md) | G1: rutas de ida y vuelta sin NAT verificadas |
+| 02 | [R-01 y prueba de routing](docs/02-routers.md) | G1: rutas de ida y vuelta sin NAT verificadas |
 | 03 | [AP Administración](docs/03-ap-administracion.md) | WA830RE en puente y DHCP apagado |
-| 04 | [AP Soporte](docs/04-ap-soporte.md) | Zyxel en puente y DHCP apagado |
+| 04 | [AP Soporte](docs/04-ap-soporte.md) | MW325R por LAN/Wi-Fi y DHCP apagado |
 | 05 | [Virtualización e instalación](docs/05-virtualizacion.md) | Server virtual visible desde las dos LAN |
 | 06 | [AD DS y DNS](docs/06-dominio-dns.md) | Dominio y registros internos operativos |
 | 07 | [DHCP y relay](docs/07-dhcp-relay.md) | G2: concesiones correctas en las dos LAN |

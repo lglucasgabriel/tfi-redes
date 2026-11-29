@@ -1,17 +1,17 @@
-# Decisiones vigentes
+# Decisiones y transición experimental
 
-| ID | Decisión | Estado |
+| ID | Decisión | Estado / motivo |
 |---|---|---|
-| D01 | TecnoSoporte con dos áreas, Administración y Soporte | Seleccionada |
-| D02 | Dos LAN /26 y tránsito /30 entre routers físicos | Seleccionada; implementación por verificar |
-| D03 | TL-WR850N como R-ADM y MW325R como R-SOP, WAN-WAN | Seleccionada; G1 pendiente |
-| D04 | TL-SF1008D solo en Administración | Seleccionada |
-| D05 | WA830RE como AP-ADM y Zyxel como AP-SOP | Seleccionada; puente/DHCP por verificar |
-| D06 | Windows Server virtual con una NIC en Administración | Seleccionada |
-| D07 | DHCP central y relay en R-SOP, sin NAT para AD | Seleccionada; G2 pendiente |
-| D08 | Sin Internet en el diseño base | Seleccionada |
-| D09 | Sin nombres ni asignaciones personales en documentación | Obligatoria |
+| D01 | Dos áreas Administración y Soporte | Conservada |
+| D02 | Dos LAN /26; retirar tránsito /30 de la prueba | Cambio autorizado para simplificar a un solo router; aceptación final pendiente |
+| D03 | WR850N como R-01, WAN ADM / LAN SOP | En implementación experimental, G1 pendiente |
+| D04 | TL-SF1008D único switch externo, ADM | Conservada; switch interno WR850N para SOP |
+| D05 | WA830RE AP-ADM; MW325R AP-SOP | Cambio autorizado tras acceso limitado a Zyxel; Zyxel reserva |
+| D06 | SRV-01 virtual, una NIC ADM | Previsto; sin instalación confirmada |
+| D07 | DHCP central .10, relay R-01 LAN .65 | Menú disponible; G2 pendiente |
+| D08 | Sin Internet/NAT entre LAN/VLAN/pfSense | Objetivo conservado; ausencia NAT por captura pendiente |
+| D09 | Documentación neutral y sin secretos | Obligatoria |
+| D10 | Gateway WAN .10 para aceptar formulario | Provisional observado, no configuración final aprobada; Server no enruta |
+| D11 | Publicar avance aun sin cierre G1 | Solicitado expresamente al cerrar sesión; no sustituye evidencia |
 
-El reinicio documental reemplaza las variantes anteriores. No quedan como instrucciones vigentes una red plana /27, un único router, NAT en cascada ni un router virtual. El historial Git se conserva como historial, no como guía operativa.
-
-Si el hardware no pasa G1/G2, registrar limitación y pedir una decisión nueva. No cambiar silenciosamente la arquitectura para conseguir un ping. Una decisión nueva debe indicar causa técnica, prueba, impacto en IP/puertos/DHCP/DNS, plan de migración y validaciones afectadas, sin asignaciones personales.
+La configuración anterior se conserva en [histórico](historial-router-dos-lan-transito.md) y config/plan-red-anterior.json. No ejecutar esa variante ni presentar la nueva como validada. El impacto incluye roles, puertos, tabla IP, diagrama, instrucciones, simulación, cantidad de cables y validador. Migración y recuperación en [relevo](../sesiones/2026-11-29-migracion-r01.md). Respaldos privados de R-01/WA830RE informados; reset Mercusys informado por operador. No restaurar respaldos ni reiniciar a fábrica sin autorización.

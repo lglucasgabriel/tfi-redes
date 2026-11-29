@@ -1,47 +1,45 @@
-# Arquitectura y parámetros comunes
+# Arquitectura en implementación experimental — R-01
 
-## Segmentos
+Actualizado: 29/11/2026. Dos LAN, un router físico y dos AP. **G1 y G2 pendientes**. La migración fue autorizada como prueba controlada; el diseño anterior se conserva en Git y en [el registro histórico](historial-router-dos-lan-transito.md). No se declara infraestructura final validada.
 
-| Segmento | Red | Máscara | Hosts útiles | Broadcast |
-|---|---|---|---|---|
-| Administración | 192.168.50.0/26 | 255.255.255.192 | .1 a .62 | .63 |
-| Soporte | 192.168.50.64/26 | 255.255.255.192 | .65 a .126 | .127 |
-| Tránsito | 192.168.50.128/30 | 255.255.255.252 | .129 y .130 | .131 |
+## Topología y roles
 
-Son dos LAN de usuarios y una subred adicional de tránsito. /26 deja seis bits de host: 64 direcciones, 62 útiles. /30 deja dos bits: cuatro direcciones, dos útiles. Las redes no se solapan y pertenecen al bloque privado 192.168.50.0/24.
+```text
+PC-ADM (.60, Ethernet) ── SW-ADM TL-SF1008D ── WAN R-01 (.1/26)
+                           │                        │ routing sin NAT por verificar
+                           ├── AP-ADM WA830RE (.2)  LAN R-01 (.65/26)
+                           │      └── Wi-Fi ADM        │
+                           └── HOST-01 (.11, previsto) └── LAN AP-SOP MW325R (.66)
+                                  └── VM SRV-01 (.10)        └── Wi-Fi PC-SOP (.120)
+```
 
-## Interfaces y direcciones
+R-01 es el TL-WR850N. Su WAN sirve a Administración, no a un proveedor. Su switch LAN integrado sirve a Soporte. El único switch externo es el TL-SF1008D. El MW325R funciona como AP mediante puente LAN/Wi-Fi y DHCP apagado; su WAN queda vacía. Zyxel, Belkin y MT882 quedan fuera del montaje activo. No hay Internet, VLAN, pfSense ni tránsito /30 en esta prueba.
 
-| Equipo/interfaz | Dirección | Gateway / siguiente salto |
+## Direccionamiento
+
+| Elemento | IP/prefijo | Gateway / estado |
 |---|---|---|
-| R-ADM TL-WR850N LAN | 192.168.50.1/26 | Ruta a Soporte por .130 |
-| R-ADM WAN | 192.168.50.129/30 | Sin default de Internet |
-| R-SOP MW325R LAN | 192.168.50.65/26 | Ruta a Administración por .129 |
-| R-SOP WAN | 192.168.50.130/30 | Sin default de Internet |
-| AP-ADM WA830RE | 192.168.50.2/26 | .1 si admite gateway de gestión |
-| AP-SOP Zyxel | 192.168.50.66/26 | .65 si admite gateway de gestión |
-| SRV-01 VM | 192.168.50.10/26 | .1; DNS propio .10 |
-| HOST-01 | 192.168.50.11/26 | .1; DNS .10 cuando esté instalado |
-| PC-ADM temporal de montaje | 192.168.50.60/26 | .1 |
-| PC-SOP temporal de montaje | 192.168.50.120/26 | .65 |
-| Clientes Administración | .20 a .49 | DHCP, gateway .1, DNS .10 |
-| Clientes Soporte | .80 a .109 | DHCP, gateway .65, DNS .10 |
+| Administración | 192.168.50.0/26 | Máscara 255.255.255.192; hosts .1–.62; broadcast .63 |
+| Soporte | 192.168.50.64/26 | Máscara 255.255.255.192; hosts .65–.126; broadcast .127 |
+| R-01 WAN | 192.168.50.1/26 | Gateway WAN .10 provisional; ver advertencia inferior |
+| R-01 LAN | 192.168.50.65/26 | Gateway de Soporte |
+| AP-ADM WA830RE | 192.168.50.2/26 | Gestión; gateway .1 configurado durante preparación |
+| AP-SOP MW325R | 192.168.50.66/26 | LAN Manual; no hace routing para clientes |
+| PC-ADM de prueba | 192.168.50.60/26 | .1; DNS .10, aún sin servicio confirmado |
+| PC-SOP de prueba | 192.168.50.120/26 | .65; DNS .10; Wi-Fi TFI-Soporte |
+| SRV-01, previsto | 192.168.50.10/26 | .1; DNS propio .10 al instalar el servicio |
+| HOST-01, previsto | 192.168.50.11/26 | .1; DNS .10 cuando esté operativo |
+| DHCP ADM, previsto | .20–.49/26 | Gateway .1, DNS .10 |
+| DHCP SOP, previsto | .80–.109/26 | Gateway .65, DNS .10 |
 
-Las IP temporales .60 y .120 están fuera de los pools. Pasar los clientes a DHCP solo cuando estén activos los ámbitos y relay. No asignar .129/.130 a clientes ni crear un ámbito DHCP para el tránsito.
+Cada /26 ofrece 62 hosts; las redes no se solapan. .60 y .120 quedan fuera de los pools. .129/.130 pertenecen al diseño histórico y no se usan en el montaje actual. Las dos redes deben aparecer directamente conectadas: no necesitan rutas estáticas entre sí.
 
-## Rutas estáticas obligatorias
+## Limitación abierta: gateway WAN
 
-| Router | Destino | Máscara | Next hop | Interfaz |
-|---|---|---|---|---|
-| R-ADM | 192.168.50.64 | 255.255.255.192 | 192.168.50.130 | WAN/tránsito |
-| R-SOP | 192.168.50.0 | 255.255.255.192 | 192.168.50.129 | WAN/tránsito |
+El formulario rechazó 0.0.0.0 con error 80301. Se observó una WAN guardada con gateway **192.168.50.10** y DNS .10, interfaz ipoe_eth_0_0_s. Esto supera la validación del formulario, pero **SRV-01 no es un router ni un siguiente salto válido para salida externa**. No normalizar esta concesión como configuración final. Falta revisar la tabla efectiva y resolver la ruta por defecto. No afirmar que el selector de interfaz prueba ausencia de default route. No hay evidencia de un bucle observado; sí un riesgo de ruta incorrecta fuera de las redes conectadas.
 
-Las redes directamente conectadas no necesitan rutas estáticas. No se requiere default route para comunicar estas tres subredes. Si un asistente exige un gateway WAN o rechaza la máscara /30, no inventar valores: registrar la restricción del firmware antes de continuar.
+## Servicios que siguen previstos
 
-## Servicios
+Dominio tecno.test, NetBIOS TECNO, OU TFI2026 con Usuarios/Grupos/Equipos; SRV-01 permanece en Domain Controllers. Cuentas adm01, adm02, sop01, sop02, sop03; grupos GG_Administracion y GG_Soporte. SMB Administracion, Soporte y Comun con permisos diferenciados; intranet.tecno.test → .10 mediante IIS. Una NIC del Server en Administración y conmutador externo de Hyper-V, sin NAT del hipervisor.
 
-Dominio `tecno.test`, NetBIOS `TECNO`, controlador `SRV-01`. OU `TFI2026`, sub-OU Usuarios, Grupos y Equipos. Cinco cuentas genéricas: adm01, adm02, sop01, sop02, sop03. Grupos globales de seguridad GG_Administracion y GG_Soporte.
-
-SMB: Administracion, Soporte y Comun. IIS: intranet.tecno.test → .10. DHCP: dos ámbitos y relay en la interfaz LAN .65 de R-SOP hacia .10. DNS de todos los clientes .10; no se configura DNS público como alternativo.
-
-Los AP puentean Wi-Fi y LAN dentro de su sector, con DHCP apagado. La separación física se conserva al no conectar sus LAN entre sí; el acceso entre redes ocurre por routing y reglas explícitas.
+DHCP central en .10 y relay **en R-01 LAN .65**, no en Mercusys. Relay disponible en el panel, pero no configurado/validado en esta etapa. Ambos AP y el servidor DHCP local de R-01 deben permanecer apagados como servidores DHCP; el modo relay futuro no equivale a servidor local. No activar servicios dependientes como si G1 ya estuviera aprobado.

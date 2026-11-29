@@ -1,50 +1,23 @@
-# 13 Packet Tracer
+# 13 Packet Tracer — representación de R-01
 
-## Objetivo
+El archivo final no fue suministrado ni validado para esta variante. Crear/actualizar una simulación con un router, dos segmentos /26, dos AP, un switch externo ADM y servicios simulables. Diagrama actual en [SVG](diagramas/topologia-r01.svg).
 
-Representar las dos LAN, el tránsito /30, dos AP y los servicios simulables. El archivo anterior de tres VLAN no es un entregable de esta topología y no se incorpora como actual.
+El 2911 tiene interfaces enrutadas, no el switch LAN integrado del WR850N. Se permite un switch genérico dibujado en SOP etiquetado **Switch interno del WR850N (representación, no equipo adicional)**: conectar PC y AP SOP allí y una sola interfaz del 2911 a ese símbolo. No usar dos interfaces enrutadas como puertos LAN del mismo bridge.
 
-## Construcción
-
-1. Crear archivo nuevo TecnoSoporte-dos-LAN-transito.pkt.
-2. Agregar dos routers con dos interfaces Ethernet enrutables cada uno, un switch en Administración, dos AP, dos PC, un servidor y dos teléfonos.
-3. Router Administración: interfaz LAN .1/26 y tránsito .129/30. Router Soporte: LAN .65/26 y tránsito .130/30. Habilitar interfaces; revisar cableado y módulos si están caídas.
-4. Administración: PC, Server-PT .10/26 y AP .2/26 en el switch, gateway .1 y DNS .10 donde aplique.
-5. Soporte: PC y AP .66/26 en el mismo segmento LAN .65. Si el modelo simulado no tiene switch interno, agregar un switch en la simulación y anotar que representa los puertos LAN del equipo físico, no un segundo switch comprado.
-6. Configurar SSID, WPA2 y teléfonos. No etiquetar sectores como VLAN.
-7. Agregar rutas de retorno y relay en el router de Soporte. No configurar NAT entre sectores.
-8. Crear ámbitos según la etapa 07, DNS de intranet y HTTP. Eliminar o corregir pools predeterminados incompatibles.
-9. Probar ping entre hosts, DHCP, DNS y HTTP por nombre desde ambos sectores. Guardar archivo y configuraciones.
-
-## Ejemplo Cisco IOS para la simulación
-
-Los nombres de interfaces son ejemplos: cotejar el modelo antes de pegar. En R-ADM:
+Ejemplo IOS, interfaces a cotejar con el modelo:
 
 ```text
-interface FastEthernet0/0
+interface GigabitEthernet0/0
+ description Administracion - representa WAN de R-01
  ip address 192.168.50.1 255.255.255.192
  no shutdown
-interface FastEthernet0/1
- ip address 192.168.50.129 255.255.255.252
- no shutdown
-ip route 192.168.50.64 255.255.255.192 192.168.50.130
-```
-
-En R-SOP:
-
-```text
-interface FastEthernet0/0
+interface GigabitEthernet0/1
+ description Soporte - representa LAN de R-01
  ip address 192.168.50.65 255.255.255.192
  ip helper-address 192.168.50.10
  no shutdown
-interface FastEthernet0/1
- ip address 192.168.50.130 255.255.255.252
- no shutdown
-ip route 192.168.50.0 255.255.255.192 192.168.50.129
 ```
 
-Guardar con copy running-config startup-config y revisar después de reiniciar si se prueba persistencia. Estos comandos pertenecen a routers Cisco simulados, **no al panel del Mercusys o TP-Link**.
+No hay rutas estáticas entre redes directamente conectadas ni NAT. El helper es objetivo de simulación, no configuración ya validada en equipo físico. No simular gateway .10 como router: documentar discrepancia provisional del firmware real. Guardar startup-config si corresponde; revisar secretos antes de subir .pkt.
 
-## Límites
-
-Router-PT con interfaces independientes no prueba capacidades del firmware doméstico. Server-PT no demuestra AD DS, NTFS, GPO ni SMB móvil real. Documentar esas funciones con Windows Server. Antes de subir un .pkt, revisar claves del laboratorio incluidas en su configuración; no publicar secretos reales.
+Server-PT puede representar DHCP/DNS/HTTP; no demuestra AD/GPO/NTFS/SMB móvil. Simulación Cisco no prueba compatibilidad TP-Link/Mercusys. Archivo antiguo y PNG WAN-WAN son históricos, no entregables finales actuales.
