@@ -1,37 +1,30 @@
-# Estado y avance
+# Estado al cierre de sesión — 29/11/2026
 
-Fecha del reinicio documental: 2026-11-28. Este cambio modifica documentación, no configura equipos físicos.
+Se registra la infraestructura experimental actual; **no se declara reemplazo final validado del diseño previo**. Publicación documental solicitada expresamente por el usuario. Ninguna modificación de equipos se ejecuta por esta actualización.
 
-| Elemento | Estado inicial |
+| Elemento | Estado |
 |---|---|
-| Diseño de la imagen adjunta | Seleccionado: dos LAN y tránsito WAN-WAN, Zyxel como AP |
-| Inventario de red | Informado; revisiones y firmware por relevar |
-| PC conectadas | Informado previamente; cotejar cableado con nueva tabla |
-| AP y routers | Sin evidencia de configuración válida para este diseño |
-| G1 routing sin NAT | Pendiente crítico |
-| G2 DHCP remoto | Pendiente crítico |
-| Server/VM | Instalación y equipo final sin confirmar en este repositorio nuevo |
-| Servicios y clientes | Pendientes de verificación |
-| Informe y .pkt de esta arquitectura | Pendientes; no hay binarios finales vigentes |
+| Topología | R-01 WR850N único router, WAN ADM / LAN SOP; sin tránsito |
+| AP-ADM | WA830RE .2/26, AP, DHCP Disable; parámetros persisten según captura y confirmación |
+| AP-SOP | MW325R .66/26, LAN/Wi-Fi, DHCP OFF; persistencia informada, seguridad WPA2/AES pendiente explícita |
+| Zyxel | Acceso limitado; reemplazado en rol AP por Mercusys; reserva |
+| R-01 | LAN .65/26, WAN .1/26 sin NAT en formulario; SPI activo informado; gateway WAN .10 provisional abierto |
+| Routing | Éxitos parciales informados; falla SOP→PC-ADM antes de regla; identidades/rutas aún por confirmar |
+| Firewall PC-ADM | Regla ICMP TFI-Ping-Soporte creada y habilitada; repetición del ping pendiente |
+| G1 | **Pendiente**, sin capturas sin NAT ni prueba final después de reinicio |
+| G2 | **Pendiente**, selector relay existe pero no se validaron concesiones ni giaddr |
+| Server/AD/DNS/DHCP/IIS/GPO/SMB | Previsto, instalación/funcionamiento no confirmado |
+| Packet Tracer / PDF final | Pendientes de coherencia y validación; no binarios finales publicados |
 
-## Lista de avance sin asignaciones
+## Retomar exactamente aquí
 
-- [ ] 00 Registrar hardware, firmware, acceso y capacidades.
-- [ ] 01 Etiquetar siete cables y separar LAN físicamente.
-- [ ] 02 Configurar rutas y aprobar G1 con IP estáticas.
-- [ ] 03 Configurar WA830RE y verificar puente tras reinicio.
-- [ ] 04 Configurar Zyxel y verificar puente tras reinicio.
-- [ ] 05 Instalar Server virtual y verificar acceso desde ambas LAN.
-- [ ] 06 Crear dominio y DNS; probar registros A y SRV.
-- [ ] 07 Crear dos ámbitos, configurar relay y aprobar G2.
-- [ ] 08 Crear cinco usuarios, dos grupos y permisos.
-- [ ] 09 Unir clientes y validar dos móviles.
-- [ ] 10 Configurar y comprobar GPO.
-- [ ] 11 Publicar intranet.
-- [ ] 12 Capturar tráfico y medir disponibilidad/eventos.
-- [ ] 13 Actualizar y validar Packet Tracer.
-- [ ] 14 Completar evidencias, informe PDF y defensa.
+1. Obtener hostname e ipconfig de ambas PC: dos equipos distintos, ADM Ethernet .60/26 gateway .1 y SOP Wi-Fi TFI-Soporte .120/26 gateway .65. Anonimizar nombres al publicar. Desconectar otras redes/VPN durante medición.
+2. Desde SOP ejecutar ping 192.168.50.60 con regla ya creada en ADM. Mantener SPI/firewalls activos.
+3. Repetir comunicación en ambos sentidos y capturar IP origen preservada; revisar tabla efectiva, no solo Static Routing vacía.
+4. Resolver y documentar gateway WAN .10 provisional. No asumir que Server sea router.
+5. Reiniciar R-01 y repetir pruebas/persistencia, sin borrar configuraciones.
+6. Verificar WPA2/AES y opciones WPS/IPv6 de Mercusys; no inventar disponibilidad de menús.
+7. Solo con prerrequisitos cumplidos, Server y relay hacia .10; G2 necesita ámbitos correctos, opciones y captura.
+8. Completar servicios, clientes/móviles, monitoreo, .pkt e informe según etapas 05–14.
 
-## Registro de resultados
-
-Agregar fecha, ID de equipo, versión, acción real, resultado, archivo de evidencia y siguiente paso. No agregar nombres personales ni asignaciones. Estado admitido: pendiente, en curso, aprobado con evidencia, falló, bloqueado por capacidad o no aplicable justificado.
+Registro detallado: [sesión](../sesiones/2026-11-29-migracion-r01.md), [resultados](../evidencias/2026-11-29-resultados.md), [arquitectura](arquitectura.md). La sesión se dejó en espera para continuar cuando ambas PC estén conectadas; no hay recordatorio programado.

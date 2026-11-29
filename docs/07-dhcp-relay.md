@@ -1,8 +1,10 @@
 # 07 DHCP central y relay
 
+> Estado: procedimiento futuro. Relay visible en R-01, todavía sin activar ni validar; G2 pendiente.
+
 ## Alcance
 
-SRV-01 tiene una sola NIC en Administración y entrega direcciones a ambas LAN. Administración llega directamente por broadcast; Soporte requiere relay en R-SOP. Los broadcasts no cruzan routers por una ruta estática.
+SRV-01 tiene una sola NIC en Administración y entrega direcciones a ambas LAN. Administración llega directamente por broadcast; Soporte requiere relay en R-01. Los broadcasts no cruzan routers por una ruta estática.
 
 ## Ámbitos y opciones
 
@@ -17,7 +19,7 @@ SRV-01 tiene una sola NIC en Administración y entrega direcciones a ambas LAN. 
 | Opción 015 Sufijo | tecno.test | tecno.test |
 | Concesión inicial | 8 horas | 8 horas |
 
-Servidores, gateways y AP tienen IP fija fuera de los pools. .60 y .120 son IP de diagnóstico fuera de los rangos. No habilitar DHCP en routers o AP ni crear un ámbito para el tránsito /30.
+Servidores, gateways y AP tienen IP fija fuera de los pools. .60 y .120 son IP de diagnóstico fuera de los rangos. No habilitar DHCP en routers o AP ni crear un ámbito para la red histórica de tránsito.
 
 ## Servidor
 
@@ -34,12 +36,12 @@ Set-DhcpServerv4OptionValue -ScopeId 192.168.50.0 -Router 192.168.50.1 -DnsServe
 Set-DhcpServerv4OptionValue -ScopeId 192.168.50.64 -Router 192.168.50.65 -DnsServer 192.168.50.10 -DnsDomain 'tecno.test'
 ```
 
-## Relay en R-SOP
+## Relay en R-01
 
 1. Confirmar que el firmware ofrece DHCP relay, no simplemente DNS relay o WAN DHCP Client.
 2. Seleccionar como lado de clientes la LAN .65 y como servidor destino 192.168.50.10. Guardar sin encender un DHCP local paralelo.
-3. Verificar que las reglas permitan relay hacia .10 y las respuestas por el tránsito y R-ADM. Revisar UDP 67 del relay/servidor y UDP 67/68 del lado de clientes según implementación.
-4. Inspeccionar en la captura el `giaddr` o comportamiento equivalente del relay: debe identificar la subred Soporte, normalmente .65. Si usa .130 y el servidor no identifica el ámbito correcto, registrar el fallo. No agregar un pool de tránsito para ocultarlo.
+3. Verificar que las reglas permitan relay hacia .10 y las respuestas por R-01 entre ambas LAN. Revisar UDP 67 del relay/servidor y UDP 67/68 del lado de clientes según implementación.
+4. Inspeccionar en la captura el `giaddr` o comportamiento equivalente del relay: debe identificar la subred Soporte, normalmente .65. Si identifica otra subred y el servidor no selecciona el ámbito correcto, registrar el fallo. No agregar un pool ajeno para ocultarlo.
 
 Si no existe relay o no funciona, **G2 está bloqueado por capacidad**. Dos ámbitos creados en Server no solucionan ese bloqueo. No agregar RRAS al controlador, otra NIC o DHCP local como cambio silencioso de arquitectura.
 

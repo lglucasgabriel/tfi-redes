@@ -9,7 +9,7 @@ Wireshark para paquetes, Monitor de rendimiento para carga/tráfico de interface
 1. Capturar en el cliente que genera la prueba o en la NIC de SRV-01 que recibe el tráfico. Identificar la interfaz correcta en la VM.
 2. Generar una acción por vez: consulta DNS, DHCP inicial/renovación, ping, página HTTP o archivo SMB.
 3. Anotar origen, destino, hora y protocolo. Un switch común no entrega todos los unicast ajenos al capturador; no declarar visibilidad total de la LAN.
-4. En la prueba de routing conservar una captura que pruebe origen real .60/.120, sin traducción a las IP de tránsito.
+4. En la prueba de routing conservar una captura que pruebe origen real .60/.120, sin traducción a las IP de R-01.
 5. En DHCP de Soporte comprobar relay y selección de ámbito, no solo existencia de una dirección configurada.
 
 | Acción | Filtro orientativo |

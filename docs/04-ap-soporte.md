@@ -1,32 +1,28 @@
-# 04 AP Soporte — Zyxel VMG5940-T20K
+# 04 AP-SOP — Mercusys MW325R(EU) V2.0
 
-## Parámetros
+El MW325R reemplaza al Zyxel **como AP de Soporte**, no al router central. Firmware observado: 2.2.1 Build 201115 Rel.70272n (4555). No se afirma selección de un modo AP dedicado: se implementa con puertos LAN/Wi-Fi y DHCP apagado.
 
-| Campo | Valor |
+## Acceso y preparación
+
+En Zyxel VMG5940-T20K 2.00(ABMS.1)b1 se accedió por 192.168.1.1 al panel Telecom; había configuración Wi-Fi y PPP/servidores virtuales, pero no se obtuvo acceso LAN/DHCP/respaldo completo. /admin.html no funcionó. No se concluye que el hardware no pueda actuar como AP: limitación del acceso disponible. Queda desconectado y sin migrar.
+
+El Mercusys conservaba .65 y DHCP sin respuesta: PC obtuvo APIPA 169.254.x.x. ARP de Ethernet permitió asociar .65 con la etiqueta; PC .120/26 accedió. Un panel genérico y descarga formLogin no bastaron para identificar modelo. En otro navegador apareció el panel MW325R. No se conocía contraseña; **el operador informó reset a fábrica**, perdiendo configuración previa. No hay respaldo anterior al reset confirmado. Después se accedió en .1.1 por DHCP y se creó clave administrativa privada. WAN Dynamic IP del asistente quedó sin cable: no se utilizará.
+
+## Configuración aplicada
+
+| Ajuste | Valor / evidencia |
 |---|---|
-| Identificador | AP-SOP |
-| IP fija | 192.168.50.66 |
-| Máscara | 255.255.255.192 |
-| Gateway de gestión | 192.168.50.65, si admite configurarlo |
-| DNS de gestión | 192.168.50.10 cuando esté disponible |
-| SSID | TFI-Soporte |
-| Seguridad | WPA2 Personal con AES |
-| DHCP propio | Desactivado |
-| Canal/ancho inicial 2.4 GHz | 11 / 20 MHz |
-| Uplink | LAN 1 del Zyxel hacia LAN 2 de R-SOP |
-| WAN y DSL | Sin conectar |
+| LAN IP Settings | Manual, 192.168.50.66/26; persistencia confirmada por operador |
+| DHCP Server | OFF observado; OFF confirmado tras reinicio |
+| Host Network / SSID | ON / TFI-Soporte |
+| Seguridad | No Security desmarcado y contraseña privada informada; WPA2/AES aún por verificar explícitamente |
+| Canal / ancho / modo | 11 / 20 MHz / 11bgn mixed, confirmados por operador |
+| Potencia / SSID Broadcast | High / activado según procedimiento confirmado |
+| AP Isolation | Desmarcado según procedimiento confirmado |
+| Guest Network / WDS | OFF, confirmados por operador |
+| WPS | No se observó control; no afirmar desactivación comprobada |
+| WAN | Desconectada; sin función en el montaje |
 
-## Procedimiento
+La tabla DHCP mostraba concesión anterior .65 para PC, incompatible con gateway R-01 si se conserva. Confirmar PC .120 manual antes de integrar; una concesión residual no demuestra DHCP activo. IP fija .66 evita conflicto con R-01 .65.
 
-1. Conectar una PC a LAN del Zyxel de manera aislada. Entrar por la dirección actual observada; conservar acceso y respaldo privado si el equipo es prestado.
-2. Registrar versión y firmware del proveedor. No hay confirmación de todos los menús de este modelo: comprobar acceso a LAN, DHCP y Wi-Fi antes de aplicar.
-3. Configurar el Wi-Fi principal con el SSID acordado y clave privada. No usar invitados; seleccionar WPA2/AES y apagar WPS.
-4. Verificar que la WLAN principal y el puerto LAN elegido pertenezcan al mismo bridge o grupo de interfaces. No modificar agrupaciones sin entender su efecto.
-5. Desactivar el servidor DHCP IPv4. No habilitar servicios IPv6 de router/DHCP que introduzcan otra ruta si están presentes; documentar lo aplicado y coordinarlo con el diseño IPv4. No asumir que IPv6 no existe en el firmware.
-6. Fijar IP .66/26. Guardar y reconectar con PC temporal .120/26. Probar el panel http://192.168.50.66.
-7. Si el firmware no permite DHCP apagado, máscara o puente WLAN-LAN, registrar bloqueo: no afirmar que ya funciona como AP.
-8. Conectar C07 LAN-LAN. No activar bridge DSL/WAN como sustituto de un puente LAN-Wi-Fi: es otra función.
-9. Asociar móvil y comprobar gestión local, luego acceso al servidor una vez operativo el routing. Validar DHCP desde .10 al llegar a etapa 07.
-10. Reiniciar, comprobar persistencia y guardar capturas sin credenciales.
-
-Se puede dejar una segunda banda apagada para simplificar la exposición, si existe y no se utiliza. No suponer capacidades por manuales de otros modelos VMG.
+Uplink **LAN Mercusys → LAN amarillo WR850N**. No usar WAN ni conectar al switch ADM. Se indicó respaldo posterior mediante System Tools; su archivo privado no fue inspeccionado. Persistencia tras reboot confirmada por operador; faltan evidencias de seguridad radio y captura de puente con tráfico integrado.

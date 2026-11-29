@@ -12,7 +12,7 @@
 - [TL-WA830RE V2, manual](https://static.tp-link.com/res/down/doc/TL-WA830RE_V2_UG.pdf): Access Point; cotejar revisión real.
 - [Zyxel, guía genérica VMG](https://download.zyxel.com/VMG3625-T50B/user_guide/VMG3625-T50B_2.pdf): contexto de la familia, **no manual del VMG5940-T20K**. No usarla como prueba de sus menús o compatibilidad.
 
-No se dispone de documentación oficial específica que confirme todas las funciones del firmware del Zyxel elegido. Registrar la interfaz real. Nunca usar un manual de otro modelo para afirmar una función ya verificada.
+No se dispone de documentación oficial específica que confirme todas las funciones del firmware del Zyxel ahora en reserva. Registrar la interfaz real. Nunca usar un manual de otro modelo para afirmar una función ya verificada.
 
 ## Servidor, routing y servicios
 

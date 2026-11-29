@@ -1,10 +1,10 @@
 # 14 Pruebas, evidencias y entrega
 
-Registrar resultados con plantillas/resultado.md. Estado inicial de todos los casos: pendiente. No reemplazar resultado observado por «debería funcionar».
+Registrar resultados con plantillas/resultado.md. Consultar estado actual y resultados parciales en evidencias/2026-11-29-resultados.md; ninguna prueba integrada se aprueba por esta actualización. No reemplazar resultado observado por «debería funcionar».
 
 | ID | Acción | Aceptación |
 |---|---|---|
-| T01 | Revisar siete cables y puertos | Coinciden con tabla y enlace activo |
+| T01 | Revisar cables y puertos de la variante actual | Coinciden con tabla y enlace activo |
 | T02 | Relevar revisiones/firmware | Capacidades documentadas sin suposiciones |
 | T03/G1 | Tráfico .60 ↔ .120 y capturas | Bidireccional sin NAT ni puente LAN-LAN |
 | T04 | Asociar móvil a cada AP | Acceso en su LAN, seguridad y bridge correctos |
@@ -35,6 +35,6 @@ Registrar resultados con plantillas/resultado.md. Estado inicial de todos los ca
 
 ## Defensa sugerida
 
-Explicar las dos LAN y por qué el tránsito es una tercera subred sin usuarios. Mostrar una ruta de ida y vuelta, DHCP desde Soporte, resolución DNS y una sesión del dominio. Demostrar permisos permitidos/rechazados, móviles, GPO, intranet y una captura TCP/UDP.
+Explicar las dos LAN y el uso experimental de WAN/LAN del único router; distinguirlo del tránsito histórico. Mostrar una ruta de ida y vuelta, DHCP desde Soporte, resolución DNS y una sesión del dominio. Demostrar permisos permitidos/rechazados, móviles, GPO, intranet y una captura TCP/UDP.
 
 No afirmar que dos SSID crean separación ni que un ping demuestra todos los servicios. Explicar la falta de Internet, los puntos únicos de falla y el alcance de simplificar roles en una VM. Si el hardware impide G1/G2, informar esa condición y acordar la revisión del diseño antes de declarar cumplida la implementación.

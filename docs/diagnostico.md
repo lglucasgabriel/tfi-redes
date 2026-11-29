@@ -13,10 +13,10 @@ Cambiar una cosa por vez y registrar el efecto. Una dirección distinta en cada 
 
 | Síntoma | Revisar |
 |---|---|
-| Tránsito sin enlace | Puerto WAN correcto, cable y Auto MDI/MDIX; posible cruzado |
-| .129 y .130 se alcanzan pero hosts no | Forwarding, rutas de retorno, gateways y firewall de host |
-| Captura muestra origen .129/.130 en lugar del cliente | NAT aún activo; G1 no aprobado |
-| WAN exige gateway o rechaza /30 | Restricción firmware, no inventar default loop |
+| WAN de R-01 sin enlace | Cable switch ADM–WAN R-01 y LEDs; no conectar switch a LAN SOP |
+| Gateways locales se alcanzan pero hosts no | Forwarding, rutas de retorno, gateways y firewall de host |
+| Captura muestra IP del router en lugar del cliente | NAT aún activo; G1 no aprobado |
+| WAN rechaza gateway cero (80301) | Restricción observada; gateway .10 provisional no es solución final; revisar tabla efectiva |
 | .169.254.x.x en cliente | Enlace y DHCP/relay; es autoconfiguración, no una concesión correcta |
 | Cliente recibe IP del router | DHCP ajeno activo o cliente unido a otra red |
 | Soporte sin DHCP aunque ámbito existe | Relay LAN .65, destino .10, giaddr y UDP de ida/retorno |

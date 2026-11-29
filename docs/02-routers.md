@@ -1,102 +1,41 @@
-# 02 Routers y enlace de tránsito
+# 02 R-01 TL-WR850N — implementación experimental
 
-## Alcance
+Fuente de hechos: capturas y resultados aportados durante 28–29/11/2026; ver [bitácora](../sesiones/2026-11-29-migracion-r01.md). No representa operación remota realizada por el agente documental. [Configuración anterior](historial-router-dos-lan-transito.md) solo histórica.
 
-Configurar routing entre dos LAN por un tránsito WAN-WAN. WAN es el nombre físico de la interfaz: aquí no conecta Internet. Los puertos LAN internos de cada router se mantienen en el bridge de su propia área.
+## Configuración actual observada / informada
 
-## R-ADM TL-WR850N
-
-1. Entrar desde PC-ADM conectada por LAN, inicialmente aislado del otro router. Anotar revisión, firmware y opciones disponibles.
-2. Configurar LAN 192.168.50.1, máscara 255.255.255.192. Guardar; el panel cambiará de dirección.
-3. Poner temporalmente PC-ADM en .60/26, gateway .1, sin DNS hasta que exista el servidor. Reabrir http://192.168.50.1.
-4. Desactivar DHCP propio. Configurar WAN estática .129, máscara 255.255.255.252. No seleccionar PPPoE ni clonación de MAC para el tránsito.
-5. No hace falta ruta por defecto. Si el formulario exige gateway WAN o rechaza /30, registrar restricción y detener esta configuración, sin introducir un gateway inventado.
-6. Agregar ruta 192.168.50.64, máscara 255.255.255.192, siguiente salto 192.168.50.130 por WAN.
-7. Desactivar NAT entre las redes internas o aplicar una exclusión comprobable. Si solo permite NAT obligatorio, G1 no puede aprobarse para el objetivo de dominio.
-8. Preparar reglas dirigidas desde Soporte a Administración y respuestas. Para prueba inicial permitir ICMP exclusivamente entre las subredes del laboratorio; si el router limita gestión por WAN, tratarla por separado del forwarding.
-9. Apagar la radio Wi-Fi del router para que el AP dedicado sea el acceso previsto. Guardar y comprobar persistencia.
-
-### Registro de implementación física — 28/11/2026
-
-Hardware: TP-Link TL-WR850N V3. Firmware: 3.16.0 0.9.1 v6018.0, Build 190410 Rel.60121n. Configuración desde PC-ADM por UTP a LAN, con el tránsito WAN inicialmente desconectado.
-
-| Parámetro | Valor aplicado |
+| Parámetro | Valor |
 |---|---|
-| LAN | 192.168.50.1/26 (255.255.255.192) |
-| DHCP propio | Desactivado |
-| WAN estática | 192.168.50.129/30 (255.255.255.252) |
-| Gateway WAN | 0.0.0.0 |
-| DNS WAN primario / secundario | 1.1.1.1 / 1.0.0.1 |
-| Default Gateway (selector) | Current Connection |
-| VLAN WAN / IPv6 WAN | Desactivadas |
-| MTU | 1500 |
-| NAT / Full-cone NAT | Desactivados en el formulario |
-| IGMP Proxy / RIPng | Desactivados |
-| MAC Clone | Do NOT Clone MAC Address |
-| Radio Wi-Fi | Desactivada según confirmación del operador |
+| Modo | Router, confirmado en pantalla |
+| LAN | 192.168.50.65/26; acceso al panel recuperado |
+| WAN | Static IP 192.168.50.1/26; interfaz ipoe_eth_0_0_s |
+| Gateway WAN | 192.168.50.10, provisional e incorrecto como salida final; ver arquitectura |
+| DNS WAN | Primario .10; secundario 0.0.0.0 |
+| NAT / Full-cone NAT | Desmarcados en perfil reabierto; sin captura de tráfico aún |
+| VLAN WAN / IPv6 WAN | Desmarcados |
+| MTU / MAC | 1500 / Do NOT Clone MAC Address |
+| IGMP Proxy | Desmarcado |
+| RIPng | Desmarcado durante creación; no aparece en última captura IPv6 apagado |
+| SPI | Activo según configuración previa; no se informó apagarlo |
+| DHCP local | Apagado |
+| Relay | Selector y Remote Server Address observados; no activado/validado |
+| Static Routing | Tabla vacía observada; no hay ruta manual vía .130 |
+| Wi-Fi R-01 | Apagado según registro anterior; reconfirmar persistencia |
 
-PC-ADM: 192.168.50.60/26, gateway 192.168.50.1, sin DNS. Se verificó mediante ipconfig y ping a 192.168.50.1: 4 enviados, 4 recibidos, 0 % de pérdida, latencia inferior a 1 ms.
+## Migración e incidencias
 
-#### Ruta estática
+Se guardó respaldo privado antes del cambio. LAN pasó de .1 a .65/26; PC pasó temporalmente de .60 a .120 para gestión. Windows exigió DNS al indicar gateway; se usó .10, sin afirmar que el servicio estuviera instalado.
 
-Menú: Advanced > Network > Static Routing.
+Perfil WAN anterior reabierto: .129/30, gateway .130, DNS Cloudflare. **Contradice el registro previo que decía gateway cero**. Error 80301 al guardar .1/26 con gateway 0.0.0.0 tanto con DNS .10 como con 1.1.1.1/1.0.0.1. Cambiar solamente gateway .130 → cero manteniendo .129/30 reprodujo 80301. Eso aísla el rechazo del campo en ese formulario, no demuestra incapacidad total de routing.
 
-| Campo | Valor |
-|---|---|
-| Network Destination | 192.168.50.64 |
-| Subnet Mask | 255.255.255.192 |
-| Gateway | 192.168.50.130 |
-| Interface | ipoe_eth_0_0_s |
+Se eliminó el perfil WAN con autorización posterior. Crear nuevo perfil mostró Current Connection, ausente al editar, pero volvió a fallar gateway cero. Se confirmó lista WAN vacía antes del nuevo intento. Luego se observó el perfil .1/26 con gateway .10 y DNS .10. El guardado del formulario **no aprueba forwarding, NAT ni relay**. No se restauró ni reseteó el WR850N.
 
-Guardado confirmado por el operador.
+El default selector apunta a ipoe_eth_0_0_s, pero la tabla efectiva no se obtuvo. La red /30 y ruta .64/26 vía .130 dejan de corresponder. Ambas LAN están directamente conectadas; falta probar el recorrido efectivo y resolver gateway WAN provisional antes del cierre.
 
-#### Incidencias y resolución
+## G1 y siguiente prueba
 
-- Error 80301 (Invalid IP address format): rechazo inicial del formulario WAN. Se verificó que LAN y WAN no se superponen. El mensaje genérico no permitió aislar su causa.
-- Error 85608 (Invalid DNS): el formulario fue aceptado al introducir 1.1.1.1 y 1.0.0.1, conservando /30 y gateway 0.0.0.0. Los DNS públicos se introdujeron únicamente para satisfacer la validación del firmware; no constituyen el DNS funcional del laboratorio aislado.
-- El selector Default Gateway ofrecía el perfil WAN existente y Current Connection, sin opción explícita de desactivación. Debe verificarse la tabla de rutas efectiva.
+Resultados parciales constan en [evidencias](../evidencias/2026-11-29-resultados.md). ADM alcanza AP .2 y tiene ARP de WAN .1; ping a .1 no respondió. SOP informa ping a .65. Se informaron ADM .60 → SOP .120 y SOP .120 → AP .2 exitosos, sin salidas completas emparejadas. SOP → ADM .60 falló antes de crear regla ICMP limitada en Windows.
 
-#### Seguridad
+Primero obtener hostname/ipconfig de **dos PC distintas** y comprobar interfaces sin redes ajenas; publicar solo etiquetas genéricas. Repetir SOP .120 → ADM .60 con la regla ya creada, probar ambos sentidos, capturar IP origen real y destino en las NIC pertinentes y repetir tras reinicio de R-01. Mantener SPI y firewall activos. No desactivar SPI basándose solo en ping a la interfaz WAN; diferenciar acceso al router de forwarding. No DMZ ni reenvío masivo de puertos.
 
-Se inspeccionaron Security > Firewall & DoS Protection, Service Filtering, Access Control e IP & MAC Binding. Se mantuvo SPI activo y DoS Protection, Service Filtering y Access Control desactivados. No se encontró una opción granular para permitir ICMP exclusivamente entre las dos subredes. No se desactivó SPI; el forwarding WAN-LAN queda pendiente de prueba.
-
-#### Cumplimiento de los pasos
-
-| Paso | Estado |
-|---|---|
-| 1. Identificación y conexión LAN | Realizado |
-| 2. LAN | Verificada |
-| 3. PC-ADM | Verificada mediante ipconfig y ping |
-| 4. DHCP y WAN | Configurados |
-| 5. Sin ruta por defecto | Gateway 0.0.0.0 aceptado; tabla efectiva pendiente |
-| 6. Ruta estática | Guardada |
-| 7. NAT | Desactivado en configuración; comportamiento pendiente de captura |
-| 8. Reglas ICMP | Limitación de las opciones inspeccionadas; forwarding pendiente |
-| 9. Wi-Fi y persistencia | Apagado y reinicio informados; falta evidencia detallada de persistencia |
-
-**Estado: configuración inicial realizada; G1 pendiente.** Falta comprobar persistencia, tabla de rutas, enlace WAN-WAN, forwarding bidireccional entre hosts, comportamiento de SPI y conservación de IP de origen mediante capturas. Adjuntar evidencias fotográficas. No declarar G1 aprobado hasta cumplir los criterios de integración definidos más abajo.
-
-## R-SOP Mercusys MW325R
-
-1. Entrar desde PC-SOP conectada por LAN y configurar LAN .65/26. Guardar.
-2. Poner PC-SOP en .120/26, gateway .65; DNS .10 cuando esté operativo.
-3. Apagar DHCP propio. Configurar WAN estática .130/30; aplicar el mismo criterio de gateway y limitaciones que en R-ADM.
-4. Agregar ruta 192.168.50.0, máscara 255.255.255.192, siguiente salto .129 por WAN.
-5. Desactivar/excluir NAT entre LAN, comprobar reglas de forwarding y retorno; no confundir con port forwarding.
-6. Apagar su Wi-Fi para utilizar AP-SOP como acceso dedicado. Guardar y comprobar persistencia.
-7. Confirmar que existe DHCP relay aplicable a la LAN .65 con destino .10. Todavía no inventar un servidor local como reemplazo.
-
-Los nombres de los menús dependen del firmware. Registrar la ruta de menú observada. La documentación oficial citada no sustituye estas comprobaciones; no se presupone que exista un botón NAT Off o DHCP Relay en todas las revisiones.
-
-## Conectar y comprobar G1
-
-1. Unir C05 WAN-WAN.
-2. Probar .129 ↔ .130 desde diagnósticos de routers o desde clientes con reglas de gestión apropiadas.
-3. Desde .60 probar .65 y .120; desde .120 probar .1 y .60. Permitir ICMP de prueba en los firewalls de las PC limitado al laboratorio.
-4. Revisar tablas de rutas, ARP y recorrido: ida y vuelta por las dos WAN, sin otro enlace LAN-LAN.
-5. Capturar tráfico en PC-ADM mientras PC-SOP genera una prueba: el origen debe seguir siendo .120, no .129 ni .130. Repetir en sentido contrario con origen .60.
-6. Registrar resultado y captura. Un ping a una interfaz no prueba forwarding; demostrar llegada al host remoto. Si ICMP no se permite por política, usar un servicio de prueba autorizado y capturarlo.
-
-**G1 aprobado:** hosts de ambas LAN se comunican bidireccionalmente, conservan IP de origen y usan las rutas previstas. Hasta entonces no basar la instalación del dominio en comunicación entre áreas.
-
-Si hay NAT obligatorio, bloqueo WAN-LAN no configurable o ruta inoperante, registrar bloqueo del hardware. No usar DMZ ni una batería de port forwards para declarar resuelto AD. El proyecto documental puede continuar, pero el montaje elegido requiere nueva decisión sobre el equipo que enruta.
+G1 pendiente hasta comunicación bidireccional entre hosts, sin NAT, con recorrido y persistencia documentados. Si hay bloqueo, registrar causa y decidir antes de cambios adicionales.

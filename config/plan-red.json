@@ -1,17 +1,14 @@
 {
-  "estado": "seleccionado_pendiente_de_validacion",
+  "estado": "implementacion_experimental_G1_G2_pendientes",
   "internet": false,
   "nat_entre_lans": false,
   "segmentos": {
     "administracion": "192.168.50.0/26",
-    "soporte": "192.168.50.64/26",
-    "transito": "192.168.50.128/30"
+    "soporte": "192.168.50.64/26"
   },
   "interfaces": {
-    "R-ADM-LAN": "192.168.50.1/26",
-    "R-ADM-WAN": "192.168.50.129/30",
-    "R-SOP-LAN": "192.168.50.65/26",
-    "R-SOP-WAN": "192.168.50.130/30",
+    "R-01-WAN": "192.168.50.1/26",
+    "R-01-LAN": "192.168.50.65/26",
     "AP-ADM": "192.168.50.2/26",
     "AP-SOP": "192.168.50.66/26",
     "SRV-01": "192.168.50.10/26",
@@ -20,15 +17,54 @@
     "PC-SOP-TEMP": "192.168.50.120/26"
   },
   "dhcp": {
-    "administracion": {"inicio": "192.168.50.20", "fin": "192.168.50.49", "gateway": "192.168.50.1"},
-    "soporte": {"inicio": "192.168.50.80", "fin": "192.168.50.109", "gateway": "192.168.50.65"}
+    "administracion": {
+      "inicio": "192.168.50.20",
+      "fin": "192.168.50.49",
+      "gateway": "192.168.50.1"
+    },
+    "soporte": {
+      "inicio": "192.168.50.80",
+      "fin": "192.168.50.109",
+      "gateway": "192.168.50.65"
+    }
   },
   "servidor_dhcp_dns": "192.168.50.10",
   "relay_soporte_giaddr_esperado": "192.168.50.65",
   "dominio": "tecno.test",
   "netbios": "TECNO",
   "ou": "TFI2026",
-  "cuentas_genericas": ["adm01", "adm02", "sop01", "sop02", "sop03"],
-  "grupos": ["GG_Administracion", "GG_Soporte"],
-  "cables_en_uso": 7
+  "cuentas_genericas": [
+    "adm01",
+    "adm02",
+    "sop01",
+    "sop02",
+    "sop03"
+  ],
+  "grupos": [
+    "GG_Administracion",
+    "GG_Soporte"
+  ],
+  "cables_en_uso": 4,
+  "variante_cableado": "prueba_PC_ADM_Ethernet_PC_SOP_WiFi_sin_HOST01",
+  "cables_objetivo_con_HOST01_y_PC_SOP_cableada": 6,
+  "gateway_wan_provisional": "192.168.50.10",
+  "advertencia_gateway_wan": "No es router; ruta por defecto pendiente de resolver, no configuracion final aprobada",
+  "validacion": {
+    "G1": "pendiente",
+    "G2": "pendiente",
+    "sin_nat_capturado": false,
+    "relay": "menu_observado_no_validado",
+    "server_servicios": "previstos_no_confirmados"
+  },
+  "roles": {
+    "R-01": "TL-WR850N V3",
+    "SW-ADM": "TL-SF1008D",
+    "AP-ADM": "TL-WA830RE V2",
+    "AP-SOP": "MW325R EU V2.0",
+    "reserva": [
+      "VMG5940-T20K",
+      "F7D5301 v1",
+      "MT882"
+    ]
+  }
 }

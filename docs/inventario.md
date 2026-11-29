@@ -1,39 +1,25 @@
-# Inventario y materiales
+# Inventario y roles — prueba R-01
 
-| Equipo | Cantidad | Rol elegido |
-|---|---|---|
-| TP-Link TL-WR850N | 1 | R-ADM, router Administración y extremo de tránsito |
-| Mercusys MW325R | 1 | R-SOP, router Soporte y extremo de tránsito |
-| TP-Link TL-SF1008D | 1 | Switch Administración, 8 puertos 10/100 |
-| TP-Link TL-WA830RE | 1 | AP-ADM, punto de acceso Administración |
-| Zyxel VMG5940-T20K | 1 | AP-SOP, punto de acceso Soporte |
+| Equipo | Cantidad | Rol / identificación observada |
+|---|---:|---|
+| TL-WR850N V3 | 1 | R-01; 3.16.0 0.9.1 v6018.0 Build 190410 Rel.60121n; WAN ADM / LAN SOP |
+| TL-SF1008D | 1 | SW-ADM, único switch externo, ocho puertos 10/100 |
+| TL-WA830RE V2 | 1 | AP-ADM; 3.14.8 Build 140901 Rel.58502n |
+| MW325R(EU) V2.0 | 1 | AP-SOP; 2.2.1 Build 201115 Rel.70272n (4555); antes R-SOP |
+| VMG5940-T20K | 1 | Reserva; 2.00(ABMS.1)b1; panel limitado, sin configurar como AP |
 | Belkin F7D5301 v1 | 1 | Reserva desconectada |
-| Huawei SmartAX MT882 | 1 | Reserva fuera del diseño |
-| PC cableadas | 3 previstas | Cliente Administración, cliente Soporte y anfitrión Server |
-| Teléfonos | 2 previstos | Uno por AP para las validaciones |
+| Huawei SmartAX MT882 | 1 | Reserva fuera del montaje |
+| PC-ADM / PC-SOP | 2 para pruebas | ADM Ethernet, SOP Wi-Fi; identidades e ipconfig de ambas pendientes de cierre |
+| Adaptador ASIX USB–Gigabit Ethernet | 1 observado | Ethernet de la PC usada para configuración y pruebas ADM |
+| HOST-01 y VM SRV-01 | Previstos | Hardware, edición Windows, recursos e instalación por confirmar |
+| Móviles | 2 previstos | Validaciones de DHCP/SMB aún pendientes |
 
-Los dispositivos de red fueron informados como disponibles. Confirmar modelos de las PC, edición Windows, teléfonos, fuentes y revisiones antes de ejecutar. Los roles elegidos no demuestran que el firmware ya pase las pruebas.
+No publicar números de serie, MAC de clientes, nombres personales ni claves. Los roles PC-ADM/PC-SOP describen conexión e IP de la prueba, no una persona: la misma PC se utilizó sucesivamente para configurar ambos sectores.
 
-## Cableado
+## Materiales y cableado
 
-Siete cables en uso: cuatro enlaces al switch, dos enlaces en Soporte y uno de tránsito. Cat 5e o Cat 6 UTP terminado RJ45 macho a macho. Seis tramos directos para LAN; el tránsito puede utilizar directo si alguno de sus puertos admite Auto MDI/MDIX. Si no hay enlace y ambos extremos carecen de esa función, comprobar necesidad de un cable cruzado.
+El montaje de prueba con PC-SOP inalámbrica utiliza cuatro enlaces: PC-ADM–switch, AP-ADM–switch, switch–WAN R-01 y LAN R-01–LAN AP-SOP. Si se incorpora HOST-01, agrega un cable; si PC-SOP pasa a Ethernet, agrega otro. El objetivo completo anterior de tres PC cableadas exige revisar ese agregado, no declarar que la prueba Wi-Fi ya cumple todo el cableado académico.
 
-El switch TL-SF1008D tiene Auto MDI/MDIX según ficha oficial. Esto no prueba la función en los dos puertos WAN del tránsito. Medir cada recorrido y registrar metros reales: no reutilizar una estimación vieja como relevamiento.
+Ver [tabla de puertos](01-armado-fisico.md). Cat 5e/6 terminado; longitudes y etiquetas físicas por relevar. Los números de puertos de switch indicados son una convención propuesta, no evidencia fotográfica completa.
 
-| Cable | Recorrido | Metros reales |
-|---|---|---|
-| C01 | PC-ADM a SW-ADM puerto 1 | Por medir |
-| C02 | HOST-01 a SW-ADM puerto 2 | Por medir |
-| C03 | AP-ADM Ethernet a SW-ADM puerto 3 | Por medir |
-| C04 | R-ADM LAN 1 a SW-ADM puerto 4 | Por medir |
-| C05 | R-ADM WAN a R-SOP WAN | Por medir |
-| C06 | PC-SOP a R-SOP LAN 1 | Por medir |
-| C07 | AP-SOP LAN 1 a R-SOP LAN 2 | Por medir |
-
-Usar esta tabla como lista de compra y relevar cada longitud antes de adquirir tramos. Se puede llevar un octavo cable como repuesto opcional.
-
-## Alimentación
-
-Individualizar fuente del TL-SF1008D, del WR850N, del MW325R, del WA830RE y del Zyxel. Confirmar tensión, polaridad y corriente compatible con cada etiqueta. Agregar alimentación/cargador de cada PC y tomas suficientes. No intercambiar fuentes por semejanza del conector. No se requieren rack, UPS, patch panel ni crimpadora al usar cables terminados.
-
-Si una PC no tiene RJ45, requiere un adaptador USB-Ethernet compatible. No se supone que ya exista ni que haga falta una segunda interfaz en HOST-01: este diseño usa routers físicos y Server con una sola NIC de datos.
+Usar fuentes correspondientes y verificar etiqueta/polaridad/corriente. WA830RE: 9 V / 0,6 A; MW325R: 5 V / 0,6 A según etiqueta. No intercambiar por semejanza de conector. Switch y R-01 requieren sus fuentes propias. Sin rack/UPS/patch panel obligatorio para esta prueba.

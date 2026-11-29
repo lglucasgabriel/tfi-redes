@@ -1,11 +1,7 @@
 # Contexto operativo
 
-TecnoSoporte representa una pequeña empresa con Administración y Soporte Técnico. El objetivo es implementar y defender el TFI de Redes 2026 con servicios Windows Server, dos AP, clientes cableados y móviles.
+TecnoSoporte implementa el TFI Redes 2026 para Administración y Soporte. Estado al 29/11: prueba de un router R-01 WR850N con WAN .1/26 en ADM y LAN .65/26 en SOP. WA830RE .2 AP-ADM al switch TL-SF1008D; Mercusys .66 AP-SOP por LAN-LAN al WR850N. Zyxel reserva tras acceso administrativo limitado. Sin Internet, VLAN, pfSense ni tránsito /30 actual.
 
-La topología única de este repositorio es la seleccionada en docs/diagramas/topologia-seleccionada.png: dos routers físicos con un enlace WAN a WAN de tránsito; una LAN por área; WA830RE en Administración y Zyxel en Soporte. La PC anfitriona aloja Windows Server virtual en Administración.
+La migración es experimental, no validación final. Gateway WAN .10 provisional por rechazo de cero; no es router válido. G1 pendiente de identidades, ping tras regla ICMP en PC-ADM, capturas sin NAT, tabla efectiva y persistencia R-01. G2 pendiente; DHCP local apagado, relay solo observado en menú. Server/AD/DNS/servicios previstos, no probados.
 
-No hay salida a Internet en este diseño. El enlace entre WAN no se trata como conexión al proveedor. Los nombres comerciales de los puertos no prueban capacidad de routing: deben aprobarse las pruebas de las etapas 00 y 02.
-
-Las guías anteriores se reemplazaron y no se consideran instrucciones vigentes. La documentación actual no asigna tareas a personas. Estado inicial: diseño seleccionado y PC conectadas según información previa; puertos definitivos, AP, routing, relay y servicios aún pendientes de verificación para esta topología.
-
-El contexto compartido describe decisiones técnicas y evidencia, no memoria privada de agentes. Cualquier cambio de arquitectura debe quedar registrado y reflejarse en tablas, imagen, pruebas, Packet Tracer e informe final.
+Leer docs/estado.md y sesiones/2026-11-29-migracion-r01.md antes de continuar. La publicación del progreso fue solicitada explícitamente aunque la prueba esté incompleta. Respetar neutralidad, secretos y separación de hechos observados, informados y pendientes. No hay recordatorio automático ni permisos para cambios adicionales por el solo hecho de leer estas guías.

@@ -45,12 +45,18 @@ for name, scope in plan['dhcp'].items():
         errors.append(f'Pool incluye IP fija: {name}')
     if ip.ip_address(scope['gateway']) not in nets[name]:
         errors.append(f'Gateway fuera de ámbito: {name}')
-if plan['cables_en_uso'] != 7 or plan['internet'] or plan['nat_entre_lans']:
+if plan['cables_en_uso'] != 4 or plan['internet'] or plan['nat_entre_lans']:
     errors.append('Plan distinto del diseño seleccionado')
+if set(nets) != {'administracion', 'soporte'}:
+    errors.append('La prueba R-01 requiere exactamente dos segmentos')
+if plan['interfaces'].get('R-01-WAN') != '192.168.50.1/26' or plan['interfaces'].get('R-01-LAN') != '192.168.50.65/26':
+    errors.append('Interfaces R-01 incoherentes')
+if plan['validacion']['G1'] != 'pendiente' or plan['validacion']['G2'] != 'pendiente':
+    errors.append('Actualizar evidencia antes de cambiar las validaciones del cierre registrado')
 pdf = root/'consigna/TFI-Redes-2026.pdf'
 if hashlib.sha256(pdf.read_bytes()).hexdigest() != 'a34798c82e292025a1b6c62512e62feb688a7e18d3003e7a9bfa684232f75818':
     errors.append('El PDF difiere del original registrado')
-image = root/'docs/diagramas/topologia-seleccionada.png'
+image = root/'docs/diagramas/topologia-r01.svg'
 if not image.is_file() or image.stat().st_size < 1000:
     errors.append('Falta la imagen seleccionada')
 if errors:

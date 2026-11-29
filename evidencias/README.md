@@ -1,7 +1,7 @@
 # Evidencias
 
-Estado inicial: sin pruebas físicas verificadas de esta topología. Usar la plantilla de resultado y relacionar cada evidencia con una prueba de etapa 14.
+Ver [resultados resumidos del 28–29/11](2026-11-29-resultados.md). Hay capturas y salidas aportadas en sesión, con distinto alcance; no hay capturas Wireshark ni validación G1/G2 final. No confundir configuración persistida de AP con servicios integrados aprobados.
 
-Nombre sugerido: `AAAA-MM-DD_Txx_ID-equipo_descripcion.ext`. No incluir nombres personales, claves ni capturas sin revisar. La imagen elegida es una propuesta, no una prueba de funcionamiento.
+No se adjuntan en bruto las fotografías: algunas muestran claves, números de serie y datos de red doméstica. Los resultados se transcriben con etiquetas genéricas. Credenciales y respaldos permanecen privados; subir solo evidencia específica revisada. Nombre sugerido AAAA-MM-DD_Txx_ID-equipo_descripcion.ext. El diagrama es representación técnica, no prueba física. Salidas locales y pcap privados por defecto.
 
-Las salidas de scripts van a salidas-locales/ y no se publican automáticamente. Revisar y anonimizar antes de copiar una evidencia necesaria aquí. Los pcap/pcapng se conservan privados por defecto; publicar solo una versión explícitamente revisada y pertinente.
+[Selección de capturas revisadas](capturas-revisadas.md). Se excluyen las que muestran credenciales o identificadores personales.

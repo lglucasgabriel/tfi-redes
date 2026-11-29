@@ -4,15 +4,15 @@
 
 Leer README.md, docs/estado.md, docs/arquitectura.md, docs/decisiones.md, docs/inventario.md y la etapa correspondiente. La fuente académica es consigna/TFI-Redes-2026.pdf.
 
-## Diseño elegido
+## Infraestructura en prueba
 
-- Dos LAN: Administración `192.168.50.0/26`, Soporte `192.168.50.64/26`.
-- Tránsito `192.168.50.128/30`, WAN del TL-WR850N a WAN del MW325R.
-- WR850N es R-ADM; MW325R es R-SOP; TL-SF1008D es el switch de Administración.
-- WA830RE es AP-ADM; Zyxel VMG5940-T20K es AP-SOP. Belkin y MT882 son reserva sin conexión.
-- Server virtual SRV-01 en Administración, dominio tecno.test y DHCP central con relay en R-SOP.
-- No Internet, VLAN, pfSense, NAT entre LAN ni otro cable LAN a LAN entre los routers.
-- La selección está acordada; la viabilidad del firmware NO está verificada. Respetar G1 y G2. No convertir una limitación en una configuración supuesta.
+- Leer docs/arquitectura.md, docs/estado.md y el relevo del 29/11/2026.
+- R-01 WR850N único router: WAN .1/26 ADM, LAN .65/26 SOP. Sin tránsito /30 actual.
+- TL-SF1008D único switch externo ADM; WA830RE .2 AP-ADM; MW325R .66 AP-SOP por LAN-LAN, WAN vacía. Zyxel/Belkin/MT882 reserva.
+- SRV-01 .10 previsto en ADM, dominio tecno.test; relay previsto en R-01 LAN, no en Mercusys.
+- Gateway WAN .10 es concesión provisional abierta, no router válido. No convertirla en recomendación final.
+- Sin Internet, VLAN, pfSense ni NAT entre LAN como objetivo. G1/G2 pendientes; no declarar aprobación por pings parciales o documentación.
+- El diseño anterior y su PNG son históricos. Publicar avances no equivale a aceptar arquitectura final.
 
 ## Documentación neutral
 
