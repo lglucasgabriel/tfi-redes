@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
 <title id="title">TecnoSoporte: infraestructura experimental R-01</title>
-<desc id="desc">Administración por WAN y Soporte por LAN del WR850N, dos AP y un solo switch externo. G1 y G2 pendientes.</desc>
+<desc id="desc">Administración por WAN y Soporte por LAN del WR850N, dos AP y un solo switch externo. ICMP sin NAT comprobado con SPI IPv4 off; cierre formal G1 y G2 pendientes.</desc>
 <rect width="1200" height="660" fill="#f4f7fa"/>
 <g font-family="Arial,sans-serif" fill="#172b40">
 <text x="40" y="45" font-size="26" font-weight="bold">TecnoSoporte · Prueba controlada · 29/11/2026</text>
-<text x="40" y="77" font-size="18">Sin Internet · Sin tránsito /30 · G1 / G2 pendientes</text>
+<text x="40" y="77" font-size="18">ICMP sin NAT probado · SPI IPv4 off · Cierre G1 / G2 pendiente</text>
 <rect x="30" y="110" width="440" height="410" rx="12" fill="#fff2be" stroke="#ae8b27"/>
 <rect x="730" y="110" width="440" height="410" rx="12" fill="#ccf1ef" stroke="#277d79"/>
 <text x="55" y="145" font-size="21" font-weight="bold">Administración · 192.168.50.0/26</text>

@@ -26,3 +26,7 @@ El Mercusys conservaba .65 y DHCP sin respuesta: PC obtuvo APIPA 169.254.x.x. AR
 La tabla DHCP mostraba concesión anterior .65 para PC, incompatible con gateway R-01 si se conserva. Confirmar PC .120 manual antes de integrar; una concesión residual no demuestra DHCP activo. IP fija .66 evita conflicto con R-01 .65.
 
 Uplink **LAN Mercusys → LAN amarillo WR850N**. No usar WAN ni conectar al switch ADM. Se indicó respaldo posterior mediante System Tools; su archivo privado no fue inspeccionado. Persistencia tras reboot confirmada por operador; faltan evidencias de seguridad radio y captura de puente con tráfico integrado.
+
+## Validación posterior integrada
+
+PC-SOP .120 asociada a TFI-Soporte intercambió ICMP con PC-ADM .60; captura en SOP recibió origen .60 preservado y captura en ADM recibió origen .120. El puente LAN/Wi-Fi participa en el recorrido probado. Reinicio de R-01 seguido de reconexión al SSID correcto conservó alcance informado 4/4. Esto no sustituye la verificación WPA2/AES/WPS pendiente ni DHCP. Ver [evidencia](../evidencias/2026-11-29-routing-verificado.md).

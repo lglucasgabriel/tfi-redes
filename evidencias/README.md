@@ -5,3 +5,5 @@ Ver [resultados resumidos del 28–29/11](2026-11-29-resultados.md). Hay captura
 No se adjuntan en bruto las fotografías: algunas muestran claves, números de serie y datos de red doméstica. Los resultados se transcriben con etiquetas genéricas. Credenciales y respaldos permanecen privados; subir solo evidencia específica revisada. Nombre sugerido AAAA-MM-DD_Txx_ID-equipo_descripcion.ext. El diagrama es representación técnica, no prueba física. Salidas locales y pcap privados por defecto.
 
 [Selección de capturas revisadas](capturas-revisadas.md). Se excluyen las que muestran credenciales o identificadores personales.
+
+- [Routing verificado, capturas revisadas y límites E18–E31](2026-11-29-routing-verificado.md).

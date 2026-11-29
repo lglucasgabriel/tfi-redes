@@ -1,10 +1,10 @@
 # TecnoSoporte · TFI de Redes 2026
 
-Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D único switch externo en ADM. Sin Internet, VLAN ni pfSense. **G1/G2 siguen pendientes y gateway WAN .10 es provisional, no solución final.**
+Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D único switch externo en ADM. Sin Internet, VLAN ni pfSense. **ICMP entre dos PC verificado sin NAT y repetido tras reinicio, con SPI IPv4 off. G1 mantiene cierre formal pendiente por rutas/gateway WAN .10; G2 pendiente.**
 
 ![Topología experimental actual](docs/diagramas/topologia-r01.svg)
 
-Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–29/11/2026 y no declara validación final. Server y servicios siguen previstos.
+Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–29/11/2026 y no declara validación final. Server y servicios siguen previstos. Ver [pruebas nuevas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
 
 La [imagen WAN-WAN anterior](docs/diagramas/topologia-seleccionada.png) y el [registro previo](docs/historial-router-dos-lan-transito.md) se conservan como historia, no instrucciones de montaje actual.
 

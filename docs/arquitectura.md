@@ -1,12 +1,12 @@
 # Arquitectura en implementación experimental — R-01
 
-Actualizado: 29/11/2026. Dos LAN, un router físico y dos AP. **G1 y G2 pendientes**. La migración fue autorizada como prueba controlada; el diseño anterior se conserva en Git y en [el registro histórico](historial-router-dos-lan-transito.md). No se declara infraestructura final validada.
+Actualizado: 29/11/2026. Dos LAN, un router físico y dos AP. **ICMP entre hosts sin NAT y persistencia tras reinicio comprobados; G1 pendiente de cierre formal por tabla efectiva/gateway, G2 pendiente**. La migración fue autorizada como prueba controlada; el diseño anterior se conserva en Git y en [el registro histórico](historial-router-dos-lan-transito.md). No se declara infraestructura final validada.
 
 ## Topología y roles
 
 ```text
 PC-ADM (.60, Ethernet) ── SW-ADM TL-SF1008D ── WAN R-01 (.1/26)
-                           │                        │ routing sin NAT por verificar
+                           │                        │ ICMP sin NAT comprobado
                            ├── AP-ADM WA830RE (.2)  LAN R-01 (.65/26)
                            │      └── Wi-Fi ADM        │
                            └── HOST-01 (.11, previsto) └── LAN AP-SOP MW325R (.66)
@@ -43,3 +43,7 @@ El formulario rechazó 0.0.0.0 con error 80301. Se observó una WAN guardada con
 Dominio tecno.test, NetBIOS TECNO, OU TFI2026 con Usuarios/Grupos/Equipos; SRV-01 permanece en Domain Controllers. Cuentas adm01, adm02, sop01, sop02, sop03; grupos GG_Administracion y GG_Soporte. SMB Administracion, Soporte y Comun con permisos diferenciados; intranet.tecno.test → .10 mediante IIS. Una NIC del Server en Administración y conmutador externo de Hyper-V, sin NAT del hipervisor.
 
 DHCP central en .10 y relay **en R-01 LAN .65**, no en Mercusys. Relay disponible en el panel, pero no configurado/validado en esta etapa. Ambos AP y el servidor DHCP local de R-01 deben permanecer apagados como servidores DHCP; el modo relay futuro no equivale a servidor local. No activar servicios dependientes como si G1 ya estuviera aprobado.
+
+## Condiciones verificadas de forwarding
+
+Las PC .60 Ethernet ADM y .120 Wi-Fi SOP intercambiaron ping 4/4 en ambos sentidos. Capturas en ambos receptores conservan origen; tras reiniciar R-01 se repitieron pings exitosos según operador. R-01 tiene SPI IPv4 **desactivado** como concesión autorizada del laboratorio: con SPI activo ADM→SOP no llegaba al receptor aun con ruta corregida. Firewalls Windows permanecen activos con reglas ICMP de host limitadas. Ver [evidencia](../evidencias/2026-11-29-routing-verificado.md). Alta, IP y reglas para otros clientes en [incorporación](incorporar-dispositivos.md). No se validaron aún protocolos de Server ni DHCP Relay.

@@ -1,6 +1,6 @@
 # 14 Pruebas, evidencias y entrega
 
-Registrar resultados con plantillas/resultado.md. Consultar estado actual y resultados parciales en evidencias/2026-11-29-resultados.md; ninguna prueba integrada se aprueba por esta actualización. No reemplazar resultado observado por «debería funcionar».
+Registrar resultados con plantillas/resultado.md. Consultar estado actual y resultados parciales en evidencias/2026-11-29-resultados.md; la evidencia nueva de ICMP sin NAT y reinicio está en [routing verificado](../evidencias/2026-11-29-routing-verificado.md); no equivale a aprobar servicios pendientes. No reemplazar resultado observado por «debería funcionar».
 
 | ID | Acción | Aceptación |
 |---|---|---|
@@ -38,3 +38,7 @@ Registrar resultados con plantillas/resultado.md. Consultar estado actual y resu
 Explicar las dos LAN y el uso experimental de WAN/LAN del único router; distinguirlo del tránsito histórico. Mostrar una ruta de ida y vuelta, DHCP desde Soporte, resolución DNS y una sesión del dominio. Demostrar permisos permitidos/rechazados, móviles, GPO, intranet y una captura TCP/UDP.
 
 No afirmar que dos SSID crean separación ni que un ping demuestra todos los servicios. Explicar la falta de Internet, los puntos únicos de falla y el alcance de simplificar roles en una VM. Si el hardware impide G1/G2, informar esa condición y acordar la revisión del diseño antes de declarar cumplida la implementación.
+
+## Avance real registrado
+
+T03 tiene ICMP bidireccional entre dos hosts con origen preservado; G1 conserva cierre formal pendiente por tabla efectiva/gateway WAN. T18 se comprobó solo para forwarding tras reiniciar R-01 (resultado informado), no para Server ni toda la infraestructura. Funcionó con SPI IPv4 off, condición que debe incluirse en la defensa. G2 y pruebas de servicios siguen pendientes. Pktmon fue la herramienta nativa usada en esta fase; no se declara realizada T16/Wireshark ni satisfecha la totalidad del monitoreo académico.

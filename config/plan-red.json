@@ -1,5 +1,5 @@
 {
-  "estado": "implementacion_experimental_G1_G2_pendientes",
+  "estado": "routing_ICMP_sin_NAT_verificado_cierre_G1_y_G2_pendientes",
   "internet": false,
   "nat_entre_lans": false,
   "segmentos": {
@@ -52,9 +52,16 @@
   "validacion": {
     "G1": "pendiente",
     "G2": "pendiente",
-    "sin_nat_capturado": false,
+    "sin_nat_capturado": true,
     "relay": "menu_observado_no_validado",
-    "server_servicios": "previstos_no_confirmados"
+    "server_servicios": "previstos_no_confirmados",
+    "icmp_bidireccional": "verificado_4_de_4",
+    "reinicio_r01": "pings_bidireccionales_4_de_4_informados_tras_corregir_SSID",
+    "evidencia_routing": "evidencias/2026-11-29-routing-verificado.md",
+    "pendientes_G1": [
+      "tabla_rutas_efectiva",
+      "tratamiento_gateway_WAN_provisional"
+    ]
   },
   "roles": {
     "R-01": "TL-WR850N V3",
@@ -66,5 +73,10 @@
       "F7D5301 v1",
       "MT882"
     ]
+  },
+  "seguridad_router": {
+    "spi_ipv4": false,
+    "alcance": "concesion_autorizada_laboratorio_aislado",
+    "firewalls_windows": "activos_reglas_ICMP_limitadas"
   }
 }

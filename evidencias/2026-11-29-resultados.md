@@ -23,3 +23,7 @@ Fuentes: capturas y texto de terminal proporcionados en la sesión. No se public
 | E17 | SOP → .60 tras regla | **Pendiente**; sesión pausada antes de repetir |
 
 G1: pendiente. G2: pendiente. Se requiere evidencia de hosts distintos, interfaces/rutas y ausencia de NAT, además de reinicio de R-01. Los éxitos parciales no justifican afirmar que el firewall Windows era la única causa ni que toda la infraestructura ya funciona.
+
+## Continuación posterior
+
+Este registro E01–E17 conserva el estado inicial; los pendientes de hosts, capturas ICMP y pings tras reinicio avanzaron después. Consultar [E18–E31: routing verificado](2026-11-29-routing-verificado.md) y [estado vigente](../docs/estado.md). SPI IPv4 pasó a off con autorización y las pruebas funcionales resultaron exitosas. Cierre formal G1 por tabla/gateway y G2 continúan pendientes.

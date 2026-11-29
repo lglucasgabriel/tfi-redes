@@ -6,12 +6,12 @@ Leer README.md, docs/estado.md, docs/arquitectura.md, docs/decisiones.md, docs/i
 
 ## Infraestructura en prueba
 
-- Leer docs/arquitectura.md, docs/estado.md y el relevo del 29/11/2026.
+- Leer docs/arquitectura.md, docs/estado.md y sesiones/2026-11-29-routing-verificado.md; migración conserva el estado anterior.
 - R-01 WR850N único router: WAN .1/26 ADM, LAN .65/26 SOP. Sin tránsito /30 actual.
 - TL-SF1008D único switch externo ADM; WA830RE .2 AP-ADM; MW325R .66 AP-SOP por LAN-LAN, WAN vacía. Zyxel/Belkin/MT882 reserva.
 - SRV-01 .10 previsto en ADM, dominio tecno.test; relay previsto en R-01 LAN, no en Mercusys.
 - Gateway WAN .10 es concesión provisional abierta, no router válido. No convertirla en recomendación final.
-- Sin Internet, VLAN, pfSense ni NAT entre LAN como objetivo. G1/G2 pendientes; no declarar aprobación por pings parciales o documentación.
+- Sin Internet, VLAN, pfSense ni NAT entre LAN como objetivo. ICMP bidireccional sin NAT capturado y pings repetidos tras reboot; SPI IPv4 off, firewalls Windows on con ICMP limitado. G1 pendiente de cierre formal por tabla efectiva/gateway; G2 pendiente. No extender estas pruebas a servicios no instalados.
 - El diseño anterior y su PNG son históricos. Publicar avances no equivale a aceptar arquitectura final.
 
 ## Documentación neutral
