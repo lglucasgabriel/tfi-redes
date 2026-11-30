@@ -1,5 +1,7 @@
 # Evidencias
 
+- [Incidente posterior: recuperación de enlace y SMB R01–R10](2026-11-30-recuperacion-smb.md), base de la rutina de arranque/defensa.
+
 Ver [resultados resumidos del 28–29/11](2026-11-29-resultados.md). Hay capturas y salidas aportadas en sesión, con distinto alcance; la evidencia nueva de Wireshark, clientes/móviles y monitoreo está en C01–C20; conserva límites G1 y seguimiento DHCP. No confundir configuración persistida de AP con servicios integrados aprobados.
 
 No se adjuntan en bruto las fotografías: algunas muestran claves, números de serie y datos de red doméstica. Los resultados se transcriben con etiquetas genéricas. Credenciales y respaldos permanecen privados; subir solo evidencia específica revisada. Nombre sugerido AAAA-MM-DD_Txx_ID-equipo_descripcion.ext. El diagrama es representación técnica, no prueba física. Salidas locales y pcap privados por defecto.

@@ -1,5 +1,7 @@
 # Contexto operativo vigente — pruebas y cierre del 30/11/2026
 
+Después del cierre ocurrió segundo incidente ARP externo de VM y reconexión SMB; MAC de gateway recuperada tras reiniciar ASIX del HOST, 445 desde SOP finalmente estableció TCP y S:/Z: abrieron según operador. Causa de recurrencia sin confirmar; no se cambiaron ACL y usuario aclaró que nunca aplicó bloqueo de IP. Leer docs/rutina-antifallo-inicial.md y evidencias/2026-11-30-recuperacion-smb.md. Reinicio de ASIX es condicional, no rutina obligatoria ni garantía preventiva.
+
 Leer [estado](docs/estado.md), [último relevo](sesiones/2026-11-30-clientes-monitoreo-cierre.md) y [C01–C20](evidencias/2026-11-30-clientes-monitoreo-cierre.md). Ya no rige como próximo paso «esperar a compañeros»: los clientes reales y móviles se probaron.
 
 WR850N WAN .1/26 ADM y LAN .65/26 SOP, dos switches (SW-SOP no administrable, modelo/puertos pendientes), AP-ADM WA830RE .2 y AP-SOP MW325R .66 LAN-LAN, WAN Mercusys vacía. Dos /26, sin Internet/VLAN/NAT, SPI IPv4 off autorizado en laboratorio, Windows Firewall on. G1 formal tabla efectiva/gateway WAN .10 provisional aún pendiente; Server no enruta.

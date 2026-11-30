@@ -1,5 +1,7 @@
 # Diagnóstico y recuperación
 
+Para la demostración, seguir [Rutina antifallo inicial](rutina-antifallo-inicial.md). El segundo episodio ASIX/SMB y recuperación de S:/Z: están en [R01–R10](../evidencias/2026-11-30-recuperacion-smb.md); no hubo cambios de ACL ni bloqueo IP aplicado.
+
 ## Secuencia
 
 1. Alimentación/fuente y cable correcto.

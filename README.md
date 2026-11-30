@@ -4,6 +4,8 @@ Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (
 
 **Para compañeros y sus IAs: empezar por [conectar la PC, entender ipconfig y probar](docs/guia-companeros-ias.md).**
 
+**Antes de defender: [Rutina antifallo inicial](docs/rutina-antifallo-inicial.md)** — cableado, orden de arranque, chequeos y recuperación ASIX/SMB, indicando qué ejecutar en cada equipo.
+
 ![Topología experimental actual](docs/diagramas/topologia-r01.svg)
 
 Leer [estado y próximo paso](docs/estado.md), [registro inicial de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–30/11/2026 y no declara validación final. SRV-01 tiene AD/DNS, DHCP/relay, grupos, shares/ACL, GPO y web con pruebas de clientes ADM/SOP; el detalle vigente y sus límites están en estado. Para retomar leer [guía del equipo](docs/retomar-con-equipo.md), [accesos](docs/accesos-equipo.md) y [último relevo](sesiones/2026-11-30-clientes-monitoreo-cierre.md). Ver [sesión Server](sesiones/2026-11-29-server-ad-dhcp.md) y [evidencia de servicios](evidencias/2026-11-29-server-ad-dhcp.md). Ver [pruebas previas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
