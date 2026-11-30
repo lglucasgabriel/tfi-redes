@@ -1,6 +1,6 @@
 # Estado de implementación — 30/11/2026, preparado para reunión con el equipo
 
-**Servidor configurado: AD/DNS, DHCP en ambas LAN mediante relay, cinco cuentas/grupos, ACL NTFS/SMB, GPO e intranet.** Pruebas de permisos, unidades y bloqueo con clientes definitivos todavía pendientes. Apagado/desconexión general autorizado, pero estado físico final y nuevo arranque no confirmados.
+**Servidor configurado: AD/DNS, DHCP en ambas LAN mediante relay, cinco cuentas/grupos, ACL NTFS/SMB, GPO e intranet.** Pruebas de permisos, unidades y bloqueo con clientes definitivos todavía pendientes. El equipo ya está reunido y el operador informó incorporación del switch SOP no administrable; modelo, puertos y resultados nuevos todavía por relevar. El estado de arranque actual se comprueba antes de las pruebas.
 
 | Elemento | Estado confirmado / alcance |
 |---|---|
@@ -28,3 +28,7 @@ Usar [guía para el equipo](retomar-con-equipo.md) e [instrucciones de acceso](a
 Las IP .60/.120 ya son históricas; revisar reglas ICMP antes de usarlas con clientes .20/.80 u otras concesiones. No apagar firewalls. Acceso por IP/nombre/sector no sustituye validar permisos con usuario común. Credenciales confirmadas en archivo privado fuera del repo; claves administrativas/Wi-Fi no verificadas no se inventan.
 
 Registro completo: [sesión](../sesiones/2026-11-30-preparacion-equipo.md) y [evidencias F01–F20](../evidencias/2026-11-30-servicios-y-respaldo.md). Relevos del29/11 conservan sus estados anteriores. Ninguna prueba adicional o restauración se ejecutó por publicar documentación.
+
+## Inicio de pruebas con compañeros
+
+Cada compañero debe leer [la guía de conexión e ipconfig para su IA](guia-companeros-ias.md), elegir sector, dejar IP/DNS automáticos y devolver resultados de su adaptador real. DHCP lo entrega SRV-01 .10; relay WR850N sirve SOP. Nuevo switch SOP conectado según operador; sin prueba de sus nuevas PC aún. WR940N V6 solo consultado, se conserva WR850N. No repetir pasos de creación de servicios ni trasladar .20/.80 como IP manuales. Claves siguen por canal privado.

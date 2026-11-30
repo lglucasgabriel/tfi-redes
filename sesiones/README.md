@@ -8,3 +8,5 @@ Guardar relevos por fecha y etapa usando plantillas/relevo.md. No hay asignacion
 - [Server, AD/DNS y ámbitos DHCP inactivos: último relevo](2026-11-29-server-ad-dhcp.md).
 
 - [Último relevo30/11: preparación para el equipo, respaldos y límites de pruebas](2026-11-30-preparacion-equipo.md).
+
+- [Inicio de pruebas con compañeros y guía para sus IAs](2026-11-30-inicio-pruebas-clientes.md).

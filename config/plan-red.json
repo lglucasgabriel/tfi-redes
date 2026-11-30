@@ -50,7 +50,6 @@
     "GG_Administracion",
     "GG_Soporte"
   ],
-  "cables_en_uso": 4,
   "variante_cableado": "PC_ADM_y_host_HyperV_compartidos_PC_SOP_WiFi_cuatro_enlaces",
   "cables_objetivo_con_HOST01_y_PC_SOP_cableada": 6,
   "gateway_wan_provisional": "192.168.50.10",
@@ -92,7 +91,8 @@
       "VMG5940-T20K",
       "F7D5301 v1",
       "MT882"
-    ]
+    ],
+    "SW-SOP": "switch_no_administrable_agregado_informado_modelo_pendiente"
   },
   "seguridad_router": {
     "spi_ipv4": false,
@@ -227,5 +227,15 @@
     "SysVolCheck",
     "NetLogons",
     "Services"
-  ]
+  ],
+  "cables_base_historicos_sin_SW_SOP": 4,
+  "cables_en_uso": null,
+  "cables_base_esperados_con_SW_SOP": 5,
+  "conteo_cables": "pendiente_relevar_nuevo_switch_y_PC_companeros",
+  "SW_SOP": {
+    "agregado_informado": true,
+    "uplink_previsto": "LAN_WR850N",
+    "modelo": null,
+    "puertos_y_pruebas": "pendientes"
+  }
 }

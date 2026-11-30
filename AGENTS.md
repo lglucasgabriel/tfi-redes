@@ -8,7 +8,7 @@ Leer README.md, docs/estado.md, docs/arquitectura.md, docs/decisiones.md, docs/i
 
 - Leer docs/arquitectura.md, docs/estado.md y sesiones/2026-11-30-preparacion-equipo.md y docs/retomar-con-equipo.md; relevos anteriores conservan estados históricos.
 - R-01 WR850N único router: WAN .1/26 ADM, LAN .65/26 SOP. Sin tránsito /30 actual.
-- TL-SF1008D único switch externo ADM; WA830RE .2 AP-ADM; MW325R .66 AP-SOP por LAN-LAN, WAN vacía. Zyxel/Belkin/MT882 reserva.
+- TL-SF1008D switch ADM y switch no administrable SOP añadido según operador, modelo/pruebas por relevar; WA830RE .2 AP-ADM; MW325R .66 AP-SOP por LAN-LAN, WAN vacía. Zyxel/Belkin/MT882 reserva.
 - SRV-01 .10 fijo en Hyper-V del host/PC-ADM ahora DHCP .20, vSwitch-ADM ASIX. SOP DHCP .80 temporal. DHCP/relay activos, DORA/giaddr .65 capturados, persistencia confirmada; no repetir creación. AD/DNS/PTR, cuentas/grupos, NTFS/SMB, GPO e IIS configurados; accesos alumno/GPO cliente y HTTP SOP/móviles pendientes. Contraseñas/DSRM en archivo privado fuera del checkout por elección expresa del operador.
 - Gateway WAN .10 es concesión provisional abierta, no router válido. No convertirla en recomendación final.
 - Sin Internet, VLAN, pfSense ni NAT entre LAN como objetivo. ICMP bidireccional sin NAT capturado y pings repetidos tras reboot; SPI IPv4 off, firewalls Windows on con ICMP limitado. G1 pendiente de cierre formal por tabla efectiva/gateway; G2 funcional probado con dos PC, cierre integrado móviles pendiente. Distinguir ACL SMB y GPO configuradas de acceso/aplicación aún no probados; IIS solo Server/ADM. Host .11 es reserva, no dirección aplicada; PC-SOP actual temporal.
@@ -37,3 +37,7 @@ Al finalizar, actualizar docs/estado.md con hechos, registrar pruebas y un relev
 ## Cierre operativo 30/11
 
 Usar IP de concesión actual, no reglas/comandos anclados a .60/.120 sin revisión. GPO y exportación VM privadas documentadas; no restauración comprobada. Contraseñas comunicadas en conversación no se vuelcan a Git: operador eligió archivo privado al confirmar que repo es público. Documentar identidad/uso sin valores secretos. No importar copia del DC junto al original. Pendiente reconectar/arrancar y validar con PC definitivas, sin repetir lo ya creado.
+
+## Compañeros e IAs de clientes
+
+Leer docs/guia-companeros-ias.md. El equipo ya está reunido, SW-SOP adicional conectado informado; no se conocen modelo/puertos ni resultados de clientes nuevos. WR940N V6 no sustituyó WR850N. Una IA de compañero debe guiar solo su PC, interpretar adaptador correcto de ipconfig y coordinar cambios de Server/router; no reconfigurar infraestructura por errores de cliente. No asumir leases fijas .20/.80 ni unión al dominio por sufijo DHCP. El conteo de cables actual está por relevar, no mantener cuatro como cifra actual.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
 <title id="title">TecnoSoporte: infraestructura experimental R-01</title>
-<desc id="desc">Administración por WAN y Soporte por LAN del WR850N, dos AP y un solo switch externo. ICMP sin NAT comprobado con SPI IPv4 off; cierre formal G1 y G2 pendientes.</desc>
+<desc id="desc">Administración por WAN y Soporte por LAN del WR850N, dos AP, switch ADM y switch SOP añadido informado; enlaces nuevos por validar. ICMP sin NAT comprobado con SPI IPv4 off; cierre formal G1 y G2 pendientes.</desc>
 <rect width="1200" height="660" fill="#f4f7fa"/>
 <g font-family="Arial,sans-serif" fill="#172b40">
 <text x="40" y="45" font-size="26" font-weight="bold">TecnoSoporte · Prueba controlada · 30/11/2026</text>
@@ -10,7 +10,7 @@
 <text x="55" y="145" font-size="21" font-weight="bold">Administración · 192.168.50.0/26</text>
 <text x="755" y="145" font-size="21" font-weight="bold">Soporte · 192.168.50.64/26</text>
 <g stroke="#354e68" stroke-width="3" fill="none">
-<path d="M270 270H505 M695 270H820V365 M270 270V410 M270 270H100V195 M270 410H100"/>
+<path d="M270 270H505 M695 270H820V300 M820 348V365 M270 270V410 M270 270H100V195 M270 410H100"/>
 </g>
 <rect x="505" y="190" width="190" height="155" rx="10" fill="white" stroke="#354e68"/>
 <text x="525" y="220" font-size="20" font-weight="bold">R-01 WR850N</text>
@@ -19,12 +19,14 @@
 <text x="520" y="315" font-size="15">NAT off · SPI IPv4 off</text>
 <rect x="170" y="235" width="220" height="70" rx="8" fill="white" stroke="#354e68"/>
 <text x="185" y="264" font-size="19">SW-ADM TL-SF1008D</text>
-<text x="185" y="288" font-size="15">Único switch externo</text>
+<text x="185" y="288" font-size="15">Switch Administración</text>
 <text x="55" y="182" font-size="18">PC-ADM DHCP .20/26 · Hyper-V</text>
 <text x="55" y="440" font-size="18">AP-ADM WA830RE .2/26</text>
 <text x="55" y="469" font-size="16">Wi-Fi TFI-Administracion · WPA2/AES</text>
 <text x="55" y="500" font-size="15">PC-ADM aloja VM SRV-01 .10 · AD/DNS</text>
 <text x="760" y="220" font-size="17">Puertos LAN integrados en R-01</text>
+<rect x="755" y="300" width="360" height="48" rx="8" fill="white" stroke="#354e68"/>
+<text x="770" y="330" font-size="16">SW-SOP no administrable · enlaces por validar</text>
 <text x="760" y="365" font-size="19">AP-SOP MW325R .66/26</text>
 <text x="760" y="397" font-size="17">Uplink LAN-LAN · WAN vacía</text>
 <text x="760" y="430" font-size="17">Wi-Fi TFI-Soporte → DHCP .80/26</text>
