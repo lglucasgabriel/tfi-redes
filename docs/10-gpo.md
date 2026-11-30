@@ -1,32 +1,43 @@
 # 10 Directivas de grupo
 
-## Preparación
+## Configuración existente
 
-Clientes unidos a dominio, OU Equipos y Usuarios correctas, DNS y reloj estables. No aplicar GPO de cliente al controlador ni mover SRV-01 fuera de Domain Controllers.
+No crear duplicados. TFI-Equipos está vinculada a OU TFI2026/Equipos; TFI-Usuarios a Usuarios. Se crearon antes de tener clientes definitivos. No mover SRV-01 de Domain Controllers ni aplicar GPO de cliente al DC. Grupo/OU se refieren al objeto AD y usuario, no al sector del cable por sí solo.
 
-## GPO de equipos
+### TFI-Equipos
 
-1. Abrir Administración de directivas de grupo.
-2. Crear GPO TFI-Equipos vinculada a OU Equipos.
-3. Configuración de equipo → Configuración de Windows → Configuración de seguridad → Directivas locales → Opciones de seguridad: establecer Inicio de sesión interactivo Límite de inactividad del equipo en 300 segundos.
-4. Mantener firewall habilitado para el perfil de dominio. Usar reglas de servicio y origen limitadas al laboratorio; no abrir todos los puertos como política general.
+Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options → Interactive logon: Machine inactivity limit = **300 segundos**, configurado según operador. Vínculo y GPO habilitados en captura. Firewall de clientes debe mantenerse activo; no se creó una política global para apagarlo. Bloqueo real a5min pendiente.
 
-## GPO de usuarios
+### TFI-Usuarios
 
-1. Crear TFI-Usuarios vinculada a OU Usuarios.
-2. En directivas de usuario de escritorio/panel de control, habilitar protector de pantalla protegido con contraseña y tiempo de espera coherente si se utiliza esa demostración. Registrar la ruta exacta según plantillas instaladas.
-3. En Preferencias → Configuración de Windows → Asignaciones de unidades, crear unidad común hacia \\SRV-01\Comun.
-4. Si se agregan unidades privadas, orientar cada preferencia al grupo correspondiente. El mapeo no sustituye ACL de SMB/NTFS.
+User Configuration → Preferences → Windows Settings → Drive Maps, acción **Update**, Reconnect marcado, Connect as vacío, credencial del usuario:
 
-## Contraseñas y bloqueo del dominio
+| Letra | Ruta | Etiqueta | Item-level targeting |
+|---|---|---|---|
+| A: | \\SRV-01\Administracion | Administracion | TECNO\GG_Administracion, User in group |
+| S: | \\SRV-01\Soporte | Soporte | TECNO\GG_Soporte, User in group |
+| Z: | \\SRV-01\Comun | Comun | Sin filtro de sector; usuarios alcanzados por esta GPO |
 
-La directiva de contraseñas de cuentas de dominio se configura a nivel de dominio, no solo en OU Usuarios. Revisar la política efectiva y modificar la GPO de cuentas del dominio de manera controlada.
+No Computer in group ni Primary group. Lista A/S/Z y rutas observada; filtro A visible y S por procedimiento confirmado. No se configuraron credenciales embebidas. No se verificó retiro de mapeos tras cambios de membresía; si se requiere, preparar y probar expresamente. No se agregó política de protector de pantalla: bloqueo escogido a nivel equipo.
 
-Parámetros de laboratorio: longitud mínima 12, complejidad habilitada, historial 5, bloqueo después de 5 fallos, duración 15 minutos y reinicio de contador tras 15 minutos. Son decisiones del escenario, no una recomendación universal de producción.
+## Política efectiva de contraseñas/bloqueo
 
-No incluir contraseñas en capturas. Probar bloqueo solo con cuenta genérica de prueba y conservar una vía administrativa para desbloqueo; no bloquear la cuenta usada para configurar.
+Se editó **Default Domain Policy** en el dominio, no en OU Usuarios. Get-ADDefaultDomainPasswordPolicy después de gpupdate /force devolvió:
 
-## Verificación
+| Campo | Valor |
+|---|---|
+| MinPasswordLength | 12 |
+| PasswordHistoryCount | 5 |
+| ComplexityEnabled | True |
+| LockoutThreshold | 5 |
+| LockoutDuration | 00:15:00 |
+| LockoutObservationWindow | 00:15:00 |
+
+Maximum password age42d y minimum1d se dejaron como aparecían; no se aportó consulta efectiva de esos dos campos. Allow Administrator account lockout apareció Enabled accidentalmente; se indicó desmarcar Define this policy setting para Not Defined, pero no se revalidó esa opción separada. No probar bloqueo sobre cuenta administrativa usada para configurar. Estos valores son del laboratorio, no recomendación universal de producción.
+
+## Verificar en clientes al llegar
+
+Unir dominio, mover PC a Equipos, usar cuenta en Usuarios y comprobar DNS/hora. Ejecutar en cliente:
 
 ```powershell
 gpupdate /force
@@ -34,4 +45,8 @@ gpresult /r
 gpresult /h "$env:USERPROFILE\Desktop\GPO-TFI.html"
 ```
 
-Comprobar GPO aplicadas y no solamente vínculos creados. Cerrar sesión/reiniciar si el ajuste lo requiere. Esperar bloqueo de pantalla, reautenticar y verificar las unidades y sus permisos. Registrar evidencia revisada; el informe HTML puede contener datos del entorno que deben revisarse antes de publicarlo.
+Reiniciar/cerrar sesión si lo pide. Comprobar GPO aplicadas, bloqueo300s y unidades según grupo. gpupdate exitoso en Server solo confirma actualización del Server; no prueba aplicación en clientes. Revisar HTML antes de publicar.
+
+## Respaldo realizado
+
+Backup-GPO -All -Path C:\TFI\Respaldos\GPO devolvió cuatro registros y se copió la carpeta al host D:\TFI-Respaldos\GPO. Para futuras salidas usar **DisplayName**, no GpoDisplayName (propiedad errónea que dejó columna vacía). No repetir respaldo solo para cambiar presentación. No se ensayó restauración; la copia GPO no incluye usuarios/DC ni sustituye exportación VM o respaldo de estado del sistema.

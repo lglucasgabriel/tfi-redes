@@ -1,18 +1,18 @@
 # Arquitectura en implementación experimental — R-01
 
-Actualizado: 29/11/2026. Dos LAN, un router físico y dos AP. **ICMP entre hosts sin NAT y persistencia tras reinicio comprobados; G1 pendiente de cierre formal por tabla efectiva/gateway, G2 pendiente**. La migración fue autorizada como prueba controlada; el diseño anterior se conserva en Git y en [el registro histórico](historial-router-dos-lan-transito.md). No se declara infraestructura final validada.
+Actualizado: 30/11/2026. Dos LAN, un router físico y dos AP. **ICMP entre hosts sin NAT y persistencia tras reinicio comprobados; G1 pendiente de cierre formal por tabla efectiva/gateway, G2 funcional en dos PC, integración con móviles pendiente**. La migración fue autorizada como prueba controlada; el diseño anterior se conserva en Git y en [el registro histórico](historial-router-dos-lan-transito.md). No se declara infraestructura final validada.
 
 ## Topología y roles
 
 ```text
-PC-ADM/host (.60) ─┐
+PC-ADM/host (DHCP .20) ─┐
 VM SRV-01 (.10) ──┴─ vSwitch-ADM/ASIX ── SW-ADM ── WAN R-01 (.1/26)
                                          │                │ routing
                                          └─ AP-ADM (.2)   LAN R-01 (.65/26)
                                               │                │
                                            Wi-Fi ADM      LAN AP-SOP (.66)
                                                                │
-                                                          Wi-Fi PC-SOP (.120)
+                                                          Wi-Fi PC-SOP (DHCP .80)
 ```
 
 R-01 es el TL-WR850N. Su WAN sirve a Administración, no a un proveedor. Su switch LAN integrado sirve a Soporte. El único switch externo es el TL-SF1008D. El MW325R funciona como AP mediante puente LAN/Wi-Fi y DHCP apagado; su WAN queda vacía. Zyxel, Belkin y MT882 quedan fuera del montaje activo. No hay Internet, VLAN, pfSense ni tránsito /30 en esta prueba.
@@ -27,14 +27,14 @@ R-01 es el TL-WR850N. Su WAN sirve a Administración, no a un proveedor. Su swit
 | R-01 LAN | 192.168.50.65/26 | Gateway de Soporte |
 | AP-ADM WA830RE | 192.168.50.2/26 | Gestión; gateway .1 configurado durante preparación |
 | AP-SOP MW325R | 192.168.50.66/26 | LAN Manual; no hace routing para clientes |
-| PC-ADM de prueba | 192.168.50.60/26 | .1; DNS .10 operativo; .60 en vEthernet (vSwitch-ADM) |
-| PC-SOP de prueba | 192.168.50.120/26 | .65; DNS .10; Wi-Fi TFI-Soporte |
+| PC-ADM/host | 192.168.50.20/26 (DHCP observado) | .1; DNS/DHCP .10; vEthernet (vSwitch-ADM); no reserva confirmada |
+| PC-SOP temporal | 192.168.50.80/26 (DHCP observado) | .65; DNS/DHCP .10; Wi-Fi TFI-Soporte; no reserva confirmada |
 | SRV-01, instalado | 192.168.50.10/26 | .1; DNS propio .10; AD/DNS operativos |
-| HOST-01, reserva | 192.168.50.11/26 | No aplicado: host actual comparte PC-ADM .60; no duplicar .11 |
-| DHCP ADM, ámbito Inactive | .20–.49/26 | Gateway .1, DNS .10 |
-| DHCP SOP, ámbito Inactive | .80–.109/26 | Gateway .65, DNS .10 |
+| HOST-01, reserva | 192.168.50.11/26 | No aplicado: host actual comparte PC-ADM DHCP .20; no duplicar .11 |
+| DHCP ADM, ámbito Active | .20–.49/26 | Gateway .1, DNS .10 |
+| DHCP SOP, ámbito Active | .80–.109/26 | Gateway .65, DNS .10 |
 
-Cada /26 ofrece 62 hosts; las redes no se solapan. .60 y .120 quedan fuera de los pools. .129/.130 pertenecen al diseño histórico y no se usan en el montaje actual. Las dos redes deben aparecer directamente conectadas: no necesitan rutas estáticas entre sí.
+Cada /26 ofrece 62 hosts; las redes no se solapan. .60/.120 fueron IP manuales de diagnóstico y ya no están asignadas; .20/.80 son concesiones observadas dentro de los pools. .129/.130 pertenecen al diseño histórico y no se usan en el montaje actual. Las dos redes deben aparecer directamente conectadas: no necesitan rutas estáticas entre sí.
 
 ## Limitación abierta: gateway WAN
 
@@ -42,10 +42,14 @@ El formulario rechazó 0.0.0.0 con error 80301. Se observó una WAN guardada con
 
 ## Servicios instalados y pendientes
 
-Dominio tecno.test y NetBIOS TECNO ya creados, DNS A/SRV probado desde ambas LAN. Pendiente OU TFI2026 con Usuarios/Grupos/Equipos; SRV-01 permanece en Domain Controllers. Cuentas adm01, adm02, sop01, sop02, sop03; grupos GG_Administracion y GG_Soporte. SMB Administracion, Soporte y Comun con permisos diferenciados; intranet.tecno.test → .10 mediante IIS. Una NIC del Server en Administración y conmutador externo de Hyper-V, sin NAT del hipervisor.
+Dominio tecno.test y NetBIOS TECNO ya creados, DNS A/SRV probado desde ambas LAN. Creada OU TFI2026 con Usuarios/Grupos/Equipos; SRV-01 permanece en Domain Controllers. Cuentas adm01, adm02, sop01, sop02, sop03; grupos GG_Administracion y GG_Soporte. SMB Administracion, Soporte y Comun con permisos diferenciados; intranet.tecno.test → .10 mediante IIS. Una NIC del Server en Administración y conmutador externo de Hyper-V, sin NAT del hipervisor.
 
-DHCP central en .10 instalado/autorizado Running, ambos ámbitos configurados Inactive; sin concesión verificada. Relay **en R-01 LAN .65**, no en Mercusys. Relay disponible en el panel, pero no configurado/validado en esta etapa. Ambos AP y el servidor DHCP local de R-01 deben permanecer apagados como servidores DHCP; el modo relay futuro no equivale a servidor local. No activar servicios dependientes como si G1 ya estuviera aprobado.
+DHCP central en .10 instalado/autorizado Running, ambos ámbitos Active y concesiones .20/.80 verificadas. Relay **en R-01 LAN .65**, no en Mercusys. Relay configurado destino .10, giaddr .65 y DORA capturado; tras reinicio WR850N renovación SOP válida según operador. Ambos AP y el servidor DHCP local de R-01 deben permanecer apagados como servidores DHCP; el modo relay futuro no equivale a servidor local. No activar servicios dependientes como si G1 ya estuviera aprobado.
 
 ## Condiciones verificadas de forwarding
 
-Las PC .60 Ethernet ADM y .120 Wi-Fi SOP intercambiaron ping 4/4 en ambos sentidos. Capturas en ambos receptores conservan origen; tras reiniciar R-01 se repitieron pings exitosos según operador. R-01 tiene SPI IPv4 **desactivado** como concesión autorizada del laboratorio: con SPI activo ADM→SOP no llegaba al receptor aun con ruta corregida. Firewalls Windows permanecen activos con reglas ICMP de host limitadas. Ver [evidencia](../evidencias/2026-11-29-routing-verificado.md). Alta, IP y reglas para otros clientes en [incorporación](incorporar-dispositivos.md). Posteriormente DNS A/SRV fue validado desde ambas LAN; DHCP Relay y demás servicios siguen pendientes. Ver [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md).
+Las PC .60 Ethernet ADM y .120 Wi-Fi SOP intercambiaron ping 4/4 en ambos sentidos. Capturas en ambos receptores conservan origen; tras reiniciar R-01 se repitieron pings exitosos según operador. R-01 tiene SPI IPv4 **desactivado** como concesión autorizada del laboratorio: con SPI activo ADM→SOP no llegaba al receptor aun con ruta corregida. Firewalls Windows permanecen activos con reglas ICMP de host limitadas. Ver [evidencia](../evidencias/2026-11-29-routing-verificado.md). Alta, IP y reglas para otros clientes en [incorporación](incorporar-dispositivos.md). Posteriormente DNS A/SRV fue validado desde ambas LAN; DHCP Relay se verificó después; acceso SMB de alumno, GPO cliente e IIS SOP/móviles siguen pendientes. Ver [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md).
+
+## Servicios al cierre30/11
+
+Shares reales C:\Datos\Administracion/Soporte/Comun, NTFS/SMB según grupos. GPO TFI-Equipos300s y TFI-Usuarios unidadesA/S/Z; no prueba en clientes definitivos aún. IIS TFI-Intranet C:\TFI\Intranet, nombre intranet.tecno.test/.10 probado en Server/ADM, PTR canónico SRV-01. Copias privadas GPO y exportación Hyper-V, sin restauración ensayada. [Guía para el equipo](retomar-con-equipo.md).

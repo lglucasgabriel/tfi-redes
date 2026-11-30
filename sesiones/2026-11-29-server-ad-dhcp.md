@@ -56,3 +56,7 @@ G1 conserva cierre formal pendiente por tabla efectiva/gateway WAN .10; continua
 ## Ampliación de Soporte, aún no montada
 
 Se consultó agregar un switch no administrable: viable desde un LAN amarillo WR850N a un único uplink del switch SOP, clientes/Mercusys por LAN a ese switch, sin cambiar subred/gateway. WAN Mercusys vacía; nunca unir switch SOP a switch ADM. Modelo, incorporación física y pruebas no confirmados; no contarlo como equipo/cable en uso.
+
+## Continuación30/11 que sustituye el punto de pausa
+
+Los ámbitos se activaron y se validaron leases en ambos sectores, relay/DORA y persistencia. También se configuraron cuentas, shares, GPO e IIS; se guardó exportación VM. Ver [relevo vigente](2026-11-30-preparacion-equipo.md). Mantener este registro como historia, no ejecutar de nuevo creación/promoción.

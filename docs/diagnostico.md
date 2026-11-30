@@ -56,3 +56,16 @@ Comandos nativos y reglas para equipos nuevos: [incorporación](incorporar-dispo
 - Cuando ADM deje .60, reglas ICMP limitadas a esa dirección pueden bloquear ping aunque DHCP/DNS funcionen. Actualizar filtros y registrar IP real, sin apagar firewall.
 
 Detalle: [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md).
+
+## Incidentes de servicios30/11
+
+- DHCP Enable del WR850N despliega Relay/Remote Server Address: seleccionar Relay, no servidor local.
+- SOP recibe una IP entre .80–.109, no necesita ver el límite109 en ipconfig. Confirmar gateway/DHCP Server/DNS y lease real.
+- Campo giaddr .65 identifica SOP aunque relay salga por .1. Captura DORA completa, no confundir duplicados Pktmon con retransmisiones.
+- Select Groups no busca adm01; abrir usuario Member Of y agregar grupo correcto. Initials no es logon name.
+- Convertir herencia a explícita en shares y no volver a Enable inheritance; Users amplios se retiraron, admins/SYSTEM se conservaron.
+- Mapeo está en User Configuration → Preferences → Drive Maps, no en Computer Configuration. Security Group targeting usa User in group.
+- Backup-GPO tiene DisplayName, no GpoDisplayName: columna vacía por Select-Object erróneo no equivale a fallo de backup.
+- AVHDX15,63GiB no es toda la VM: consultar ParentPath; padre Dynamic36MiB. Export-VM incluye configuración/discos/checkpoints, copia presente no implica restauración validada.
+
+No compartir claves/exports en el repo público. [Respaldos](respaldos-recuperacion.md) y [reunión](retomar-con-equipo.md).

@@ -4,7 +4,7 @@ Prueba controlada, sin Internet. Configurar AP aislados antes de unirlos. Los re
 
 | Cable de prueba | Conexión | Observación |
 |---|---|---|
-| P01 | PC-ADM Ethernet → SW-ADM puerto 1 | PC .60/26 |
+| P01 | PC-ADM Ethernet → SW-ADM puerto 1 | Host vEthernet, DHCP .20/26 observado |
 | P02 | AP-ADM Ethernet → SW-ADM puerto 2 | WA830RE .2/26 |
 | P03 | SW-ADM puerto 3 → WAN R-01 | WAN .1/26; no LAN amarillo |
 | P04 | LAN 2 R-01 → LAN 1 AP-SOP | Mercusys .66/26; LAN 1 de R-01 también puede usarse si libre |
@@ -17,6 +17,6 @@ Durante gestión se mantuvo Wi-Fi doméstico para chatear y Ethernet manual sin 
 
 ## Hyper-V y ampliación futura
 
-La VM SRV-01 corre ahora en la PC-ADM, compartiendo su cable ASIX mediante vSwitch-ADM externo. No se agregó HOST-01 físico ni cable de Server; .11 sigue reservado. La IP host .60 está en vEthernet, la VM .10 tiene su propia NIC virtual sin VLAN.
+La VM SRV-01 corre ahora en la PC-ADM, compartiendo su cable ASIX mediante vSwitch-ADM externo. No se agregó HOST-01 físico ni cable de Server; .11 sigue reservado. La IP host está en vEthernet (ahora DHCP .20, antes manual .60), la VM .10 tiene su propia NIC virtual sin VLAN.
 
 Se consultó switch no administrable para SOP: un solo LAN R-01 a un puerto del nuevo switch, clientes y LAN Mercusys al switch; no conectar a SW-ADM ni hacer doble uplink. Es ampliación posible sin cambiar direcciones, todavía no confirmada. Mantener cuatro cables como conteo actual.

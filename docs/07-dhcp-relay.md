@@ -1,6 +1,6 @@
 # 07 DHCP central y relay
 
-> Estado: rol DHCP instalado, Running y autorizado en .10. Ambos ámbitos creados con opciones correctas, **Inactive en el último resultado**. Activación y prueba ADM indicadas pero no ejecutadas al corte. Relay sin configurar/validar; G2 pendiente.
+> Estado vigente30/11: ámbitos **Active**, leases ADM .20/SOP .80 verificados en Server y clientes. Relay R-01 a .10, DORA/giaddr .65 capturado, renovación tras ciclo WR850N confirmada. G2 funcional con dos PC; cierre integrado móviles/clientes definitivos pendiente. Procedimiento de creación/activación siguiente es referencia histórica, no repetir si ya existe.
 
 ## Alcance
 
@@ -36,11 +36,11 @@ Set-DhcpServerv4OptionValue -ScopeId 192.168.50.0 -Router 192.168.50.1 -DnsServe
 Set-DhcpServerv4OptionValue -ScopeId 192.168.50.64 -Router 192.168.50.65 -DnsServer 192.168.50.10 -DnsDomain 'tecno.test'
 ```
 
-## Retomar: activar y probar primero Administración
+## Procedimiento de activación inicial, ya realizado
 
 No repetir Add-DhcpServerv4Scope: ambos ámbitos ya existen. El asistente post-install creó grupos y autorizó srv-01.tecno.test .10; Restart-Service DHCPServer aplicado y Get-Service devolvió Running. Las opciones003/006/015 y 8 horas se comprobaron con Get-DhcpServerv4OptionValue. Ver [evidencia S18–S22](../evidencias/2026-11-29-server-ad-dhcp.md).
 
-**Lo siguiente fue indicado, no confirmado todavía.** En SRV-01, consultar estado y activar si siguen inactivos:
+**Ya realizado después del relevo29/11; conservar como referencia de reconstrucción.** En SRV-01, consultar estado y activar si siguen inactivos:
 
 ```powershell
 Get-DhcpServerv4Scope
@@ -64,7 +64,7 @@ Get-DhcpServerv4Lease -ScopeId 192.168.50.0
 
 No publicar MAC/hostnames personales. Si no obtiene lease, registrar estado/errores y comprobar ámbito activo, autorización, binding y enlace. No encender DHCP local del router/AP. Si hay que recuperar gestión antes de corregirlo, .60/26 gateway .1 y DNS .10 son la configuración manual previa, siempre verificando que la IP siga libre.
 
-Cambiar de .60 a una concesión deja sin coincidencia las reglas ICMP limitadas a .60: revisar y ajustar en ADM (LocalAddress), SOP y SRV-01 (RemoteAddress). No interpretar por sí solo ese ping fallido como fallo de DHCP. El Server sigue fijo .10; SOP sigue .120 manual hasta probar relay.
+Cambiar de .60 a una concesión deja sin coincidencia las reglas ICMP limitadas a .60: revisar y ajustar en ADM (LocalAddress), SOP y SRV-01 (RemoteAddress). No interpretar por sí solo ese ping fallido como fallo de DHCP. El Server sigue fijo .10; SOP pasó después de .120 manual a DHCP .80 al probar relay.
 
 ## Relay en R-01
 
@@ -83,3 +83,11 @@ Si no existe relay o no funciona, **G2 está bloqueado por capacidad**. Dos ámb
 4. Capturar Discover/Offer/Request/ACK y el relay desde Soporte. Si ya tiene concesión, un renew puede no mostrar el intercambio inicial completo; documentar el caso.
 
 **G2 aprobado:** clientes de ambas LAN reciben automáticamente opciones de su ámbito desde .10, sin DHCP alternativo, y mantienen acceso DNS/servicios.
+
+## Evidencia de funcionamiento y persistencia
+
+WR850N LAN Settings IPv4: DHCP Enable despliega selector; seleccionar **DHCP Relay**, Remote Server Address **192.168.50.10**, Save y reabrir para comprobar. Enable se refiere a la función seleccionada, no habilitar servidor local por defecto. AP sin DHCP. NAT off permanece.
+
+Clientes renovados: ADM .20/26 gateway .1, SOP .80/26 gateway .65; DNS/DHCP Server .10, sufijo tecno.test, 8h. Leases Active en scopes respectivos. En Server captura Pktmon512 bytes, verbose3/hex identifica Discover/Offer/Request/ACK, xid0xE00B9F04, giaddr .65, yiaddr .80, opciones correctas. Origen relay observado .1:67→.10:67 y retorno .10:67→.65:67; giaddr identifica SOP aunque IP externa sea WAN .1. [Extracto revisado](../evidencias/2026-11-30-servicios-y-respaldo.md).
+
+Después de desconectar/reconectar alimentación de WR850N sin Reset y renovar Wi-Fi SOP, operador confirmó todos los campos válidos. La dirección debe caer entre .80 y .109, no aparecer ambas direcciones. No reservas ni captura posterior al reinicio verificadas. Móviles y clientes definitivos pendientes; no afirmar G2 integrado completo solo por dos PC. Las reglas ICMP antiguas .60/.120 requieren adaptación a leases reales.

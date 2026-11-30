@@ -8,7 +8,7 @@
 | Recursos del host | 15,25 GB RAM visibles, 12 procesadores lógicos |
 | VM | SRV-01, generación 2, Secure Boot enabled |
 | CPU/RAM | 2 vCPU / 4096 MB; se indicó RAM fija |
-| Disco | 60 GB; VHDX dinámico previsto, tipo final por inspeccionar |
+| Disco | 60 GB; padre Dynamic36MiB y AVHDX activo15,63GiB observados |
 | Ubicación | En D:; última captura muestra base D:\TFI-Redes\SRV-01\SRV-01; verificar ruta exacta del disco antes de mantenimiento |
 | Invitado | Windows Server 2025 Standard Evaluation (Desktop Experience), inglés |
 | Red | Una NIC a vSwitch-ADM, External sobre ASIX USB to Gigabit Ethernet Family Adapter |
@@ -44,3 +44,7 @@ New-NetFirewallRule -Name "TFI-Ping-Clientes" -DisplayName "TFI Ping desde clien
 ```
 
 Pendientes: respaldo compatible de Server/DC, comprobar ubicación/tipo de VHDX y espacio, retirar ISO del arranque cuando corresponda, revisar checkpoints, actualizaciones/evaluación y sincronización horaria. No hay Internet de laboratorio. No agregar segunda NIC al controlador ni convertirlo en router. G1 mantiene cierre formal pendiente por tabla/gateway WAN; lo observado del Server no elimina esa limitación.
+
+## Estado posterior30/11
+
+Host pasó a DHCP .20 y SOP a .80; Server permanece fijo .10. Padre real D:\TFI-Redes\SRV-01\SRV-01\Virtual Hard Disks\SRV-01.vhdx y AVHDX hijo en misma carpeta; cadena preservada. Exportación Hyper-V completada con carpetas esperadas en D:\TFI-Respaldos\Exportacion-20261130\SRV-01. No restauración ensayada; ver [respaldos](respaldos-recuperacion.md). Las menciones .60/.120 anteriores son históricas. Revisar las reglas ICMP antes de usarlas con leases nuevos. No volver a crear/importar la VM para retomar una reunión.

@@ -46,3 +46,7 @@ T03 tiene ICMP bidireccional entre dos hosts con origen preservado; G1 conserva 
 ## Avance Server, sin cerrar servicios integrados
 
 SRV-01 instalado y renombrado, una NIC .10/26; SOP→Server 4/4 informado, control Server→AP .2 4/4. T07 parcial conseguido: DNS A de Server y SRV LDAP desde ambas LAN por servidor explícito .10. Intranet/PTR, sincronización y DNS recibido por DHCP siguen pendientes. AD interno y NTDS/DNS/Netlogon comprobados; T09 de unión/login de cliente aún pendiente. Rol DHCP autorizado y ámbitos Inactive: T08/G2 no ejecutado todavía. Ver [evidencia S01–S22](../evidencias/2026-11-29-server-ad-dhcp.md).
+
+## Avance vigente30/11
+
+Las secciones anteriores registran estados históricos. G2 funcional con dos PC: leases/opciones, relay/DORA/giaddr y persistencia logrados. T08 integrado con móviles pendiente. T10/T11/T12 solo ACL/configuración, falta acción real con cuentas comunes. T14 GPO preparada y política de dominio efectiva verificada, pero gpresult cliente/bloqueo/mapeos pendientes. T15 HTTP Server/ADM logrado, SOP/móviles pendiente. PTR y dcdiag parcial correctos. Exportación presente sin restauración ensayada; retorno de servicios tras apagado general pendiente. Pktmon fue usado, no se declara Wireshark ejecutado ni todo el monitoreo concluido. [Evidencias F01–F20](../evidencias/2026-11-30-servicios-y-respaldo.md).

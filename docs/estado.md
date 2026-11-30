@@ -1,30 +1,30 @@
-# Estado de implementación — 29/11/2026, pausa antes de probar DHCP
+# Estado de implementación — 30/11/2026, preparado para reunión con el equipo
 
-**SRV-01 instalado; dominio tecno.test operativo en el servidor y DNS A/SRV comprobado desde ambas redes. DHCP instalado/autorizado con dos ámbitos configurados, todavía Inactive en el último resultado.**
+**Servidor configurado: AD/DNS, DHCP en ambas LAN mediante relay, cinco cuentas/grupos, ACL NTFS/SMB, GPO e intranet.** Pruebas de permisos, unidades y bloqueo con clientes definitivos todavía pendientes. Apagado/desconexión general autorizado, pero estado físico final y nuevo arranque no confirmados.
 
-| Elemento | Estado |
+| Elemento | Estado confirmado / alcance |
 |---|---|
-| Topología | WR850N WAN .1/26 ADM / LAN .65/26 SOP; switch ADM TL-SF1008D; WA830RE .2 / Mercusys .66 |
-| Red básica | ICMP bidireccional sin NAT en flujos entre PC, repetido tras reboot R-01; SPI IPv4 off; firewalls Windows activos |
-| Host y PC-ADM | Misma PC Windows Pro con Hyper-V; .60/26 en vEthernet (vSwitch-ADM) gateway .1; .11 sigue reservado, no aplicado |
-| VM | SRV-01, generación2, 2 vCPU, 4096 MB, disco60 GB en D:, una NIC a vSwitch-ADM External ASIX; VLAN desmarcada indicada |
-| Sistema | Windows Server 2025 Standard Evaluation Desktop Experience en inglés; nombre SRV-01; zona Argentina Standard Time |
-| Red Server | .10/26 fija, gateway .1, DNS .10; ping a AP .2 4/4 y SOP→Server 4/4 informado |
-| AD/DNS | Bosque tecno.test, NetBIOS TECNO, niveles2025, DNS/GC; NTDS/DNS/Netlogon Running |
-| Consultas DNS | A SRV-01 .10 y SRV LDAP puerto389 correctos localmente y desde ADM/SOP, con servidor explícito .10 |
-| DHCP | Running y autorizado .10; LAN-ADM .20–.49 y LAN-SOP .80–.109/26, 8h; **ambos Inactive**, opciones003/006/015 comprobadas |
-| Próximo paso | Activar ámbitos y pasar solo cliente ADM físico a automático en vEthernet (vSwitch-ADM); sin resultado aún |
-| PC-SOP | Temporal .120/26 Wi-Fi TFI-Soporte, gateway .65; no es cliente final ni se unió a dominio |
-| Relay / G2 | Relay menú observado, no configurado; ninguna concesión verificada; G2 pendiente |
-| G1 formal | Capturas/pings logrados; pendiente tabla efectiva/gateway WAN .10, que no es router válido |
-| Otros servicios | OU/cuentas/grupos, SMB/permisos, GPO, IIS/intranet/PTR, clientes/móviles y entrega pendientes |
+| Red | WR850N WAN .1 ADM / LAN .65 SOP, /26; NAT off, SPI IPv4 off; forwarding entre PC capturado y persistente |
+| Clientes de prueba | ADM DHCP .20 en vEthernet (vSwitch-ADM); SOP temporal DHCP .80 por TFI-Soporte. No reservas confirmadas |
+| Server | .10/26 fijo gateway .1/DNS .10, Hyper-V en PC-ADM, 4GB/2vCPU, disco nominal60GB en D:; .11 solo reserva |
+| AD/DNS | tecno.test/TECNO, niveles2025, A/SRV desde ambas LAN, PTR .10→SRV-01 comprobado |
+| DHCP/relay | Ambos ámbitos Active; leases ADM .20 y SOP .80 Active; opciones correctas; DORA/giaddr .65 capturado; persiste tras ciclo WR850N según operador |
+| G2 | Funcional verificado con dos PC; cierre integrado móviles/clientes finales pendiente |
+| OU/grupos/cuentas | TFI2026/Usuarios/Grupos/Equipos; GG_Administracion adm01/adm02, GG_Soporte sop01/02/03 confirmado |
+| Archivos | C:\Datos\Administracion/Soporte/Comun; NTFS Modify por grupo(s), admins/SYSTEM Full; SMB Change por grupo(s), admins Full; acceso alumno no probado |
+| GPO clientes | TFI-Equipos300s en OU Equipos; TFI-Usuarios A/S/Z por grupo en OU Usuarios; aplicación real pendiente |
+| Política dominio | Consulta efectiva: mínimo12, historial5, complejidad, umbral5, duración/ventana15min; estado separado Allow Administrator account lockout por reconfirmar |
+| IIS | TFI-Intranet C:\TFI\Intranet, HTTP80 sin host header; localhost y nombre en Server/ADM funcionan; SOP/móviles pendientes |
+| Salud DC | dcdiag pasó Connectivity, Advertising, SysVolCheck, NetLogons, Services; no diagnóstico exhaustivo |
+| GPO backup | Cuatro objetos sin error, C:\TFI\Respaldos\GPO y copia host D:\TFI-Respaldos\GPO confirmada |
+| Exportación | D:\TFI-Respaldos\Exportacion-20261130\SRV-01, tres carpetas esperadas; no restauración ensayada ni copia en otra unidad |
+| Pendientes G1/AP | Tabla efectiva/gateway WAN .10 provisional; seguridad exacta Mercusys y cliente Wi-Fi ADM; no repetir pruebas ya conseguidas sin motivo |
+| Entrega | Clientes/móviles, monitoreo, .pkt e informe final pendientes |
 
-## Retomar exactamente aquí
+## Retomar
 
-1. En SRV-01 consultar Get-DhcpServerv4Scope y activar ambos ámbitos si siguen Inactive. No volver a crearlos.
-2. Probar DHCP primero en ADM físico: IPv4 y DNS automáticos en **vEthernet (vSwitch-ADM)**, renovar esa interfaz, inspeccionar ipconfig /all y concesión del servidor. Esperado .20–.49/26, gateway .1, DNS/DHCP Server .10, sufijo tecno.test. Procedimiento en [DHCP](07-dhcp-relay.md).
-3. Mantener Server .10 fijo y SOP .120 manual. Al cambiar IP de ADM, adaptar las reglas ICMP limitadas a .60 antes de diagnosticar nuevos pings. Las reglas de roles son independientes de ICMP.
-4. Configurar relay R-01 LAN .65 hacia .10; probar DHCP SOP y capturar DORA/giaddr. No habilitar DHCP alternativo en AP/router, no cambiar arquitectura si relay falla sin registrar decisión.
-5. Continuar usuarios/permisos, clientes definitivos y servicios restantes. Verificar reloj/sincronización, respaldo de Server y R-01, seguridad exacta Mercusys y cliente Wi-Fi ADM; cerrar ruta/gateway WAN pendiente.
+Usar [guía para el equipo](retomar-con-equipo.md) e [instrucciones de acceso](accesos-equipo.md). Encender red→host→SRV-01→clientes. Comprobar servicios tras apagado y luego DHCP/DNS/hora, unión al dominio, objetos en OU Equipos, login/cambio inicial, matriz de permisos y GPO. Server queda en Domain Controllers. No recrear nada por leer un procedimiento histórico.
 
-Fuente actual: [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md) y [evidencias S01–S22](../evidencias/2026-11-29-server-ad-dhcp.md). [Migración](../sesiones/2026-11-29-migracion-r01.md) y [routing](../sesiones/2026-11-29-routing-verificado.md) conservan sus estados históricos. La pausa es operativa para retomar; no hay recordatorio programado ni pruebas ejecutadas por esta edición documental.
+Las IP .60/.120 ya son históricas; revisar reglas ICMP antes de usarlas con clientes .20/.80 u otras concesiones. No apagar firewalls. Acceso por IP/nombre/sector no sustituye validar permisos con usuario común. Credenciales confirmadas en archivo privado fuera del repo; claves administrativas/Wi-Fi no verificadas no se inventan.
+
+Registro completo: [sesión](../sesiones/2026-11-30-preparacion-equipo.md) y [evidencias F01–F20](../evidencias/2026-11-30-servicios-y-respaldo.md). Relevos del29/11 conservan sus estados anteriores. Ninguna prueba adicional o restauración se ejecutó por publicar documentación.

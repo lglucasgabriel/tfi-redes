@@ -1,10 +1,10 @@
 # TecnoSoporte · TFI de Redes 2026
 
-Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D único switch externo en ADM. Sin Internet, VLAN ni pfSense. **ICMP entre dos PC verificado sin NAT y repetido tras reinicio, con SPI IPv4 off. G1 mantiene cierre formal pendiente por rutas/gateway WAN .10; G2 pendiente.**
+Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D único switch externo en ADM. Sin Internet, VLAN ni pfSense. **ICMP entre dos PC verificado sin NAT y repetido tras reinicio, con SPI IPv4 off. G1 mantiene cierre formal pendiente por rutas/gateway WAN .10; DHCP/relay verificados con dos PC y DORA; cierre integrado con móviles pendiente.**
 
 ![Topología experimental actual](docs/diagramas/topologia-r01.svg)
 
-Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–29/11/2026 y no declara validación final. SRV-01 ya está instalado con AD/DNS comprobado; DHCP autorizado con ámbitos todavía inactivos. Ver [sesión Server](sesiones/2026-11-29-server-ad-dhcp.md) y [evidencia de servicios](evidencias/2026-11-29-server-ad-dhcp.md). Ver [pruebas nuevas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
+Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–30/11/2026 y no declara validación final. SRV-01 ya tiene AD/DNS, DHCP/relay activo, usuarios/grupos, shares/ACL, GPO preparadas e IIS probado en ADM. Para la reunión leer [guía del equipo](docs/retomar-con-equipo.md), [accesos](docs/accesos-equipo.md) y [último relevo](sesiones/2026-11-30-preparacion-equipo.md). Ver [sesión Server](sesiones/2026-11-29-server-ad-dhcp.md) y [evidencia de servicios](evidencias/2026-11-29-server-ad-dhcp.md). Ver [pruebas nuevas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
 
 La [imagen WAN-WAN anterior](docs/diagramas/topologia-seleccionada.png) y el [registro previo](docs/historial-router-dos-lan-transito.md) se conservan como historia, no instrucciones de montaje actual.
 
@@ -34,7 +34,7 @@ Seguir las etapas en orden. Cada guía indica requisitos, procedimiento, resulta
 
 - [Arquitectura, IP, rutas y puertos](docs/arquitectura.md).
 - [Inventario completo y materiales](docs/inventario.md).
-- [Estado inicial y lista de avance](docs/estado.md).
+- [Estado vigente y lista de avance](docs/estado.md).
 - [Criterios de aceptación de la consigna](docs/requisitos.md).
 - [Diagnóstico y recuperación](docs/diagnostico.md).
 - [Decisiones vigentes](docs/decisiones.md) y [fuentes oficiales](docs/fuentes.md).
@@ -45,3 +45,7 @@ Seguir las etapas en orden. Cada guía indica requisitos, procedimiento, resulta
 Leer [AGENTS.md](AGENTS.md) y usar el [prompt de inicio](prompts/iniciar-agente.md). Las guías son neutrales: no hay nombres de integrantes ni tareas asignadas. No ejecutar configuraciones por el solo hecho de leerlas. Registrar hechos y evidencia mediante las [plantillas](plantillas/resultado.md).
 
 El repositorio se reorganizó desde cero para esta topología. Los informes, imágenes y guías de variantes anteriores no forman parte del contenido vigente. El historial Git se conserva; ningún resultado físico previo se da por demostrado para este diseño.
+
+## Qué puede usar el equipo ahora
+
+DHCP ADM .20–.49 y SOP .80–.109/26, DNS .10, dominio tecno.test/TECNO. Usuarios adm01/adm02 y sop01/02/03; carpetas Administracion/Soporte/Comun, GPO A/S/Z y bloqueo5min preparadas. Clientes definitivos aún deben unirse al dominio y verificar permisos/GPO; móviles, monitoreo, simulación e informe final pendientes. Claves por archivo privado, no en repositorio público. [Respaldos y límites de recuperación](docs/respaldos-recuperacion.md).

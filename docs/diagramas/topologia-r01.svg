@@ -3,8 +3,8 @@
 <desc id="desc">Administración por WAN y Soporte por LAN del WR850N, dos AP y un solo switch externo. ICMP sin NAT comprobado con SPI IPv4 off; cierre formal G1 y G2 pendientes.</desc>
 <rect width="1200" height="660" fill="#f4f7fa"/>
 <g font-family="Arial,sans-serif" fill="#172b40">
-<text x="40" y="45" font-size="26" font-weight="bold">TecnoSoporte · Prueba controlada · 29/11/2026</text>
-<text x="40" y="77" font-size="18">ICMP sin NAT probado · SPI IPv4 off · Cierre G1 / G2 pendiente</text>
+<text x="40" y="45" font-size="26" font-weight="bold">TecnoSoporte · Prueba controlada · 30/11/2026</text>
+<text x="40" y="77" font-size="18">ICMP sin NAT · DHCP/relay probado · Clientes finales pendientes</text>
 <rect x="30" y="110" width="440" height="410" rx="12" fill="#fff2be" stroke="#ae8b27"/>
 <rect x="730" y="110" width="440" height="410" rx="12" fill="#ccf1ef" stroke="#277d79"/>
 <text x="55" y="145" font-size="21" font-weight="bold">Administración · 192.168.50.0/26</text>
@@ -20,16 +20,16 @@
 <rect x="170" y="235" width="220" height="70" rx="8" fill="white" stroke="#354e68"/>
 <text x="185" y="264" font-size="19">SW-ADM TL-SF1008D</text>
 <text x="185" y="288" font-size="15">Único switch externo</text>
-<text x="55" y="182" font-size="18">PC-ADM .60/26 · Ethernet</text>
+<text x="55" y="182" font-size="18">PC-ADM DHCP .20/26 · Hyper-V</text>
 <text x="55" y="440" font-size="18">AP-ADM WA830RE .2/26</text>
 <text x="55" y="469" font-size="16">Wi-Fi TFI-Administracion · WPA2/AES</text>
 <text x="55" y="500" font-size="15">PC-ADM aloja VM SRV-01 .10 · AD/DNS</text>
 <text x="760" y="220" font-size="17">Puertos LAN integrados en R-01</text>
 <text x="760" y="365" font-size="19">AP-SOP MW325R .66/26</text>
 <text x="760" y="397" font-size="17">Uplink LAN-LAN · WAN vacía</text>
-<text x="760" y="430" font-size="17">Wi-Fi TFI-Soporte → PC .120/26</text>
+<text x="760" y="430" font-size="17">Wi-Fi TFI-Soporte → DHCP .80/26</text>
 <text x="760" y="466" font-size="15">WPA2/AES: verificación explícita pendiente</text>
 <text x="40" y="560" font-size="18" font-weight="bold">Gateway WAN .10 provisional: Server no es router; pendiente resolver ruta efectiva.</text>
-<text x="40" y="594" font-size="17">Server DHCP autorizado · Ámbitos Inactive · Relay R-01 no configurado/validado.</text>
+<text x="40" y="594" font-size="17">DHCP .10 activo · Relay .65 verificado · Pools ADM .20–.49 / SOP .80–.109</text>
 <text x="40" y="625" font-size="17">Zyxel, Belkin y MT882 fuera del montaje · Esquema lógico, no evidencia de aceptación.</text>
 </g></svg>

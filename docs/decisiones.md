@@ -33,3 +33,13 @@ Detalle posterior: [sesión](../sesiones/2026-11-29-routing-verificado.md), [evi
 - D19: switch no administrable SOP permitido como ampliación futura por LAN R-01 con un solo uplink; todavía no incorporado ni probado.
 
 La [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md) precisa hechos y pendientes posteriores a D14.
+
+## Avances30/11 posteriores a D18
+
+- D20: ambos ámbitos activados; DHCP central/relay probado con dos PC y DORA/giaddr .65, persistencia tras ciclo WR850N. Direcciones manuales .60/.120 sustituidas por leases .20/.80, sin reservas confirmadas.
+- D21: cinco cuentas y grupos, carpetas reales C:\Datos y shares del mismo nombre, GPO clientes A/S/Z y bloqueo300s preparados; no declarar acceso/GPO alumno validado sin cliente.
+- D22: IIS/intranet y DNS inverso configurados; HTTP Server/ADM y PTR probado; SOP/móviles pendientes.
+- D23: respaldo GPO dentro/fuera VM y exportación completa Hyper-V conservados privadamente en D:, sin ensayo de restauración ni protección contra pérdida física de esa unidad.
+- D24: operador eligió conservar claves en archivo privado al confirmar repo público. Repositorio solo con identidades e instrucciones; no inventar Administrator/Wi-Fi sin confirmación.
+
+Último relevo: [preparación equipo](../sesiones/2026-11-30-preparacion-equipo.md).
