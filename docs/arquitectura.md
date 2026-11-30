@@ -13,9 +13,10 @@ VM SRV-01 (.10) ──┴─ vSwitch-ADM/ASIX ── SW-ADM ── WAN R-01 (.1/
                                            Wi-Fi ADM      LAN AP-SOP (.66)
                                                                │
                                                           Wi-Fi PC-SOP (DHCP .80)
+LAN WR850N también → switch SOP nuevo → PC SOP cableadas (enlaces por validar)
 ```
 
-R-01 es el TL-WR850N. Su WAN sirve a Administración, no a un proveedor. Su switch LAN integrado sirve a Soporte. El único switch externo es el TL-SF1008D. El MW325R funciona como AP mediante puente LAN/Wi-Fi y DHCP apagado; su WAN queda vacía. Zyxel, Belkin y MT882 quedan fuera del montaje activo. No hay Internet, VLAN, pfSense ni tránsito /30 en esta prueba.
+R-01 es el TL-WR850N. Su WAN sirve a Administración, no a un proveedor. Su switch LAN integrado sirve a Soporte. TL-SF1008D es SW-ADM; el operador añadió un switch no administrable SW-SOP cuyo modelo/enlaces y pruebas nuevas deben relevarse. El MW325R funciona como AP mediante puente LAN/Wi-Fi y DHCP apagado; su WAN queda vacía. Zyxel, Belkin y MT882 quedan fuera del montaje activo. No hay Internet, VLAN, pfSense ni tránsito /30 en esta prueba.
 
 ## Direccionamiento
 

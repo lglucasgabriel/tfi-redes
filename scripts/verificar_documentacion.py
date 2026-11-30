@@ -45,7 +45,7 @@ for name, scope in plan['dhcp'].items():
         errors.append(f'Pool incluye IP fija: {name}')
     if ip.ip_address(scope['gateway']) not in nets[name]:
         errors.append(f'Gateway fuera de ámbito: {name}')
-if plan['cables_en_uso'] != 4 or plan['internet'] or plan['nat_entre_lans']:
+if plan['cables_en_uso'] is not None or plan['cables_base_esperados_con_SW_SOP'] != 5 or plan['internet'] or plan['nat_entre_lans']:
     errors.append('Plan distinto del diseño seleccionado')
 if set(nets) != {'administracion', 'soporte'}:
     errors.append('La prueba R-01 requiere exactamente dos segmentos')

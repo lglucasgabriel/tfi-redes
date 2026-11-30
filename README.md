@@ -1,6 +1,8 @@
 # TecnoSoporte · TFI de Redes 2026
 
-Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D único switch externo en ADM. Sin Internet, VLAN ni pfSense. **ICMP entre dos PC verificado sin NAT y repetido tras reinicio, con SPI IPv4 off. G1 mantiene cierre formal pendiente por rutas/gateway WAN .10; DHCP/relay verificados con dos PC y DORA; cierre integrado con móviles pendiente.**
+Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D en ADM y switch no administrable SOP añadido según operador, modelo y nuevos enlaces por verificar. Sin Internet, VLAN ni pfSense. **ICMP entre dos PC verificado sin NAT y repetido tras reinicio, con SPI IPv4 off. G1 mantiene cierre formal pendiente por rutas/gateway WAN .10; DHCP/relay verificados con dos PC y DORA; cierre integrado con móviles pendiente.**
+
+**Para compañeros y sus IAs: empezar por [conectar la PC, entender ipconfig y probar](docs/guia-companeros-ias.md).**
 
 ![Topología experimental actual](docs/diagramas/topologia-r01.svg)
 

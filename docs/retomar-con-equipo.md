@@ -7,12 +7,13 @@ Preparado al30/11/2026. Servidor configurado y exportado; no recrear VM/bosque/c
 ```text
 PC física con Hyper-V → switch ADM → WAN WR850N
 WA830RE → switch ADM
-LAN WR850N → LAN Mercusys (WAN Mercusys vacía)
+LAN WR850N → switch SOP adicional → PC SOP
+LAN Mercusys → sector SOP (directo WR850N o switch SOP; WAN vacía)
 PC SOP → TFI-Soporte o LAN libre de Soporte
 PC ADM → switch ADM o TFI-Administracion
 ```
 
-No cruzar switch ADM con LAN amarillo WR850N. Si se agrega switch no administrable SOP: un único uplink desde LAN WR850N, clientes y LAN Mercusys a ese switch; no enlace con ADM. Aún no se incorporó modelo concreto ni se probó ese agregado. Fotografiar/etiquetar puertos reales, que pueden diferir de la numeración propuesta en el plano.
+No cruzar switch ADM con LAN amarillo WR850N. Si se agrega switch no administrable SOP: un único uplink desde LAN WR850N, clientes y LAN Mercusys a ese switch; no enlace con ADM. El operador informó que ya conectó el switch adicional; modelo/puertos y pruebas de clientes nuevos aún no registrados. Fotografiar/etiquetar puertos reales, que pueden diferir de la numeración propuesta en el plano.
 
 Encender red primero, después host Hyper-V, iniciar SRV-01 y esperar AD/DNS/DHCP antes de clientes. Host se conecta por ASIX a switch ADM; VM una NIC a vSwitch-ADM External con VLAN desmarcada. No seleccionar Default Switch ni WSL. Host usa DHCP en vEthernet (vSwitch-ADM), última .20; no configurar .10 en host. Server sigue fijo .10/26 gateway .1, DNS .10. Falta disponibilidad de RAM: cerrar aplicaciones; arranque VM4GB requiere margen, ya falló con host libre2,99GB y funcionó con7,01GB.
 
@@ -61,3 +62,5 @@ Capturas/evidencias de clientes definitivos y móviles; monitoreo/disponibilidad
 ## Apagar y recuperar
 
 Shutdown del invitado, esperar Hyper-V Off, apagar host normalmente, luego desconectar red. No Turn Off forzado cuando Windows está funcionando ni Reset del router. Exportación privada D:\TFI-Respaldos\Exportacion-20261130\SRV-01 contiene configuración/discos/checkpoints; GPO privada D:\TFI-Respaldos\GPO. Restauración no ensayada, misma unidad D: que origen, no protege contra pérdida física del disco. Mantener conjunto entero VHDX/AVHDX, no borrar/fusionar manualmente.
+
+Para que cada compañero trabaje con su IA, usar [guía de ipconfig y pruebas de cliente](guia-companeros-ias.md), con prompt y ficha de resultados. No pedir ni publicar contraseñas en los informes.

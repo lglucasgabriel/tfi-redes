@@ -20,3 +20,7 @@ Durante gestión se mantuvo Wi-Fi doméstico para chatear y Ethernet manual sin 
 La VM SRV-01 corre ahora en la PC-ADM, compartiendo su cable ASIX mediante vSwitch-ADM externo. No se agregó HOST-01 físico ni cable de Server; .11 sigue reservado. La IP host está en vEthernet (ahora DHCP .20, antes manual .60), la VM .10 tiene su propia NIC virtual sin VLAN.
 
 Se consultó switch no administrable para SOP: un solo LAN R-01 a un puerto del nuevo switch, clientes y LAN Mercusys al switch; no conectar a SW-ADM ni hacer doble uplink. Es ampliación posible sin cambiar direcciones, todavía no confirmada. Mantener cuatro cables como conteo actual.
+
+## Actualización: switch SOP agregado
+
+El operador informó conexión de otro switch no administrable, sin modelo/puertos ni resultado final de enlace. WAN WR850N sigue hacia switch ADM; LAN amarillo WR850N hacia switch SOP, un único uplink. Clientes SOP al nuevo switch; Mercusys por LAN puede quedar directo a WR850N o pasar al switch. No enlace switch ADM–SOP. Los cuatro cables de la tabla son históricos; la base esperada con el nuevo uplink es cinco, más cables de clientes adicionales, con conteo actual pendiente. [Guía de compañeros](guia-companeros-ias.md).
