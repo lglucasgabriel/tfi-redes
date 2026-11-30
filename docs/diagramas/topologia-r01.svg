@@ -16,20 +16,20 @@
 <text x="525" y="220" font-size="20" font-weight="bold">R-01 WR850N</text>
 <text x="520" y="255" font-size="16">WAN .1/26 → ADM</text>
 <text x="520" y="282" font-size="16">LAN .65/26 → SOP</text>
-<text x="520" y="315" font-size="15">NAT off en panel</text>
+<text x="520" y="315" font-size="15">NAT off · SPI IPv4 off</text>
 <rect x="170" y="235" width="220" height="70" rx="8" fill="white" stroke="#354e68"/>
 <text x="185" y="264" font-size="19">SW-ADM TL-SF1008D</text>
 <text x="185" y="288" font-size="15">Único switch externo</text>
 <text x="55" y="182" font-size="18">PC-ADM .60/26 · Ethernet</text>
 <text x="55" y="440" font-size="18">AP-ADM WA830RE .2/26</text>
 <text x="55" y="469" font-size="16">Wi-Fi TFI-Administracion · WPA2/AES</text>
-<text x="55" y="500" font-size="15">HOST .11 / VM SRV-01 .10: previstos</text>
+<text x="55" y="500" font-size="15">PC-ADM aloja VM SRV-01 .10 · AD/DNS</text>
 <text x="760" y="220" font-size="17">Puertos LAN integrados en R-01</text>
 <text x="760" y="365" font-size="19">AP-SOP MW325R .66/26</text>
 <text x="760" y="397" font-size="17">Uplink LAN-LAN · WAN vacía</text>
 <text x="760" y="430" font-size="17">Wi-Fi TFI-Soporte → PC .120/26</text>
 <text x="760" y="466" font-size="15">WPA2/AES: verificación explícita pendiente</text>
 <text x="40" y="560" font-size="18" font-weight="bold">Gateway WAN .10 provisional: Server no es router; pendiente resolver ruta efectiva.</text>
-<text x="40" y="594" font-size="17">DHCP local apagado en R-01 y AP · Relay R-01 disponible, todavía no validado.</text>
+<text x="40" y="594" font-size="17">Server DHCP autorizado · Ámbitos Inactive · Relay R-01 no configurado/validado.</text>
 <text x="40" y="625" font-size="17">Zyxel, Belkin y MT882 fuera del montaje · Esquema lógico, no evidencia de aceptación.</text>
 </g></svg>

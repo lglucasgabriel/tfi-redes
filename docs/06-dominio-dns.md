@@ -1,6 +1,12 @@
 # 06 Dominio y DNS
 
-## Crear el bosque
+## Estado comprobado
+
+SRV-01 ya es controlador del bosque **tecno.test**, NetBIOS **TECNO**, niveles bosque/dominio Windows Server 2025; DNS y Global Catalog activos, no RODC. NTDS/DNS/Netlogon Running. Promoción y reinicio completados; no volver a crear el bosque. Las contraseñas administrativas/DSRM son privadas y no forman parte del repo.
+
+Consultas A SRV-01 → .10 y SRV LDAP → srv-01.tecno.test:389 exitosas en Server y desde ambas LAN con -Server .10 explícito. No prueban aún DNS por DHCP ni unión de clientes. Intranet y zona inversa/PTR siguen pendientes, no ejecutar esas pruebas como si ya existieran. Ver [evidencia S11–S17](../evidencias/2026-11-29-server-ad-dhcp.md).
+
+## Crear el bosque (referencia para reconstrucción)
 
 1. Verificar G1, nombre SRV-01, IPv4 .10/26, gateway .1 y hora correcta.
 2. En Administrador del servidor, Agregar roles y características, instalar Servicios de dominio de Active Directory y herramientas de administración.
@@ -37,3 +43,14 @@ nslookup -type=SRV _ldap._tcp.dc._msdcs.tecno.test 192.168.50.10
 Permitir únicamente desde las redes de laboratorio los servicios de dominio requeridos. DNS utiliza TCP/UDP 53; además AD puede requerir Kerberos 88, LDAP 389, SMB 445, RPC 135 y puertos RPC dinámicos TCP, sincronización UDP 123 y cambio de contraseña 464, entre otros según operación. No reducir AD a abrir solamente DNS y SMB. Consultar fuentes oficiales y reglas del rol instalado.
 
 No habilitar toda la tabla de servicios de Windows sin criterio ni exponerla a redes externas. Comprobar perfiles de firewall, resolución, localización del DC y reloj antes de atribuir cualquier fallo al dominio. Capturar evidencias de zona, consultas y errores relevantes sin contraseñas.
+
+## Comandos de validación ya usados
+
+```powershell
+Get-ADDomain | Select-Object DNSRoot,NetBIOSName
+Get-Service NTDS,DNS,Netlogon
+Resolve-DnsName SRV-01.tecno.test -Type A -Server 192.168.50.10
+Resolve-DnsName _ldap._tcp.dc._msdcs.tecno.test -Type SRV -Server 192.168.50.10
+```
+
+Las dos últimas consultas también se ejecutaron desde PC-ADM y PC-SOP temporal. Esta última no se unió al dominio; su reemplazo definitivo debe repetir pruebas. La zona horaria Argentina Standard Time está aplicada; no hay aún evidencia de sincronización NTP ni autenticación Kerberos desde cliente. La AAAA link-local observada localmente no demuestra routing IPv6; no se desactivó IPv6 para instalar AD.

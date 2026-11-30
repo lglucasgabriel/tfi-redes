@@ -43,3 +43,16 @@ Si un firmware impide routing sin NAT o relay, registrar bloqueo técnico y dete
 - Pktmon captura el mismo paquete en varios componentes: comparar id/secuencia y sentido; no sumar duplicados. Una captura vacía o un filtro sin coincidencias exige control local y revisión de interfaz/filtros.
 
 Comandos nativos y reglas para equipos nuevos: [incorporación](incorporar-dispositivos.md).
+
+## Incidencias de Server y Hyper-V
+
+- RAM host libre2,99 GB no permite arrancar VM4 GB; errores0x800705AA/0x8007000E. Liberar hasta7,01 GB permitió arranque a4096 MB; revisar memoria libre antes de aumentarla.
+- UEFI sin SO tras pasar aviso DVD: reiniciar y presionar tecla a tiempo. No se requirió deshabilitar Secure Boot.
+- Ethernet invitado Not connected: revisar Settings → Network Adapter → vSwitch-ADM. VLAN2 marcada accidentalmente debe desmarcarse en esta red sin VLAN.
+- Tras external switch, host .60 se conserva en vEthernet (vSwitch-ADM), no en NIC física. Renovar/cambiar IP del host ahí, no en Server.
+- Aviso DNS delegation sin zona padre fue el único aviso visible y no bloqueó promoción del bosque aislado. Todos los controles previos pasaron; no generalizar a cualquier error DNS.
+- Waiting for DHCPServer durante Restart-Service terminó en Running; verificar estado final antes de tratarlo como fallo.
+- Get-DhcpServerv4Scope Inactive indica ámbitos sin entrega; DNS funcional no prueba DHCP. Cliente sin lease exige revisar activación y autorización antes de tocar relay.
+- Cuando ADM deje .60, reglas ICMP limitadas a esa dirección pueden bloquear ping aunque DHCP/DNS funcionen. Actualizar filtros y registrar IP real, sin apagar firewall.
+
+Detalle: [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md).

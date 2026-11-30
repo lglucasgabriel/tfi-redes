@@ -26,3 +26,7 @@ Los móviles se autentican contra SMB con credenciales de AD; no se afirma que e
 ## Resultado esperado
 
 Clientes y móviles alcanzan los servicios internos desde ambas LAN, reciben el ámbito correcto y respetan permisos por identidad. Conectarse al SSID por sí solo no demuestra nada de lo anterior.
+
+## Estado de clientes al corte Server/DHCP
+
+DNS A/SRV hacia .10 respondió en ambas PC manuales. La PC-SOP es temporal; no se unió al dominio ni se instaló software para esas consultas. Cliente definitivo y su unión siguen pendientes. ADM física aloja Hyper-V y usa vEthernet (vSwitch-ADM) .60; prueba automática de ADM indicada pero no ejecutada. Ajustar reglas ICMP si cambia .60. No registrar como ya recibido un pool de DHCP hasta ver ipconfig /all y lease en .10.

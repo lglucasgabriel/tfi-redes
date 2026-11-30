@@ -14,3 +14,9 @@ PC-SOP → Wi-Fi TFI-Soporte → AP-SOP. Son cuatro cables para esta variante; r
 **Prohibido unir el switch ADM a un LAN amarillo de R-01:** puentearía los sectores. WAN Mercusys vacía; Zyxel, Belkin y Huawei desconectados. No hay enlace WAN-WAN. Ver [esquema](diagramas/topologia-r01.svg).
 
 Durante gestión se mantuvo Wi-Fi doméstico para chatear y Ethernet manual sin gateway/DNS. Para pruebas entre LAN, desconectar redes ajenas y VPN en ambos hosts y documentar interfaces. No crear Internet Connection Sharing ni puentes Windows. La red doméstica y Zyxel coincidieron en 192.168.1.0/24 durante preparación; eso requirió Wi-Fi temporalmente apagado para identificar el equipo correcto.
+
+## Hyper-V y ampliación futura
+
+La VM SRV-01 corre ahora en la PC-ADM, compartiendo su cable ASIX mediante vSwitch-ADM externo. No se agregó HOST-01 físico ni cable de Server; .11 sigue reservado. La IP host .60 está en vEthernet, la VM .10 tiene su propia NIC virtual sin VLAN.
+
+Se consultó switch no administrable para SOP: un solo LAN R-01 a un puerto del nuevo switch, clientes y LAN Mercusys al switch; no conectar a SW-ADM ni hacer doble uplink. Es ampliación posible sin cambiar direcciones, todavía no confirmada. Mantener cuatro cables como conteo actual.

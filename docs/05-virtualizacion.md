@@ -1,29 +1,46 @@
 # 05 Virtualización e instalación de Windows Server
 
-## Preparación
+## Configuración instalada y observada
 
-Confirmar PC anfitriona, edición Windows, virtualización, RAM y espacio reales. Usar una ISO oficial con licencia/evaluación válida. La ubicación propuesta es `D:\TFI-Redes\SRV-01` solo si existe D: y tiene espacio suficiente; adaptar la ruta local sin modificar el direccionamiento de red.
+| Parámetro | Valor vigente |
+|---|---|
+| Host | Windows Pro, Hyper-V; misma PC física que PC-ADM de prueba |
+| Recursos del host | 15,25 GB RAM visibles, 12 procesadores lógicos |
+| VM | SRV-01, generación 2, Secure Boot enabled |
+| CPU/RAM | 2 vCPU / 4096 MB; se indicó RAM fija |
+| Disco | 60 GB; VHDX dinámico previsto, tipo final por inspeccionar |
+| Ubicación | En D:; última captura muestra base D:\TFI-Redes\SRV-01\SRV-01; verificar ruta exacta del disco antes de mantenimiento |
+| Invitado | Windows Server 2025 Standard Evaluation (Desktop Experience), inglés |
+| Red | Una NIC a vSwitch-ADM, External sobre ASIX USB to Gigabit Ethernet Family Adapter |
+| Host sharing | Allow management operating system to share this network adapter activado |
+| VLAN | Debe estar desmarcada en switch y VM; ID2 marcado fue corregido por indicación |
 
-Perfil de laboratorio propuesto: Hyper-V, generación 2, 2 vCPU, 4 GB iniciales de RAM, disco VHDX dinámico de 80 GB. Conservar margen de disco; el máximo del VHDX no es espacio ya ocupado ni garantía de capacidad futura. Aumentar RAM según disponibilidad real y carga, sin depender de paginación como reemplazo.
+vSwitch-ADM conecta directamente a la LAN física de Administración; no usar Default Switch (NAT) ni WSL. El anfitrión conservó .60/26 gateway .1 en **vEthernet (vSwitch-ADM)**; no duplicar IPv4 en la NIC física. HOST-01 .11 es una reserva futura del diseño, no IP actual; no hay host físico adicional ni cable extra por crear esta VM.
 
-## Crear la VM
+## Procedimiento de referencia, ya realizado
 
-1. Verificar Hyper-V instalado y operativo. Si requiere reinicio, guardar trabajo y realizarlo antes de crear/arrancar la VM.
-2. Crear un conmutador **externo** llamado TFI-ADM asociado a Ethernet físico conectado al switch Administración. Permitir compartir la interfaz con el anfitrión si necesita gestión.
-3. No activar identificador VLAN ni utilizar Default Switch/NAT o una red interna exclusiva para la exposición.
-4. Crear VM SRV-01 con el perfil propuesto; conectar una NIC virtual a TFI-ADM y montar ISO.
-5. Instalar Windows Server 2025 Standard con experiencia de escritorio, o edición equivalente compatible con la consigna. Seleccionar únicamente el disco virtual nuevo de esta VM; no instalar sobre discos físicos del anfitrión.
-6. Completar contraseña local de Administrador en forma privada. No incorporarla a scripts, capturas o repo.
-7. Desmontar la ISO al terminar y configurar arranque desde disco. No acumular checkpoints automáticos sin controlar espacio.
+1. New → Virtual Machine: nombre SRV-01, almacenamiento en D:, Generation 2, 4096 MB y dos procesadores desde Settings → Processor.
+2. Conectar una NIC a vSwitch-ADM con VLAN desmarcada. Crear disco virtual de 60 GB y montar ISO oficial inglesa. No recrear VM/disco que ya contiene el dominio.
+3. Arrancar y presionar tecla en Press any key to boot from CD or DVD. Si se pasa el aviso, reiniciar y reintentar; no se requirió desactivar Secure Boot.
+4. Elegir Standard Evaluation (Desktop Experience), aceptar licencia y seleccionar solo el disco virtual de la VM. Setup crea particiones. No tocar discos físicos del host.
+5. Establecer contraseña privada de Administrator. Tras promoción, el acceso es TECNO\Administrator con la contraseña administrativa, no DSRM.
+6. Renombrar invitado SRV-01 y reiniciar. IPv4 .10/26, gateway .1, DNS preferido .10 y alternativo vacío; una sola NIC, IPv6/firewall conservados.
+7. Set-TimeZone -Id "Argentina Standard Time" aplicado; comprobar hora real y sincronización, no solo zona.
 
-## Direccionamiento
+Se comenzó con ISO española, se descartó esa VM antes de instalar y se recreó en inglés. Hyper-V puede conservar discos al eliminar una VM: verificar VHDX anteriores y respaldo antes de cualquier limpieza. No eliminar archivos solo por semejanza de nombre.
 
-1. Renombrar el sistema invitado a SRV-01 y reiniciar antes de la promoción de AD.
-2. En su NIC configurar .10/26, gateway .1. DNS preferido .10 cuando se instala DNS; no poner DNS público alternativo.
-3. HOST-01 puede usar .11/26 con gateway .1; en Hyper-V compartido se configura sobre vEthernet del anfitrión, no duplicando .10 en la placa física.
-4. Comprobar hora/zona horaria. La sincronización temporal será necesaria para el dominio.
-5. Desde PC-ADM .60 y PC-SOP .120 probar alcance a .10 con reglas apropiadas. Capturar que SRV-01 ve el origen .120, sin NAT.
+## Memoria y espacio
 
-## Criterio de avance
+Falló arranque con 6144 MB (0x800705AA) y con 4096 MB (0x8007000E). Había 2,99 GB libres en host; liberar aplicaciones hasta 7,01 GB permitió arrancar a 4 GB. Mantener margen para host y VM. D: tenía 89 GB libres al inicio, cifra que ya cambió con ISO/discos. No acumular checkpoints ni confundir disco virtual de 60 GB con consumo fijo garantizado. Respaldo y tipo de checkpoints final por verificar; no considerar un checkpoint como respaldo del DC.
 
-G1 aprobado, una sola NIC de datos en SRV-01 dentro de Administración, y acceso desde ambas redes. No agregar una segunda NIC al controlador o convertirlo en router para eludir la prueba. La VM no necesita Internet para prestar servicios internos; actualizaciones pueden prepararse fuera del montaje aislado y con autorización específica.
+## Verificaciones realizadas y mantenimiento pendiente
+
+Server .10/26 → AP-ADM .2: 4/4. SOP .120 → .10: 4/4 informado tras regla ICMP limitada. DNS A y SRV probados desde ADM/SOP; ver [evidencia](../evidencias/2026-11-29-server-ad-dhcp.md). No hay captura específica SOP→Server que vuelva a demostrar ausencia de NAT; las capturas anteriores prueban flujos entre PC.
+
+Regla aplicada en SRV-01, no repetir si existe:
+
+```powershell
+New-NetFirewallRule -Name "TFI-Ping-Clientes" -DisplayName "TFI Ping desde clientes de prueba" -Direction Inbound -Action Allow -Protocol ICMPv4 -IcmpType 8 -LocalAddress 192.168.50.10 -RemoteAddress 192.168.50.60,192.168.50.120 -Profile Any
+```
+
+Pendientes: respaldo compatible de Server/DC, comprobar ubicación/tipo de VHDX y espacio, retirar ISO del arranque cuando corresponda, revisar checkpoints, actualizaciones/evaluación y sincronización horaria. No hay Internet de laboratorio. No agregar segunda NIC al controlador ni convertirlo en router. G1 mantiene cierre formal pendiente por tabla/gateway WAN; lo observado del Server no elimina esa limitación.

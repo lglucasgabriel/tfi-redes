@@ -11,15 +11,18 @@
 | Huawei SmartAX MT882 | 1 | Reserva fuera del montaje |
 | PC-ADM / PC-SOP | 2 para pruebas | Dos equipos distintos confirmados; ADM Ethernet .60, SOP Wi-Fi .120; pruebas y capturas bidireccionales |
 | Adaptador ASIX USB–Gigabit Ethernet | 1 observado | Ethernet de la PC usada para configuración y pruebas ADM |
-| HOST-01 y VM SRV-01 | Previstos | Hardware, edición Windows, recursos e instalación por confirmar |
+| Host Hyper-V / PC-ADM | 1, mismo equipo | Windows Pro, 15,25 GB RAM, 12 lógicos; .60 en vEthernet (vSwitch-ADM); .11 reservado sin usar |
+| VM SRV-01 | 1 instalada | Server2025 Standard Evaluation Desktop Experience inglés; generación2, 4 GB, 2 vCPU, disco60 GB en D:; AD/DNS y DHCP preparado |
 | Móviles | 2 previstos | Validaciones de DHCP/SMB aún pendientes |
 
 No publicar números de serie, MAC de clientes, nombres personales ni claves. Los roles PC-ADM/PC-SOP describen conexión e IP de la prueba, no una persona: la misma PC se utilizó sucesivamente para configurar ambos sectores.
 
 ## Materiales y cableado
 
-El montaje de prueba con PC-SOP inalámbrica utiliza cuatro enlaces: PC-ADM–switch, AP-ADM–switch, switch–WAN R-01 y LAN R-01–LAN AP-SOP. Si se incorpora HOST-01, agrega un cable; si PC-SOP pasa a Ethernet, agrega otro. El objetivo completo anterior de tres PC cableadas exige revisar ese agregado, no declarar que la prueba Wi-Fi ya cumple todo el cableado académico.
+El montaje de prueba con PC-SOP inalámbrica utiliza cuatro enlaces: PC-ADM–switch, AP-ADM–switch, switch–WAN R-01 y LAN R-01–LAN AP-SOP. La VM actual usa el host/PC-ADM y no agregó cable. Si se incorpora un host físico independiente, agrega un cable; si PC-SOP pasa a Ethernet, agrega otro. El objetivo completo anterior de tres PC cableadas exige revisar ese agregado, no declarar que la prueba Wi-Fi ya cumple todo el cableado académico.
 
 Ver [tabla de puertos](01-armado-fisico.md). Cat 5e/6 terminado; longitudes y etiquetas físicas por relevar. Los números de puertos de switch indicados son una convención propuesta, no evidencia fotográfica completa.
 
 Usar fuentes correspondientes y verificar etiqueta/polaridad/corriente. WA830RE: 9 V / 0,6 A; MW325R: 5 V / 0,6 A según etiqueta. No intercambiar por semejanza de conector. Switch y R-01 requieren sus fuentes propias. Sin rack/UPS/patch panel obligatorio para esta prueba.
+
+Switch SOP no administrable consultado como ampliación futura: modelo/montaje no confirmados; no se cuenta en inventario activo. PC-SOP actual es temporal y no debe darse por cliente definitivo del TFI.

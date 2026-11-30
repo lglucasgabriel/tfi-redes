@@ -4,3 +4,5 @@ Guardar relevos por fecha y etapa usando plantillas/relevo.md. No hay asignacion
 
 - [Migración inicial](2026-11-29-migracion-r01.md).
 - [Continuación: routing sin NAT y reinicio](2026-11-29-routing-verificado.md), estado posterior a la migración.
+
+- [Server, AD/DNS y ámbitos DHCP inactivos: último relevo](2026-11-29-server-ad-dhcp.md).
