@@ -50,3 +50,23 @@ SRV-01 instalado y renombrado, una NIC .10/26; SOP→Server 4/4 informado, contr
 ## Avance vigente30/11
 
 Las secciones anteriores registran estados históricos. G2 funcional con dos PC: leases/opciones, relay/DORA/giaddr y persistencia logrados. T08 integrado con móviles pendiente. T10/T11/T12 solo ACL/configuración, falta acción real con cuentas comunes. T14 GPO preparada y política de dominio efectiva verificada, pero gpresult cliente/bloqueo/mapeos pendientes. T15 HTTP Server/ADM logrado, SOP/móviles pendiente. PTR y dcdiag parcial correctos. Exportación presente sin restauración ensayada; retorno de servicios tras apagado general pendiente. Pktmon fue usado, no se declara Wireshark ejecutado ni todo el monitoreo concluido. [Evidencias F01–F20](../evidencias/2026-11-30-servicios-y-respaldo.md).
+
+## Resultado posterior de pruebas integradas
+
+Esta tabla supera los pendientes de servicios consignados en los cortes históricos anteriores. Fuentes completas y límites en [C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md).
+
+| Prueba | Estado vigente |
+|---|---|
+| T01/T02 | Montaje funcional con SW-SOP informado, inventario/puertos finales y fotos por completar |
+| T03/G1 | Evidencia ICMP previa y HTTP SOP→Server con origen real; cierre tabla/gateway WAN sigue pendiente |
+| T04/T08/T13 | Móviles Android/iPhone funcionando con DHCP/web/SMB según operador; capturas individuales por incorporar |
+| T06/T07/T09 | Server operativo, DNS web y sesiones de dominio desde clientes; A/SRV/PTR previos conservados |
+| T10/T11/T12 | Acciones reales y rechazos por grupo informados; adm01 observado con identidad/grupo y resto confirmado por operador |
+| T14 | Mapeos y bloqueo300s confirmados; HTML gpresult generado, inspección completa usuario/equipo pendiente |
+| T15 | Web clientes de ambos sectores y móviles; HTTP200 capturado y disponibilidad10/10 |
+| T16 | Wireshark analizó captura Pktmon con HTTP/SMB y lecturas; truncamiento/duplicados documentados |
+| T17 | Perfmon y eventos Sistema comprobados, disponibilidad HTTP breve; KDC7/NTLM y conflictos requieren seguimiento |
+| T18 | R-01 persistencia previa y servicios tras arranque comprobados; nuevo reboot de ensayo propuesto no ejecutado, no prueba conjunta final de toda infraestructura |
+| T19 | .pkt todavía no aportado; pendiente comparación y PDF final |
+
+El bloqueo temporal por IP solo fue explicado, sin ejecución confirmada. No acreditarlo como política aplicada. Guardar respaldos/evidencias antes de desmontar y conservar configuración de equipos, sin reset.

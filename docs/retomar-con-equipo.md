@@ -1,5 +1,7 @@
 # Retomar el laboratorio con las PC del equipo
 
+> **Actualización de cierre30/11:** ver [estado vigente](estado.md) y [C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md). Las secciones de preparación anteriores a la actualización final de esta guía son históricas; no repetir creación de servicios.
+
 Preparado al30/11/2026. Servidor configurado y exportado; no recrear VM/bosque/cuentas/shares/GPO. El estado tras nuevo apagado/encendido y los clientes definitivos todavía deben verificarse. Consultar [estado](estado.md), [roles/IP](arquitectura.md), [evidencias](../evidencias/2026-11-30-servicios-y-respaldo.md) e [instrucciones de acceso](accesos-equipo.md).
 
 ## Montaje y orden de arranque
@@ -64,3 +66,11 @@ Capturas/evidencias de clientes definitivos y móviles; monitoreo/disponibilidad
 Shutdown del invitado, esperar Hyper-V Off, apagar host normalmente, luego desconectar red. No Turn Off forzado cuando Windows está funcionando ni Reset del router. Exportación privada D:\TFI-Respaldos\Exportacion-20261130\SRV-01 contiene configuración/discos/checkpoints; GPO privada D:\TFI-Respaldos\GPO. Restauración no ensayada, misma unidad D: que origen, no protege contra pérdida física del disco. Mantener conjunto entero VHDX/AVHDX, no borrar/fusionar manualmente.
 
 Para que cada compañero trabaje con su IA, usar [guía de ipconfig y pruebas de cliente](guia-companeros-ias.md), con prompt y ficha de resultados. No pedir ni publicar contraseñas en los informes.
+
+## Estado posterior: no repetir la reunión inicial
+
+La lista de pruebas faltantes de este documento era el plan de preparación. Ya se completaron pruebas de usuarios ADM/SOP, permisos, mapeos/bloqueo y móviles, según [registro vigente](../evidencias/2026-11-30-clientes-monitoreo-cierre.md). Se hizo monitoreo y captura HTTP/SMB; informe gpresult generado, contenido completo no revisado. GPO/DHCP y exportación final informada actualizados. No volver a crear dominio/cuentas/shares.
+
+Si se arma de nuevo: red→host→SRV-01→clientes, confirmar ARP de VM y acceso TCP80, comprobar ámbitos y BadLeases para evitar repetir agotamiento por conflictos. Mantener clientes con una interfaz de laboratorio durante diagnóstico; verificar IP actual, no asumir .81/.84 fijas. Revisar estado antes de usar backup.
+
+Pendientes actuales: .pkt/PDF final y anexos, modelo/puertos SW-SOP, tabla efectiva/gateway WAN, seguimiento DHCP y revisión de respaldos. Bloqueo IP/reboot adicional propuestos para defensa no ejecutados. No exigir repetir todas las pruebas a compañeros que ya terminaron salvo cambio/fallo que las afecte.

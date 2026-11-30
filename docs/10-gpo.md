@@ -1,5 +1,7 @@
 # 10 Directivas de grupo
 
+> **Actualización de cierre30/11:** ver [estado vigente](estado.md) y [C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md). Las secciones de preparación anteriores a la actualización final de esta guía son históricas; no repetir creación de servicios.
+
 ## Configuración existente
 
 No crear duplicados. TFI-Equipos está vinculada a OU TFI2026/Equipos; TFI-Usuarios a Usuarios. Se crearon antes de tener clientes definitivos. No mover SRV-01 de Domain Controllers ni aplicar GPO de cliente al DC. Grupo/OU se refieren al objeto AD y usuario, no al sector del cable por sí solo.
@@ -50,3 +52,11 @@ Reiniciar/cerrar sesión si lo pide. Comprobar GPO aplicadas, bloqueo300s y unid
 ## Respaldo realizado
 
 Backup-GPO -All -Path C:\TFI\Respaldos\GPO devolvió cuatro registros y se copió la carpeta al host D:\TFI-Respaldos\GPO. Para futuras salidas usar **DisplayName**, no GpoDisplayName (propiedad errónea que dejó columna vacía). No repetir respaldo solo para cambiar presentación. No se ensayó restauración; la copia GPO no incluye usuarios/DC ni sustituye exportación VM o respaldo de estado del sistema.
+
+## Resultado con clientes y corrección de filtros
+
+adm01 tenía Z: pero no A:; whoami/grupos confirmaron sesión/membresía y UNC de Administracion abría. No aparecieron eventos4098 en la consulta hecha. General A: era correcto. Se volvió a resolver GG_Administracion desde Common → Item-level targeting → Targeting → Group (…) → Check Names; luego gpupdate/cierre de sesión devolvió A:/Z:. Se repitió selección GG_Soporte para S:, y acceso de sector fue confirmado. No se leyó XML/SID interno para afirmar causa definitiva de targeting.
+
+No confundir (…) de Location con selector Group: Location busca recursos de archivos y rechaza seleccionar un grupo. Bloqueo300s informado realizado, gpresult HTML generado por compañeros pero no recibido para inspección. Para futuras consultas en sesión de usuario: gpresult /h a carpeta Documentos; para datos de equipo puede requerirse consola elevada y consulta /scope computer. No asumir que un HTML generado sin abrirlo prueba ambas mitades.
+
+Backup-GPO actualizado en C:\TFI\Respaldos\Cierre-20261130-150055\GPO: Default Domain Policy, TFI-Equipos, Default Domain Controllers Policy y TFI-Usuarios, salida con nombres/hora15:01 verificada. [Registro](../evidencias/2026-11-30-clientes-monitoreo-cierre.md).

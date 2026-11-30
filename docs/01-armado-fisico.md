@@ -1,5 +1,7 @@
 # 01 Armado físico actual
 
+> **Actualización de cierre30/11:** ver [estado vigente](estado.md) y [C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md). Las secciones de preparación anteriores a la actualización final de esta guía son históricas; no repetir creación de servicios.
+
 Prueba controlada, sin Internet. Configurar AP aislados antes de unirlos. Los resultados siguen en [estado](estado.md).
 
 | Cable de prueba | Conexión | Observación |
@@ -24,3 +26,9 @@ Se consultó switch no administrable para SOP: un solo LAN R-01 a un puerto del 
 ## Actualización: switch SOP agregado
 
 El operador informó conexión de otro switch no administrable, sin modelo/puertos ni resultado final de enlace. WAN WR850N sigue hacia switch ADM; LAN amarillo WR850N hacia switch SOP, un único uplink. Clientes SOP al nuevo switch; Mercusys por LAN puede quedar directo a WR850N o pasar al switch. No enlace switch ADM–SOP. Los cuatro cables de la tabla son históricos; la base esperada con el nuevo uplink es cinco, más cables de clientes adicionales, con conteo actual pendiente. [Guía de compañeros](guia-companeros-ias.md).
+
+## Resultado de pruebas con el montaje ampliado
+
+Las afirmaciones previas de cuatro cables/current y de ampliación no confirmada quedaron superadas. SW-SOP se usó con clientes; funcionamiento informado y diagrama actualizado, modelo y puertos pendientes. El bypass temporal fue de SW-ADM (ASIX directo a WAN), no prueba aislada de SW-SOP. Después se restituyó ASIX→SW-ADM→WAN y la intranet siguió funcionando. No culpar a un switch solo por no ser administrable.
+
+Antes de desmontar se indicó fotografiar montaje/puertos y rotular R-01, AP-ADM, AP-SOP y SW-SOP; no se aportó aún el inventario final de etiquetas/puertos. R-01 tiene dos IP, .1/26 ADM y .65/26 SOP; AP .2/.66 son gestión, no gateways de clientes. SW-SOP no necesita IP.

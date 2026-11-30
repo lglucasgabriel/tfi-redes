@@ -1,5 +1,5 @@
 {
-  "estado": "DHCP_relay_2PC_verificado_servidor_preparado_clientes_definitivos_pendientes",
+  "estado": "clientes_moviles_monitoreo_probados_DHCP_recuperado_entrega_y_limites_pendientes",
   "internet": false,
   "nat_entre_lans": false,
   "segmentos": {
@@ -50,16 +50,16 @@
     "GG_Administracion",
     "GG_Soporte"
   ],
-  "variante_cableado": "PC_ADM_y_host_HyperV_compartidos_PC_SOP_WiFi_cuatro_enlaces",
+  "variante_cableado": "host_ASIX_SW_ADM_WAN_R01_LAN_SW_SOP_dos_AP_clientes_LAN_WiFi",
   "cables_objetivo_con_HOST01_y_PC_SOP_cableada": 6,
   "gateway_wan_provisional": "192.168.50.10",
   "advertencia_gateway_wan": "No es router; ruta por defecto pendiente de resolver, no configuracion final aprobada",
   "validacion": {
     "G1": "pendiente",
-    "G2": "funcional_dos_PC_validado_cierre_integrado_pendiente",
+    "G2": "clientes_y_moviles_probados_conflicto_recuperado_seguimiento_pendiente",
     "sin_nat_capturado": true,
     "relay": "DORA_giaddr65_y_persistencia_verificados",
-    "server_servicios": "AD_DNS_PTR_DC_verificados_SMB_GPO_configurados_IIS_Server_ADM_probado",
+    "server_servicios": "AD_DNS_DHCP_Netlogon_IIS_Running_clientes_permisos_GPO_y_web_probados",
     "icmp_bidireccional": "verificado_4_de_4",
     "reinicio_r01": "pings_bidireccionales_4_de_4_informados_tras_corregir_SSID",
     "evidencia_routing": "evidencias/2026-11-29-routing-verificado.md",
@@ -77,10 +77,11 @@
     ],
     "giaddr_observado": "192.168.50.65",
     "pendientes_G2": [
-      "moviles",
-      "clientes_definitivos"
+      "seguimiento_conflictos_DHCP",
+      "anexos_moviles_y_clientes"
     ],
-    "intranet_SOP_moviles": false
+    "intranet_SOP_moviles": true,
+    "evidencia_clientes_cierre": "evidencias/2026-11-30-clientes-monitoreo-cierre.md"
   },
   "roles": {
     "R-01": "TL-WR850N V3",
@@ -92,7 +93,7 @@
       "F7D5301 v1",
       "MT882"
     ],
-    "SW-SOP": "switch_no_administrable_agregado_informado_modelo_pendiente"
+    "SW-SOP": "switch_no_administrable_operativo_informado_modelo_pendiente"
   },
   "seguridad_router": {
     "spi_ipv4": false,
@@ -132,10 +133,10 @@
     "metodo_IPv4": "DHCP_sin_reserva_confirmada"
   },
   "clientes": {
-    "SOP_actual": "temporal_no_unido_a_dominio",
+    "SOP_actual": "clientes_definitivos_login_sop01_sop02_probados",
     "ADM_automatico": "lease20_verificado",
     "SOP_automatico": "lease80_verificado_relay",
-    "dominio_clientes": "union_e_inicio_sesion_pendientes"
+    "dominio_clientes": "login_ADM_y_SOP_y_permisos_confirmados"
   },
   "direcciones_diagnostico_historicas": {
     "PC-ADM-TEMP": "192.168.50.60/26",
@@ -144,7 +145,10 @@
   "leases_observados": {
     "PC-ADM": "192.168.50.20/26",
     "PC-SOP-temporal": "192.168.50.80/26",
-    "reservas_confirmadas": false
+    "reservas_confirmadas": false,
+    "cliente_ADM_cableado": "192.168.50.26/26",
+    "cliente_SOP_WiFi": "192.168.50.81/26",
+    "cliente_SOP_USB": "192.168.50.84/26"
   },
   "recursos_compartidos": {
     "Administracion": {
@@ -154,7 +158,8 @@
       ],
       "admins_system_ntfs": "Full",
       "admins_smb": "Full",
-      "acceso_alumno_verificado": false
+      "acceso_alumno_verificado": true,
+      "fuente_validacion": "acciones_permitidas_y_rechazo_sector_ajeno_confirmados_operador"
     },
     "Soporte": {
       "ruta": "C:\\Datos\\Soporte",
@@ -163,7 +168,8 @@
       ],
       "admins_system_ntfs": "Full",
       "admins_smb": "Full",
-      "acceso_alumno_verificado": false
+      "acceso_alumno_verificado": true,
+      "fuente_validacion": "acciones_permitidas_y_rechazo_sector_ajeno_confirmados_operador"
     },
     "Comun": {
       "ruta": "C:\\Datos\\Comun",
@@ -173,14 +179,16 @@
       ],
       "admins_system_ntfs": "Full",
       "admins_smb": "Full",
-      "acceso_alumno_verificado": false
+      "acceso_alumno_verificado": true,
+      "fuente_validacion": "acciones_permitidas_y_rechazo_sector_ajeno_confirmados_operador"
     }
   },
   "GPO": {
     "TFI-Equipos": {
       "OU": "Equipos",
       "inactividad_segundos": 300,
-      "cliente_verificado": false
+      "cliente_verificado": true,
+      "fuente_validacion": "comportamiento_informado_HTML_gpresult_no_inspeccionado"
     },
     "TFI-Usuarios": {
       "OU": "Usuarios",
@@ -189,7 +197,9 @@
         "S:": "\\\\SRV-01\\Soporte",
         "Z:": "\\\\SRV-01\\Comun"
       },
-      "cliente_verificado": false
+      "cliente_verificado": true,
+      "fuente_validacion": "comportamiento_informado_HTML_gpresult_no_inspeccionado",
+      "correccion_targeting": "reseleccion_grupos_por_selector_CheckNames_UserInGroup"
     },
     "dominio": {
       "minimo": 12,
@@ -211,7 +221,11 @@
     "pruebas": [
       "localhost",
       "nombre_en_Server",
-      "nombre_en_ADM"
+      "nombre_en_ADM",
+      "nombre_en_SOP",
+      "moviles_informados",
+      "HTTP_GET_200_capturado",
+      "disponibilidad_10_de_10"
     ]
   },
   "respaldos": {
@@ -219,7 +233,13 @@
     "VM": "D:\\TFI-Respaldos\\Exportacion-20261130\\SRV-01",
     "exportacion_completada": true,
     "restauracion_probada": false,
-    "otra_unidad": false
+    "otra_unidad": false,
+    "GPO_cierre_invitado": "C:\\TFI\\Respaldos\\Cierre-20261130-150055\\GPO",
+    "DHCP_cierre_invitado": "C:\\TFI\\Respaldos\\Cierre-20261130-150055\\DHCP.xml",
+    "VM_cierre": "D:\\TFI-Respaldos\\Exportacion-Cierre-20261130-1500\\SRV-01",
+    "VM_cierre_estado": "guardada_segun_operador_listado_no_recibido",
+    "GPO_cierre_copia_host": "indicada_no_listada",
+    "cadena_activa_GiB": 18.81
   },
   "dcdiag_parcial": [
     "Connectivity",
@@ -236,6 +256,30 @@
     "agregado_informado": true,
     "uplink_previsto": "LAN_WR850N",
     "modelo": null,
-    "puertos_y_pruebas": "pendientes"
+    "puertos_y_pruebas": "funcionamiento_informado_puertos_pendientes"
+  },
+  "incidente_DHCP": {
+    "scope": "192.168.50.64",
+    "Active_observadas": 6,
+    "Declined_observadas": 24,
+    "libres_tras_limpieza": 24,
+    "ocupadas_tras_limpieza": 6,
+    "causa_raiz": "no_confirmada",
+    "retorno_USB_solo_Ethernet": "estable_informado"
+  },
+  "monitoreo": {
+    "Perfmon": "CPU_memoria_red_captura_revisada",
+    "Wireshark": "4.6.10_x64",
+    "captura_paquetes": 6913,
+    "captura_snaplen_bytes": 512,
+    "Packet_drop_count_conversion": 569,
+    "disponibilidad_HTTP": {
+      "muestras": 10,
+      "HTTP_200": 10,
+      "min_ms": 6,
+      "max_ms": 134,
+      "media_ms": 27.3,
+      "alcance": "peticion_HTTP_ventana_breve_no_uptime_continuo"
+    }
   }
 }
