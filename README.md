@@ -1,14 +1,18 @@
 # TecnoSoporte · TFI de Redes 2026
 
-Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D en ADM y switch no administrable SOP añadido según operador, modelo y nuevos enlaces por verificar. Sin Internet, VLAN ni pfSense. **ICMP entre dos PC verificado sin NAT y repetido tras reinicio, con SPI IPv4 off. G1 mantiene cierre formal pendiente por rutas/gateway WAN .10; DHCP/relay verificados con dos PC y DORA; cierre integrado con móviles pendiente.**
+Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D en ADM y switch no administrable SOP añadido según operador, modelo/puertos por relevar y funcionamiento confirmado en pruebas. Sin Internet, VLAN ni pfSense. **ICMP sin NAT, DHCP/relay y servicios en clientes comprobados; móviles confirmados por operador. SPI IPv4 off. G1 mantiene cierre formal pendiente por tabla/gateway WAN .10; el conflicto DHCP tiene recuperación informada y causa pendiente.**
 
 **Para compañeros y sus IAs: empezar por [conectar la PC, entender ipconfig y probar](docs/guia-companeros-ias.md).**
 
 ![Topología experimental actual](docs/diagramas/topologia-r01.svg)
 
-Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–30/11/2026 y no declara validación final. SRV-01 ya tiene AD/DNS, DHCP/relay activo, usuarios/grupos, shares/ACL, GPO preparadas e IIS probado en ADM. Para la reunión leer [guía del equipo](docs/retomar-con-equipo.md), [accesos](docs/accesos-equipo.md) y [último relevo](sesiones/2026-11-30-preparacion-equipo.md). Ver [sesión Server](sesiones/2026-11-29-server-ad-dhcp.md) y [evidencia de servicios](evidencias/2026-11-29-server-ad-dhcp.md). Ver [pruebas nuevas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
+Leer [estado y próximo paso](docs/estado.md), [registro inicial de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–30/11/2026 y no declara validación final. SRV-01 tiene AD/DNS, DHCP/relay, grupos, shares/ACL, GPO y web con pruebas de clientes ADM/SOP; el detalle vigente y sus límites están en estado. Para retomar leer [guía del equipo](docs/retomar-con-equipo.md), [accesos](docs/accesos-equipo.md) y [último relevo](sesiones/2026-11-30-clientes-monitoreo-cierre.md). Ver [sesión Server](sesiones/2026-11-29-server-ad-dhcp.md) y [evidencia de servicios](evidencias/2026-11-29-server-ad-dhcp.md). Ver [pruebas previas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
 
 La [imagen WAN-WAN anterior](docs/diagramas/topologia-seleccionada.png) y el [registro previo](docs/historial-router-dos-lan-transito.md) se conservan como historia, no instrucciones de montaje actual.
+
+## Resultado de la reunión y próximo paso
+
+La actualización vigente está en [clientes, móviles, monitoreo e incidentes C01–C20](evidencias/2026-11-30-clientes-monitoreo-cierre.md) y [el relevo de cierre](sesiones/2026-11-30-clientes-monitoreo-cierre.md). Clientes ADM/SOP y móviles completaron pruebas según resultados y confirmaciones del operador; se corrigieron mapeos, se recuperó enlace Hyper-V y capacidad DHCP, se analizó HTTP/SMB con Wireshark y se midieron diez respuestas HTTP200. GPO/DHCP respaldados; exportación de cierre informada como guardada. Causa del conflicto DHCP y límites G1 siguen abiertos. **Faltan .pkt e informe PDF final en el repo.**
 
 ## Ruta de trabajo
 
@@ -50,4 +54,4 @@ El repositorio se reorganizó desde cero para esta topología. Los informes, im�
 
 ## Qué puede usar el equipo ahora
 
-DHCP ADM .20–.49 y SOP .80–.109/26, DNS .10, dominio tecno.test/TECNO. Usuarios adm01/adm02 y sop01/02/03; carpetas Administracion/Soporte/Comun, GPO A/S/Z y bloqueo5min preparadas. Clientes definitivos aún deben unirse al dominio y verificar permisos/GPO; móviles, monitoreo, simulación e informe final pendientes. Claves por archivo privado, no en repositorio público. [Respaldos y límites de recuperación](docs/respaldos-recuperacion.md).
+DHCP ADM .20–.49 y SOP .80–.109/26, DNS .10, dominio tecno.test/TECNO. Usuarios adm01/adm02 y sop01/02/03; carpetas Administracion/Soporte/Comun, GPO A/S/Z y bloqueo5min con pruebas de clientes informadas. Clientes definitivos ingresaron al dominio y comprobaron permisos/unidades; móviles y monitoreo completados con los límites del registro C01–C20. Simulación e informe final pendientes, HTML gpresult y anexos por reunir. Claves por archivo privado, no en repositorio público. [Respaldos y límites de recuperación](docs/respaldos-recuperacion.md).

@@ -49,3 +49,7 @@ AP-SOP: DHCP OFF; pool visible no significa concesiones activas.
 AP-SOP: antes del cambio, LAN Auto .1.1/24; interfaz de administración real, no configuración final .66.
 
 ![AP-SOP: antes del cambio, LAN Auto .1.1/24; interfaz de administración real, no configuración final .66.](capturas/08-ap-sop-lan-inicial.png)
+
+## 09-perfmon-servidor y 10-http-get-200
+
+Capturas revisadas del cierre30/11, incorporadas sin edición de imagen. Perfmon muestra CPU/memoria/red y escalas; HTTP muestra GET/200 SOP .81 a SRV-01 .10 y404 favicon. No contienen nombres personales ni claves visibles; sí IP/MAC de infraestructura y datos de navegador. Capturas SMB con rutas personales y registros4199/MAC de cliente no se publican en bruto. [Interpretación y límites](2026-11-30-clientes-monitoreo-cierre.md).

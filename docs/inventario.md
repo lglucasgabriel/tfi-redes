@@ -29,3 +29,9 @@ Usar fuentes correspondientes y verificar etiqueta/polaridad/corriente. WA830RE:
 Switch SOP no administrable incorporado según operador; modelo y validación de enlaces no confirmados. Conteo final de cables/PC por relevar en reunión. PC-SOP actual es temporal y no debe darse por cliente definitivo del TFI.
 
 Discos observados30/11: padre SRV-01.vhdx Dynamic36MiB y diferencial AVHDX15,63GiB, nominal60GB. Exportación completa privada presente en D:\TFI-Respaldos\Exportacion-20261130\SRV-01 y GPO en D:\TFI-Respaldos\GPO; no sumar como hardware adicional. No inventariados aún clientes definitivos que llevará el equipo.
+
+## Reunión y pruebas de clientes definitivos
+
+Se incorporaron PCs compatibles que usaron adm01/adm02 y sop01/sop02; al menos clientes ADM y SOP cableados, otros mediante Wi-Fi. Hubo un cliente inicialmente Home que pasó a Pro según operador. Se usaron Android/iPhone para las pruebas móviles informadas. El número de PCs conectadas simultáneamente y modelos no se deducen del número de cuentas ni de leases históricas.
+
+SW-SOP funcionó en el montaje según confirmaciones; no se recibió modelo/puertos finales. USB Ethernet adicional en cliente SOP observado (NX USB2.0 Fast Ethernet Adapter); no publicar MAC ni nombres de PC. Wireshark4.6.10 x64 y Npcap1.89 instalados en SRV-01 para análisis. Cadena activa consultada al cierre: AVHDX2.65GiB y VHDX16.16GiB, frente a cadena histórica distinta; no se documentó fusión manual. [Detalle y límites](../evidencias/2026-11-30-clientes-monitoreo-cierre.md).

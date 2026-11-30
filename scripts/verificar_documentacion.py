@@ -53,8 +53,8 @@ if plan['interfaces'].get('R-01-WAN') != '192.168.50.1/26' or plan['interfaces']
     errors.append('Interfaces R-01 incoherentes')
 if plan['validacion']['G1'] != 'pendiente':
     errors.append('G1 conserva pendientes de tabla efectiva/gateway WAN')
-if plan['validacion']['G2'] != 'funcional_dos_PC_validado_cierre_integrado_pendiente':
-    errors.append('G2 debe distinguir funcionamiento de dos PC de cierre integrado')
+if plan['validacion']['G2'] != 'clientes_y_moviles_probados_conflicto_recuperado_seguimiento_pendiente':
+    errors.append('G2 debe conservar el seguimiento del incidente y anexos pendientes')
 evidence = root / plan['validacion']['evidencia_servicios']
 if not evidence.is_file() or plan['validacion'].get('DORA') != ['Discover', 'Offer', 'Request', 'ACK']:
     errors.append('Falta evidencia revisada DORA/servicios')

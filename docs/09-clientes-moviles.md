@@ -1,5 +1,7 @@
 # 09 Clientes Windows y móviles
 
+> **Actualización de cierre30/11:** ver [estado vigente](estado.md) y [C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md). Las secciones de preparación anteriores a la actualización final de esta guía son históricas; no repetir creación de servicios.
+
 Antes de DHCP/AD, seguir [incorporación de dispositivos](incorporar-dispositivos.md): conexión por sector, IP manual única, rutas y reglas ICMP. Los rangos automáticos siguientes ya se comprobaron con dos PC; clientes definitivos y móviles aún deben validarlos.
 
 ## Clientes cableados
@@ -34,3 +36,11 @@ DNS A/SRV hacia .10 respondió en ambas PC manuales. La PC-SOP es temporal; no s
 ## Estado vigente30/11
 
 ADM física/host obtuvo DHCP .20, SOP temporal .80, ambos con opciones y lease confirmados; relay capturado/persistente. No son reservas. SOP temporal apagable, no se unió al dominio. Los clientes definitivos de la reunión deben unirse y probar cuentas, shares/GPO e intranet; seguir [guía del equipo](retomar-con-equipo.md). No repetir instrucciones de IP manual anteriores como estado actual. Claves por [canal privado](accesos-equipo.md).
+
+## Resultado posterior de la reunión
+
+Login de cuentas adm01/02 y sop01/02, recursos por identidad y mapeos probados según [C01–C12](../evidencias/2026-11-30-clientes-monitoreo-cierre.md). Android/iPhone: operador confirmó que funcionaron intranet y carpetas desde ambos sectores después del procedimiento; capturas detalladas todavía fuera del repo. Las secciones anteriores que decían pendientes corresponden a preparación, no próximos pasos actuales.
+
+iPhone usó guía Archivos → Explorar → Conectarse al servidor; Android guía Cx → Red → Remoto/SMB, destino .10, usuario de sector no invitado. Si dominio es campo separado: TECNO y logon simple; de lo contrario TECNO\usuario. Usar contraseña actual tras primer cambio, no revelar claves en capturas. SMB por IP es una prueba útil de servicio; nombre y autenticación Kerberos requieren evaluación separada. No habilitar SMB1.
+
+Para unión a dominio se usó credencial autorizada de administración; después login con usuario de sector. «Debe cambiar contraseña» al unir con una cuenta alumno no se resuelve usando DSRM. Home no soporta unión clásica. Los móviles no se unieron al dominio.

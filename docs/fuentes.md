@@ -25,3 +25,13 @@ No se dispone de documentación oficial específica que confirme todas las funci
 - [Cisco: DHCP relay](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/config-dhcp-relay.html), referencia conceptual/IOS para simulación, no comando aplicable al firmware doméstico.
 
 Los valores IP, nombres genéricos, pools y criterios de aceptación son decisiones del proyecto; se prueban en el montaje. No constituyen resultados observados.
+
+## Clientes, monitoreo y cierre
+
+- [Microsoft: Remove-DhcpServerv4Lease](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/remove-dhcpserverv4lease?view=windowsserver2025-ps): combinación ScopeId y BadLeases para retirar solo rechazadas del ámbito; no omitir el segundo parámetro.
+- [Microsoft: Export-DhcpServer](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/export-dhcpserver): configuración y datos de concesiones con Leases; no equivale a restauración ensayada.
+- [Wireshark: instalación en Windows](https://www.wireshark.org/docs/wsug_html_chunked/ChBuildInstallWinInstall.html): Npcap para captura en vivo, no necesario para abrir un archivo guardado; versión instalada observada en el laboratorio, no inferida del manual.
+- [Apple: acceso a servidor mediante Archivos](https://support.apple.com/es-cl/guide/iphone/iphe9aff429a/ios): servidor local y autenticación del usuario; no unión del iPhone al dominio.
+- [Cx Explorador, ficha del desarrollador en Google Play](https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&hl=es): soporte de acceso SMB; la prueba efectiva del móvil se registra por separado.
+
+Las fuentes explican capacidades/comandos. Los resultados reales se sustentan en [C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md), no en haber leído la documentación del fabricante.

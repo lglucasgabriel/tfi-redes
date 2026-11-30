@@ -69,3 +69,15 @@ Detalle: [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md).
 - AVHDX15,63GiB no es toda la VM: consultar ParentPath; padre Dynamic36MiB. Export-VM incluye configuración/discos/checkpoints, copia presente no implica restauración validada.
 
 No compartir claves/exports en el repo público. [Respaldos](respaldos-recuperacion.md) y [reunión](retomar-con-equipo.md).
+
+## Incidentes de clientes definitivos y enlace físico
+
+- Host ARP gateway Reachable y VM Unreachable no se resuelve solo con confirmar TCP80 host→VM: ese tráfico puede quedarse en el switch virtual. Revisar vínculo External ASIX y Untagged, comparar ARP en host/invitado y recorrido físico. Tras reiniciar ASIX del host reapareció ARP válido en VM; SW-ADM volvió sin perder intranet. Reiniciar Ethernet dentro de guest no reinicia ASIX.
+- Cambiar cable ASIX de ADM a LAN SOP mueve también salida de VM y deja .10/26 en lado incorrecto. Evitarlo para gestión del router. El ping sin respuesta puede coexistir con ARP Reachable; error «Destination host unreachable» recibido no es éxito de destino.
+- .81 Duplicado/APIPA impedía login y DNS. Eventos4199 identificaron hardware conflictivo; no se publica su MAC. Se agotó DHCP por24 BAD_ADDRESS y6 Active; limpieza acotada con copia previa y seguimiento. [DHCP](07-dhcp-relay.md).
+- Ningún resultado ms_bridge desde SRV-01 diagnostica la PC del cliente. Confirmar hostname/InterfaceDescription antes de intervenir. Ausencia del componente en consulta no implica instalarlo; VMware no es prueba de puente activo.
+- «Dominio no disponible» exige asociación Wi-Fi correcta en login, IP sin duplicado, DNS .10 y SRV; entrar por cuenta local para diagnóstico si hace falta. No sacar del dominio por primer error.
+- Carpeta UNC abre pero A:/S: no aparece: verificar identidad/grupos, General de Drive Map y resolver Group por selector/Check Names. Z: por sí sola no valida targeting de sector.
+- Get-WinEvent debe ejecutarse en PowerShell; CMD puede abrirlo escribiendo powershell. Error4098 ausente no demuestra ausencia de toda incidencia GPO.
+
+Se propuso bloqueo IP temporal Inbound Block y posterior Remove-NetFirewallRule para practicar, pero no se ejecutó confirmado. No dejar reglas de ensayo activas por copiar una guía. [Relevo](../sesiones/2026-11-30-clientes-monitoreo-cierre.md).

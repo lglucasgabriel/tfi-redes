@@ -31,3 +31,25 @@ No ejecutar otra vez contra esa ubicación sin planificar destino/capacidad. El 
 ## Retorno y apagado
 
 Red→host→SRV-01→clientes. Después de exportación no se confirmó nuevo arranque de todos los servicios; verificar antes de pruebas. Para desconectar, shutdown Server, esperar Off, apagar host y luego retirar alimentación/cables etiquetados. No suspender host como si fuera apagado controlado de todos los servicios. Mantener copia adicional en otra unidad cuando esté disponible y validar restauración bajo aislamiento.
+
+## Actualización de cierre, después de corregir GPO
+
+En invitado se creó C:\TFI\Respaldos\Cierre-20261130-150055\GPO. Backup-GPO -All devolvió Default Domain Policy, TFI-Equipos, Default Domain Controllers Policy, TFI-Usuarios (15:01:00–15:01:12); Export-DhcpServer con Leases a DHCP.xml terminó sin error. Se indicó copiar carpeta completa al host D:\TFI-Respaldos; no se recibió listado que verifique separadamente esa copia.
+
+Host consultó42.48GiB libres D: y cadena activa:
+
+| Disco | Ocupado aproximado |
+|---|---:|
+| SRV-01_F297D07A-16FF-4EF0-8C07-F3E068B37D94.avhdx | 2.65GiB |
+| SRV-01.vhdx (padre) | 16.16GiB |
+| Total cadena activa | 18.81GiB |
+
+Es una consulta posterior a la nocturna, no se deduce quién fusionó/cambió checkpoints. No es un inventario de todos los checkpoints ni tamaño garantizado de exportación. Se indicó apagar normalmente Windows, verificar VM Off y ejecutar en host:
+
+```powershell
+Export-VM -Name "SRV-01" -Path "D:\TFI-Respaldos\Exportacion-Cierre-20261130-1500"
+```
+
+Operador informó «ya se guardó». Se registra **exportación finalizada informada**, no verificación independiente: no salida de comando/listado/hashes/espacio final ni importación aislada. Preservar copia nocturna y nueva, conjunto completo de discos/configuración. Ninguna de estas copias en D: protege de pérdida de esa unidad.
+
+Verificar sin modificar: carpeta completa del export, archivos de Virtual Machines/Virtual Hard Disks/Snapshots cuando corresponda, y GPO/DHCP fuera VM. No volver a exportar al mismo destino por una duda documental ni arrancar copia de DC junto con original. Para recuperar archivos en casa basta iniciar SRV-01 y entrar a C:\Datos dentro del invitado; red UNC del host puede necesitar adaptación, no borrar/recrear red del laboratorio sin plan.

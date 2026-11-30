@@ -10,3 +10,5 @@ Guardar relevos por fecha y etapa usando plantillas/relevo.md. No hay asignacion
 - [Último relevo30/11: preparación para el equipo, respaldos y límites de pruebas](2026-11-30-preparacion-equipo.md).
 
 - [Inicio de pruebas con compañeros y guía para sus IAs](2026-11-30-inicio-pruebas-clientes.md).
+
+- [Relevo vigente: clientes definitivos, móviles, conflictos DHCP, monitoreo y respaldo de cierre](2026-11-30-clientes-monitoreo-cierre.md). Las entradas previas conservan sus estados históricos.

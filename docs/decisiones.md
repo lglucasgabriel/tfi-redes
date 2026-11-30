@@ -43,3 +43,12 @@ La [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md) precisa hechos y p
 - D24: operador eligió conservar claves en archivo privado al confirmar repo público. Repositorio solo con identidades e instrucciones; no inventar Administrator/Wi-Fi sin confirmación.
 
 Último relevo: [preparación equipo](../sesiones/2026-11-30-preparacion-equipo.md).
+
+## Decisiones y resultados de la reunión
+
+- D25: incorporar SW-SOP no administrable por LAN R-01, sin unir sectores; pruebas de clientes y web mantenidas, modelo/puertos pendientes.
+- D26: usar cuentas de dominio existentes para clientes; seleccionar grupos mediante buscador/Check Names en targeting A:/S:, sin credenciales embebidas ni mapeo manual como prueba de GPO.
+- D27: aislar temporalmente enlace USB de cliente SOP y limpiar solo Declined de su ámbito tras indicar copia previa; no ampliar pool ni borrar concesiones Active. Seguimiento de causa y estabilidad pendiente.
+- D28: conservar capturas Pktmon512bytes y analizarlas con Wireshark; reconocer truncamiento, duplicación y named pipe sin confundirlo con escritura de archivo.
+- D29: respaldo nuevo GPO/DHCP y exportación completa a destino distinto; operador informó exportación guardada, sin restauración ensayada. No sobrescribir copia nocturna ni eliminar AVHDX.
+- D30: bloqueo temporal de IP solo explicado para ensayo; no se confirmó ejecución y no se da por control aplicado.

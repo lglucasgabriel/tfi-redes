@@ -1,34 +1,40 @@
-# Estado de implementación — 30/11/2026, preparado para reunión con el equipo
+# Estado de implementación — cierre de pruebas del 30/11/2026
 
-**Servidor configurado: AD/DNS, DHCP en ambas LAN mediante relay, cinco cuentas/grupos, ACL NTFS/SMB, GPO e intranet.** Pruebas de permisos, unidades y bloqueo con clientes definitivos todavía pendientes. El equipo ya está reunido y el operador informó incorporación del switch SOP no administrable; modelo, puertos y resultados nuevos todavía por relevar. El estado de arranque actual se comprueba antes de las pruebas.
+**Clientes de dominio, permisos, unidades, intranet y móviles probados; monitoreo y captura analizados; respaldo actualizado informado.** El informe PDF y el .pkt no están entregados en este repositorio. Se conservan limitaciones de routing/firmware y seguimiento del conflicto DHCP: no declarar cumplimiento total sin revisar la consigna y los pendientes.
+
+Fuente vigente: [evidencias C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md) y [último relevo](../sesiones/2026-11-30-clientes-monitoreo-cierre.md). Las sesiones anteriores son históricas.
 
 | Elemento | Estado confirmado / alcance |
 |---|---|
-| Red | WR850N WAN .1 ADM / LAN .65 SOP, /26; NAT off, SPI IPv4 off; forwarding entre PC capturado y persistente |
-| Clientes de prueba | ADM DHCP .20 en vEthernet (vSwitch-ADM); SOP temporal DHCP .80 por TFI-Soporte. No reservas confirmadas |
-| Server | .10/26 fijo gateway .1/DNS .10, Hyper-V en PC-ADM, 4GB/2vCPU, disco nominal60GB en D:; .11 solo reserva |
-| AD/DNS | tecno.test/TECNO, niveles2025, A/SRV desde ambas LAN, PTR .10→SRV-01 comprobado |
-| DHCP/relay | Ambos ámbitos Active; leases ADM .20 y SOP .80 Active; opciones correctas; DORA/giaddr .65 capturado; persiste tras ciclo WR850N según operador |
-| G2 | Funcional verificado con dos PC; cierre integrado móviles/clientes finales pendiente |
-| OU/grupos/cuentas | TFI2026/Usuarios/Grupos/Equipos; GG_Administracion adm01/adm02, GG_Soporte sop01/02/03 confirmado |
-| Archivos | C:\Datos\Administracion/Soporte/Comun; NTFS Modify por grupo(s), admins/SYSTEM Full; SMB Change por grupo(s), admins Full; acceso alumno no probado |
-| GPO clientes | TFI-Equipos300s en OU Equipos; TFI-Usuarios A/S/Z por grupo en OU Usuarios; aplicación real pendiente |
-| Política dominio | Consulta efectiva: mínimo12, historial5, complejidad, umbral5, duración/ventana15min; estado separado Allow Administrator account lockout por reconfirmar |
-| IIS | TFI-Intranet C:\TFI\Intranet, HTTP80 sin host header; localhost y nombre en Server/ADM funcionan; SOP/móviles pendientes |
-| Salud DC | dcdiag pasó Connectivity, Advertising, SysVolCheck, NetLogons, Services; no diagnóstico exhaustivo |
-| GPO backup | Cuatro objetos sin error, C:\TFI\Respaldos\GPO y copia host D:\TFI-Respaldos\GPO confirmada |
-| Exportación | D:\TFI-Respaldos\Exportacion-20261130\SRV-01, tres carpetas esperadas; no restauración ensayada ni copia en otra unidad |
-| Pendientes G1/AP | Tabla efectiva/gateway WAN .10 provisional; seguridad exacta Mercusys y cliente Wi-Fi ADM; no repetir pruebas ya conseguidas sin motivo |
-| Entrega | Clientes/móviles, monitoreo, .pkt e informe final pendientes |
+| Red | WR850N WAN .1 ADM / LAN .65 SOP, /26; forwarding real; sin VLAN, NAT off/SPI IPv4 off; Windows Firewall activo |
+| Cableado | SW-ADM y SW-SOP no administrable operativo por confirmación; modelo/puertos/número de cables final por registrar. Sin enlace directo entre switches de sectores |
+| Hyper-V | vSwitch-ADM externo ASIX compartido, VM Untagged. Reinicio ASIX del host recuperó ARP externo de VM y HTTP SOP; switch ADM reincorporado con éxito |
+| Server | .10/26 fijo, gateway .1, DNS .10; Server2025 Standard Evaluation Desktop Experience; 4GB/2vCPU/60GB nominal |
+| AD/DNS | tecno.test/TECNO, OU TFI2026, cinco cuentas y dos grupos; A/SRV/PTR previos y login de clientes ADM/SOP reales |
+| Cuentas probadas | adm01/adm02 y sop01/sop02; sop03 creada, sin prueba individual informada |
+| DHCP | .20–.49 ADM / .80–.109 SOP, DNS .10, sufijo tecno.test, 8h; relay .65→.10; clientes y móviles funcionaron. Leases no son reservas |
+| Incidente DHCP | 6 Active +24 BAD_ADDRESS llenaron SOP; limpieza solo rechazadas dejó24 libres y6 ocupadas. Cliente Ethernet .84 y Wi-Fi desconectado, retorno estable informado; causa exacta pendiente |
+| Archivos | NTFS/SMB acotados; acciones reales de crear/editar/borrar en sector/Comun y rechazo del sector ajeno confirmadas |
+| GPO | A:/Z: ADM y S:/Z: SOP tras reseleccionar grupos en targeting; bloqueo300s informado realizado; gpresult HTML generado, contenido completo no recibido |
+| IIS | Intranet por nombre desde clientes ADM/SOP y móviles informada; Wireshark GET/200 y CSV10/10 HTTP200 comprobados |
+| Móviles | Android/iPhone, uno por sector, pruebas DHCP/web/SMB completadas según operador; adjuntos individuales aún fuera del repo |
+| Monitoreo | Perfmon CPU/memoria/red adjunto; Pktmon6913 paquetes convertido y analizado con Wireshark4.6.10; límites512 bytes y duplicación de componentes |
+| Disponibilidad | Diez peticiones HTTP200 en18s entre primera/última, media27.3ms, mínimo6/máximo134; no uptime continuo ni RTT de ping |
+| Eventos | NTDS/DNS/Netlogon/DHCPServer/W3SVC Running; agotamiento DHCP detectado y corregido; DNS externo sin Internet; KDC7/NTLM por correlacionar |
+| Respaldo nuevo | GPO/DHCP en C:\TFI\Respaldos\Cierre-20261130-150055 comprobados por salida. Exportación de cierre informada guardada; copia al host/listado final/restauración no inspeccionados |
+| Entrega | .pkt e informe PDF final pendientes de recepción/creación, evidencias de compañeros por reunir y revisar |
 
-## Retomar
+## Qué falta realmente
 
-Usar [guía para el equipo](retomar-con-equipo.md) e [instrucciones de acceso](accesos-equipo.md). Encender red→host→SRV-01→clientes. Comprobar servicios tras apagado y luego DHCP/DNS/hora, unión al dominio, objetos en OU Equipos, login/cambio inicial, matriz de permisos y GPO. Server queda en Domain Controllers. No recrear nada por leer un procedimiento histórico.
+1. Entrega: simulación Packet Tracer, informe técnico PDF y fotos/puertos actuales; comprobar requisitos de equipos cableados y dos AP/móviles frente a consigna.
+2. Conservar/exportar capturas revisadas y HTML gpresult de usuario y equipo; generación de HTML no demuestra por sí sola sus listados.
+3. Verificar destino completo de exportación nueva y copia de GPO/DHCP fuera de VM; copias en D: no protegen contra pérdida de D:. No se probó restauración aislada.
+4. Seguir conflictos DHCP si vuelven: no atribuir definitivamente a VMware, puente o IP fija sin evidencia. Registro de6 Active/24 Declined y recuperación conservado.
+5. Cierre formal G1: tabla de rutas efectiva y gateway WAN .10 provisional. SRV-01 no es router. Revisar WPS/seguridad pendiente AP-SOP y opción separada de bloqueo de Administrator.
+6. KDC7 y uso NTLM requieren análisis contextual; HTTP de demostración sin TLS y concentración de roles son riesgos reconocidos.
 
-Las IP .60/.120 ya son históricas; revisar reglas ICMP antes de usarlas con clientes .20/.80 u otras concesiones. No apagar firewalls. Acceso por IP/nombre/sector no sustituye validar permisos con usuario común. Credenciales confirmadas en archivo privado fuera del repo; claves administrativas/Wi-Fi no verificadas no se inventan.
+No falta recrear el servidor ni repetir las pruebas de compañeros ya confirmadas. No hay prueba ejecutada del bloqueo temporal por IP ni del nuevo reinicio de router propuesto para ensayo.
 
-Registro completo: [sesión](../sesiones/2026-11-30-preparacion-equipo.md) y [evidencias F01–F20](../evidencias/2026-11-30-servicios-y-respaldo.md). Relevos del29/11 conservan sus estados anteriores. Ninguna prueba adicional o restauración se ejecutó por publicar documentación.
+## Retomar sin perder configuración
 
-## Inicio de pruebas con compañeros
-
-Cada compañero debe leer [la guía de conexión e ipconfig para su IA](guia-companeros-ias.md), elegir sector, dejar IP/DNS automáticos y devolver resultados de su adaptador real. DHCP lo entrega SRV-01 .10; relay WR850N sirve SOP. Nuevo switch SOP conectado según operador; sin prueba de sus nuevas PC aún. WR940N V6 solo consultado, se conserva WR850N. No repetir pasos de creación de servicios ni trasladar .20/.80 como IP manuales. Claves siguen por canal privado.
+Usar [guía de retorno](retomar-con-equipo.md) y [diagnóstico](diagnostico.md). WAN R-01→SW-ADM; ASIX host y WA830RE al mismo SW-ADM; LAN R-01→SW-SOP y AP-SOP por LAN. No mover ASIX a Soporte para administrar el router. No tocar Default Switch/WSL ni recrear el bosque. Claves en [canal privado](accesos-equipo.md), nunca en Git.
