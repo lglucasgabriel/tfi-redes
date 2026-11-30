@@ -1,5 +1,5 @@
 {
-  "estado": "routing_ICMP_sin_NAT_verificado_cierre_G1_y_G2_pendientes",
+  "estado": "AD_DNS_verificados_DHCP_autorizado_ambitos_inactivos_G1_G2_pendientes",
   "internet": false,
   "nat_entre_lans": false,
   "segmentos": {
@@ -20,12 +20,20 @@
     "administracion": {
       "inicio": "192.168.50.20",
       "fin": "192.168.50.49",
-      "gateway": "192.168.50.1"
+      "gateway": "192.168.50.1",
+      "estado_observado": "Inactive",
+      "lease_horas": 8,
+      "dns": "192.168.50.10",
+      "sufijo": "tecno.test"
     },
     "soporte": {
       "inicio": "192.168.50.80",
       "fin": "192.168.50.109",
-      "gateway": "192.168.50.65"
+      "gateway": "192.168.50.65",
+      "estado_observado": "Inactive",
+      "lease_horas": 8,
+      "dns": "192.168.50.10",
+      "sufijo": "tecno.test"
     }
   },
   "servidor_dhcp_dns": "192.168.50.10",
@@ -45,7 +53,7 @@
     "GG_Soporte"
   ],
   "cables_en_uso": 4,
-  "variante_cableado": "prueba_PC_ADM_Ethernet_PC_SOP_WiFi_sin_HOST01",
+  "variante_cableado": "PC_ADM_y_host_HyperV_compartidos_PC_SOP_WiFi_cuatro_enlaces",
   "cables_objetivo_con_HOST01_y_PC_SOP_cableada": 6,
   "gateway_wan_provisional": "192.168.50.10",
   "advertencia_gateway_wan": "No es router; ruta por defecto pendiente de resolver, no configuracion final aprobada",
@@ -54,14 +62,15 @@
     "G2": "pendiente",
     "sin_nat_capturado": true,
     "relay": "menu_observado_no_validado",
-    "server_servicios": "previstos_no_confirmados",
+    "server_servicios": "AD_DNS_local_y_ambas_LAN_verificados_DHCP_configurado_inactivo",
     "icmp_bidireccional": "verificado_4_de_4",
     "reinicio_r01": "pings_bidireccionales_4_de_4_informados_tras_corregir_SSID",
     "evidencia_routing": "evidencias/2026-11-29-routing-verificado.md",
     "pendientes_G1": [
       "tabla_rutas_efectiva",
       "tratamiento_gateway_WAN_provisional"
-    ]
+    ],
+    "evidencia_server": "evidencias/2026-11-29-server-ad-dhcp.md"
   },
   "roles": {
     "R-01": "TL-WR850N V3",
@@ -78,5 +87,41 @@
     "spi_ipv4": false,
     "alcance": "concesion_autorizada_laboratorio_aislado",
     "firewalls_windows": "activos_reglas_ICMP_limitadas"
+  },
+  "servidor": {
+    "nombre": "SRV-01",
+    "sistema": "Windows Server 2025 Standard Evaluation (Desktop Experience)",
+    "idioma": "en-US",
+    "hipervisor": "Hyper-V",
+    "generacion": 2,
+    "ram_MB": 4096,
+    "vCPU": 2,
+    "disco_GB": 60,
+    "unidad_host": "D:",
+    "conmutador": "vSwitch-ADM",
+    "vinculo": "External ASIX Ethernet con host sharing",
+    "NIC_datos": 1,
+    "VLAN": false,
+    "zona_horaria": "Argentina Standard Time",
+    "dominio_creado": true,
+    "nivel_bosque": "Windows Server 2025",
+    "nivel_dominio": "Windows Server 2025",
+    "DNS_GC": true,
+    "DNS_A_SRV_desde_ADM_SOP": true,
+    "DHCP_autorizado": true,
+    "DHCP_servicio": "Running"
+  },
+  "host_actual": {
+    "rol": "PC-ADM y host Hyper-V en mismo equipo",
+    "interfaz": "vEthernet (vSwitch-ADM)",
+    "IPv4": "192.168.50.60/26",
+    "direccion_11": "reservada_no_aplicada",
+    "RAM_visible_GB": 15.25,
+    "procesadores_logicos": 12
+  },
+  "clientes": {
+    "SOP_actual": "temporal_no_unido_a_dominio",
+    "ADM_automatico": "indicado_pendiente_no_confirmado",
+    "SOP_automatico": "pendiente_relay"
   }
 }

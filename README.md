@@ -4,7 +4,7 @@ Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (
 
 ![Topología experimental actual](docs/diagramas/topologia-r01.svg)
 
-Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–29/11/2026 y no declara validación final. Server y servicios siguen previstos. Ver [pruebas nuevas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
+Leer [estado y próximo paso](docs/estado.md), [registro completo de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–29/11/2026 y no declara validación final. SRV-01 ya está instalado con AD/DNS comprobado; DHCP autorizado con ámbitos todavía inactivos. Ver [sesión Server](sesiones/2026-11-29-server-ad-dhcp.md) y [evidencia de servicios](evidencias/2026-11-29-server-ad-dhcp.md). Ver [pruebas nuevas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
 
 La [imagen WAN-WAN anterior](docs/diagramas/topologia-seleccionada.png) y el [registro previo](docs/historial-router-dos-lan-transito.md) se conservan como historia, no instrucciones de montaje actual.
 

@@ -1,6 +1,6 @@
 # 07 DHCP central y relay
 
-> Estado: procedimiento futuro. Relay visible en R-01, todavía sin activar ni validar; G2 pendiente.
+> Estado: rol DHCP instalado, Running y autorizado en .10. Ambos ámbitos creados con opciones correctas, **Inactive en el último resultado**. Activación y prueba ADM indicadas pero no ejecutadas al corte. Relay sin configurar/validar; G2 pendiente.
 
 ## Alcance
 
@@ -25,16 +25,46 @@ Servidores, gateways y AP tienen IP fija fuera de los pools. .60 y .120 son IP d
 
 1. Instalar rol DHCP, completar configuración posterior y autorizar SRV-01 en AD.
 2. Crear ambos ámbitos con tabla anterior. Configurar opciones por ámbito, especialmente el gateway diferente; no copiar .1 a Soporte.
-3. Revisar conflictos y activar ámbitos. Si se automatiza, ejecutar solo sobre ámbitos nuevos y verificar si ya existen.
+3. Crear primero inactivos, aplicar opciones y revisar conflictos antes de activar ámbitos. Si se automatiza, ejecutar solo sobre ámbitos nuevos y verificar si ya existen.
 
 ```powershell
 Install-WindowsFeature DHCP -IncludeManagementTools
 Add-DhcpServerInDC -DnsName 'SRV-01.tecno.test' -IPAddress 192.168.50.10
-Add-DhcpServerv4Scope -Name 'LAN-ADM' -StartRange 192.168.50.20 -EndRange 192.168.50.49 -SubnetMask 255.255.255.192 -LeaseDuration 0.08:00:00 -State Active
-Add-DhcpServerv4Scope -Name 'LAN-SOP' -StartRange 192.168.50.80 -EndRange 192.168.50.109 -SubnetMask 255.255.255.192 -LeaseDuration 0.08:00:00 -State Active
+Add-DhcpServerv4Scope -Name 'LAN-ADM' -StartRange 192.168.50.20 -EndRange 192.168.50.49 -SubnetMask 255.255.255.192 -LeaseDuration 0.08:00:00 -State InActive
+Add-DhcpServerv4Scope -Name 'LAN-SOP' -StartRange 192.168.50.80 -EndRange 192.168.50.109 -SubnetMask 255.255.255.192 -LeaseDuration 0.08:00:00 -State InActive
 Set-DhcpServerv4OptionValue -ScopeId 192.168.50.0 -Router 192.168.50.1 -DnsServer 192.168.50.10 -DnsDomain 'tecno.test'
 Set-DhcpServerv4OptionValue -ScopeId 192.168.50.64 -Router 192.168.50.65 -DnsServer 192.168.50.10 -DnsDomain 'tecno.test'
 ```
+
+## Retomar: activar y probar primero Administración
+
+No repetir Add-DhcpServerv4Scope: ambos ámbitos ya existen. El asistente post-install creó grupos y autorizó srv-01.tecno.test .10; Restart-Service DHCPServer aplicado y Get-Service devolvió Running. Las opciones003/006/015 y 8 horas se comprobaron con Get-DhcpServerv4OptionValue. Ver [evidencia S18–S22](../evidencias/2026-11-29-server-ad-dhcp.md).
+
+**Lo siguiente fue indicado, no confirmado todavía.** En SRV-01, consultar estado y activar si siguen inactivos:
+
+```powershell
+Get-DhcpServerv4Scope
+Set-DhcpServerv4Scope -ScopeId 192.168.50.0 -State Active
+Set-DhcpServerv4Scope -ScopeId 192.168.50.64 -State Active
+Get-DhcpServerv4Scope
+```
+
+En la PC-ADM **física**, ncpa.cpl → vEthernet (vSwitch-ADM) → Properties → IPv4: Obtain an IP address automatically y Obtain DNS server address automatically. No cambiar la NIC de SRV-01 ni Default Switch/WSL.
+
+```powershell
+ipconfig /renew "vEthernet (vSwitch-ADM)"
+ipconfig /all
+```
+
+Revisar solo la interfaz del laboratorio: IP .20–.49/26, gateway .1, DNS .10, DHCP Server .10 y sufijo tecno.test. En SRV-01 comprobar lease de ADM:
+
+```powershell
+Get-DhcpServerv4Lease -ScopeId 192.168.50.0
+```
+
+No publicar MAC/hostnames personales. Si no obtiene lease, registrar estado/errores y comprobar ámbito activo, autorización, binding y enlace. No encender DHCP local del router/AP. Si hay que recuperar gestión antes de corregirlo, .60/26 gateway .1 y DNS .10 son la configuración manual previa, siempre verificando que la IP siga libre.
+
+Cambiar de .60 a una concesión deja sin coincidencia las reglas ICMP limitadas a .60: revisar y ajustar en ADM (LocalAddress), SOP y SRV-01 (RemoteAddress). No interpretar por sí solo ese ping fallido como fallo de DHCP. El Server sigue fijo .10; SOP sigue .120 manual hasta probar relay.
 
 ## Relay en R-01
 

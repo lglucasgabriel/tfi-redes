@@ -42,3 +42,7 @@ No afirmar que dos SSID crean separación ni que un ping demuestra todos los ser
 ## Avance real registrado
 
 T03 tiene ICMP bidireccional entre dos hosts con origen preservado; G1 conserva cierre formal pendiente por tabla efectiva/gateway WAN. T18 se comprobó solo para forwarding tras reiniciar R-01 (resultado informado), no para Server ni toda la infraestructura. Funcionó con SPI IPv4 off, condición que debe incluirse en la defensa. G2 y pruebas de servicios siguen pendientes. Pktmon fue la herramienta nativa usada en esta fase; no se declara realizada T16/Wireshark ni satisfecha la totalidad del monitoreo académico.
+
+## Avance Server, sin cerrar servicios integrados
+
+SRV-01 instalado y renombrado, una NIC .10/26; SOP→Server 4/4 informado, control Server→AP .2 4/4. T07 parcial conseguido: DNS A de Server y SRV LDAP desde ambas LAN por servidor explícito .10. Intranet/PTR, sincronización y DNS recibido por DHCP siguen pendientes. AD interno y NTDS/DNS/Netlogon comprobados; T09 de unión/login de cliente aún pendiente. Rol DHCP autorizado y ámbitos Inactive: T08/G2 no ejecutado todavía. Ver [evidencia S01–S22](../evidencias/2026-11-29-server-ad-dhcp.md).

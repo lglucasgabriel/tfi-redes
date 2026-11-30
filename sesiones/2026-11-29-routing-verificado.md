@@ -24,3 +24,7 @@ Las reglas de host y el procedimiento de alta están en [incorporación de dispo
 Ver [evidencia E18–E31](../evidencias/2026-11-29-routing-verificado.md). La evidencia funcional ICMP sin NAT y persistencia está conseguida. Falta cerrar G1 formalmente revisando tabla efectiva y gateway WAN; G2 y servicios pendientes. Revisar la preparación de HOST-01/SRV-01, recursos/ISO/edición y NIC externa ADM; no presentar AD/DNS/DHCP como operativos. Mantener una sola NIC de datos en Server.
 
 Generar respaldo privado actualizado del router tras SPI off; aún no confirmado. Pendiente comprobar cliente inalámbrico ADM y WPA2/AES/WPS disponible en Mercusys. No mezclar DHCP del laboratorio con redes domésticas. Ningún ETL íntegro, contraseña, PIN o exportación sensible se publica.
+
+## Continuación posterior
+
+[Server/AD/DNS/DHCP](2026-11-29-server-ad-dhcp.md) registra instalación posterior de SRV-01 en el host/PC-ADM, AD/DNS probado desde ambas LAN y ámbitos DHCP configurados Inactive. La preparación de Server pendiente en este relevo ya avanzó; usar [estado actual](../docs/estado.md) para retomar, sin borrar resultados históricos.

@@ -7,3 +7,5 @@ No se adjuntan en bruto las fotografías: algunas muestran claves, números de s
 [Selección de capturas revisadas](capturas-revisadas.md). Se excluyen las que muestran credenciales o identificadores personales.
 
 - [Routing verificado, capturas revisadas y límites E18–E31](2026-11-29-routing-verificado.md).
+
+- [Server instalado, AD/DNS y DHCP preparado S01–S22](2026-11-29-server-ad-dhcp.md).

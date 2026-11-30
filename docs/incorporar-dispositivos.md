@@ -1,6 +1,6 @@
 # Incorporar equipos a Administración y Soporte
 
-Guía vigente tras las pruebas del 29/11/2026. La conectividad ICMP entre dos hosts está comprobada; DHCP, DNS, dominio y servicios de SRV-01 todavía no. Un equipo nuevo no necesita actuar como router, relay ni hacer NAT.
+Guía vigente tras las pruebas del 29/11/2026. La conectividad ICMP entre dos hosts está comprobada; AD y DNS A/SRV de SRV-01 ya probados; DHCP instalado/autorizado con ámbitos Inactive y servicios de aplicación pendientes. Un equipo nuevo no necesita actuar como router, relay ni hacer NAT.
 
 ## Conexión física o Wi-Fi
 
@@ -11,7 +11,7 @@ Guía vigente tras las pruebas del 29/11/2026. La conectividad ICMP entre dos ho
 
 El switch ADM llega a **WAN** WR850N. El Mercusys llega por **LAN a LAN** WR850N; su WAN permanece vacía. No conectar el switch ADM a un LAN amarillo del WR850N: uniría los segmentos. PC-ADM de prueba sigue por cable, no necesita Wi-Fi ADM. No crear puentes Windows, compartir Internet ni enchufar un router doméstico adicional con DHCP activo.
 
-## Hoy: IPv4 manual mientras DHCP central no existe
+## Hoy: IPv4 manual hasta comprobar la activación y concesiones DHCP
 
 | Campo | Administración | Soporte |
 |---|---|---|
@@ -19,11 +19,11 @@ El switch ADM llega a **WAN** WR850N. El Mercusys llega por **LAN a LAN** WR850N
 | Máscara | 255.255.255.192 (prefijo 26) | 255.255.255.192 (prefijo 26) |
 | IP de los equipos de prueba actuales | .60 | .120 |
 | Gateway | 192.168.50.1 | 192.168.50.65 |
-| DNS del diseño | 192.168.50.10; servicio aún pendiente | 192.168.50.10; servicio aún pendiente |
+| DNS del diseño | 192.168.50.10; DNS A/SRV comprobado | 192.168.50.10; DNS A/SRV comprobado |
 
 **No copiar .60 o .120 en varios equipos:** ya están ocupadas por las PC de prueba. Antes de asignar otra IP registrar una dirección única y comprobar inventario/equipo; que un ping no responda no demuestra que esté libre. Reservadas: .1/.65 router, .2/.66 AP, .10 Server y .11 host previsto. No usar .0/.63/.64/.127 (red/broadcast). Mantener IP manual fuera de pools futuros .20–.49 y .80–.109. Como ejemplos sujetos a revisión de disponibilidad: .59 ADM y .119 SOP; no se asignaron ni probaron durante la sesión.
 
-Sin DHCP local, dejar automático ahora puede producir 169.254.x.x. DNS .10 no resolverá nombres hasta instalar el servicio; los pings de diagnóstico se hacen por IP. El laboratorio no ofrece Internet: el aviso «sin Internet» es esperado.
+Sin DHCP local, dejar automático ahora puede producir 169.254.x.x. DNS .10 ya resuelve SRV-01 y registros de AD desde ambas LAN; eso no equivale a tener DHCP funcionando. Consultar DNS con -Server .10 sirve para diagnóstico, pero también se debe comprobar el DNS configurado por el cliente. El laboratorio no ofrece Internet: el aviso «sin Internet» es esperado.
 
 ## Redes simultáneas y diagnóstico nativo Windows
 
@@ -35,7 +35,7 @@ netsh wlan show interfaces
 Find-NetRoute -RemoteIPAddress 192.168.50.120
 ```
 
-El último comando es para ADM: debe elegir Ethernet .60 vía .1 en la prueba actual. En SOP consultar destino .60: debe elegir Wi-Fi .120 vía .65. Para un equipo nuevo adaptar IP destino/origen. ping -S fija el origen, pero también hay que verificar la ruta seleccionada; no sustituye desconectar redes ajenas.
+El último comando es para ADM: debe elegir vEthernet (vSwitch-ADM) .60 vía .1 en la prueba actual. En SOP consultar destino .60: debe elegir Wi-Fi .120 vía .65. Para un equipo nuevo adaptar IP destino/origen. ping -S fija el origen, pero también hay que verificar la ruta seleccionada; no sustituye desconectar redes ajenas.
 
 Prueba entre las dos PC actuales:
 
@@ -97,3 +97,13 @@ Una vez aprobado G2, pasar clientes y móviles a IPv4/DNS automático: ADM debe 
 Para dominio usar edición Windows compatible (Pro/Education/Enterprise), DNS interno .10, hora correcta y credenciales autorizadas; seguir [clientes y móviles](09-clientes-moviles.md). Aplicar reglas de los servicios necesarios por rol, sin abrir todo el firewall. ICMP exitoso no demuestra autenticación, permisos ni DHCP Relay.
 
 Antes de dar de alta un dispositivo registrar etiqueta genérica, sector, interfaz/SSID/puerto, IP o concesión, máscara, gateway, DNS, ruta y resultados. No publicar claves ni identificadores personales. Una reserva DHCP o dirección nueva debe incorporarse al inventario para evitar duplicados.
+
+## Particularidades vigentes del host Hyper-V y próximos clientes
+
+La PC-ADM física aloja ahora SRV-01. Su IP .60 está en **vEthernet (vSwitch-ADM)**; si se prueba DHCP se cambia/renueva solo esa interfaz. El host no pasó a .11. Server conserva .10 fijo y no se pone en automático. No usar Default Switch ni WSL para el Server; VM con una NIC a vSwitch-ADM, VLAN desmarcada.
+
+Al obtener ADM una IP de .20–.49, actualizar reglas ICMP referidas a .60: regla local de ADM, remoto permitido en SOP y remoto permitido en TFI-Ping-Clientes de SRV-01. Mantener permisos limitados a interlocutores realmente usados o reservas documentadas; no abrir Any para compensar una concesión nueva. El DHCP del router/AP sigue apagado. La activación DHCP y el lease ADM siguen pendientes al corte; no asumir que ya ocurrió por estar escrito el procedimiento.
+
+PC-SOP de pruebas actual no será necesariamente la definitiva. Para probar ping, DNS o DHCP no necesita unión al dominio ni instalar herramientas adicionales. Un cliente definitivo debe repetir obtención de IP, A/SRV, hora y acceso antes de unión; después probar permisos/GPO con cuentas del escenario. Las cuentas/OU aún no se crearon.
+
+Ampliación opcional: un switch no administrable SOP puede conectarse con un solo uplink a LAN amarillo WR850N, y clientes/Mercusys a sus puertos LAN. No cambia subred/gateway; WAN Mercusys vacía, nunca unir switch SOP a ADM. No montado ni probado todavía.
