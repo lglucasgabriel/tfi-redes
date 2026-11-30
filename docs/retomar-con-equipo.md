@@ -1,5 +1,7 @@
 # Retomar el laboratorio con las PC del equipo
 
+Antes de presentar o reconectar el montaje, usar [Rutina antifallo inicial](rutina-antifallo-inicial.md), con chequeos y acciones condicionales por equipo. No es necesario reiniciar ASIX si todo funciona.
+
 > **Actualización de cierre30/11:** ver [estado vigente](estado.md) y [C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md). Las secciones de preparación anteriores a la actualización final de esta guía son históricas; no repetir creación de servicios.
 
 Preparado al30/11/2026. Servidor configurado y exportado; no recrear VM/bosque/cuentas/shares/GPO. El estado tras nuevo apagado/encendido y los clientes definitivos todavía deben verificarse. Consultar [estado](estado.md), [roles/IP](arquitectura.md), [evidencias](../evidencias/2026-11-30-servicios-y-respaldo.md) e [instrucciones de acceso](accesos-equipo.md).

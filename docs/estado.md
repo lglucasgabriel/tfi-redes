@@ -4,6 +4,8 @@
 
 Fuente vigente: [evidencias C01–C20](../evidencias/2026-11-30-clientes-monitoreo-cierre.md) y [último relevo](../sesiones/2026-11-30-clientes-monitoreo-cierre.md). Las sesiones anteriores son históricas.
 
+**Actualización posterior:** reapareció falta de ARP externo de VM y fallo de reconexión SMB; después de recuperación ASIX y comprobaciones, TCP445 se estableció y S:/Z: volvieron a abrir según operador. Sin cambios de permisos ni bloqueo IP. Causa de recurrencia sin confirmar. Ver [R01–R10](../evidencias/2026-11-30-recuperacion-smb.md) y usar [Rutina antifallo inicial](rutina-antifallo-inicial.md) antes de la defensa.
+
 | Elemento | Estado confirmado / alcance |
 |---|---|
 | Red | WR850N WAN .1 ADM / LAN .65 SOP, /26; forwarding real; sin VLAN, NAT off/SPI IPv4 off; Windows Firewall activo |

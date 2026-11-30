@@ -32,4 +32,6 @@ Crear/revisar .pkt coherente con un router, dos /26, dos switches y dos AP; serv
 
 ## Verificación documental
 
+Actualización posterior a la publicación: segundo episodio de enlace/SMB documentado en [R01–R10](../evidencias/2026-11-30-recuperacion-smb.md), acceso S:/Z: recuperado informado y [rutina antifallo inicial](../docs/rutina-antifallo-inicial.md) preparada. Sin causa definitiva ni cambios de ACL; el bloqueo temporal por IP no se ejecutó según aclaración expresa del operador.
+
 Actualización revisada contra origin/main después de la guía de compañeros publicada. Validador del repo pasó vínculos, direccionamiento, pools, PDF académico e imagen; revisión adicional comprobó CSV de diez filas, estadísticas, JSON, XML SVG y ausencia de nombres/contraseñas conocidos en texto público. Se analizaron sintácticamente 25 bloques PowerShell sin ejecutarlos (0 errores). git diff --check sin errores. Dos PNG previamente revisados visualmente adjuntos; capturas con rutas personales y respaldos quedan fuera. Estas comprobaciones validan documentación, no repiten pruebas de equipos ni restauración.
