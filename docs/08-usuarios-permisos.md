@@ -1,11 +1,8 @@
 # 08 Usuarios, grupos y recursos
 
-## Organización en AD
+## Estado aplicado
 
-1. En Usuarios y equipos de Active Directory crear OU TFI2026 bajo tecno.test.
-2. Crear dentro Usuarios, Grupos y Equipos. Mantener SRV-01 en Domain Controllers.
-3. Crear grupos globales de seguridad GG_Administracion y GG_Soporte en Grupos.
-4. Crear cuentas genéricas sin privilegios administrativos:
+OU TFI2026/Usuarios/Grupos/Equipos creadas, con protección accidental indicada y confirmada. SRV-01 permanece en Domain Controllers. Grupos creados por procedimiento Global/Security; membresías comprobadas por Get-ADGroupMember:
 
 | Cuenta | UPN | Grupo |
 |---|---|---|
@@ -15,30 +12,34 @@
 | sop02 | sop02@tecno.test | GG_Soporte |
 | sop03 | sop03@tecno.test | GG_Soporte |
 
-Usar contraseñas distintas y privadas. Si se exige cambio inicial, completarlo desde un cliente Windows antes de probar SMB móvil. No habilitar cuenta invitado ni agregar usuarios comunes a Domain Admins.
+Se mantuvo Domain Users según procedimiento, sin privilegios administrativos. Operador informó una clave temporal común; se indicó User must change password at next logon en todas. No se incluyen claves en el repo público; [acceso del equipo](accesos-equipo.md). Si se exige cambio inicial, completarlo desde Windows antes de SMB móvil. Cliente definitivo, login y cambio real pendientes.
 
-## Crear carpetas
+## Carpetas y permisos observados
 
-Crear C:\TFI\Administracion, C:\TFI\Soporte y C:\TFI\Comun en SRV-01. Agregar archivos de prueba sin datos personales. Compartir cada carpeta con el mismo nombre; rutas de uso: `\\SRV-01\Administracion`, `\\SRV-01\Soporte`, `\\SRV-01\Comun`.
+Rutas reales **C:\Datos\Administracion**, **C:\Datos\Soporte**, **C:\Datos\Comun** (corrigen propuesta anterior C:\TFI). Shares del mismo nombre, comprobadas con New-SmbShare/Get-SmbShareAccess; rutas UNC \\SRV-01\Administracion, \\SRV-01\Soporte, \\SRV-01\Comun.
 
 | Identidad | Administracion | Soporte | Comun |
 |---|---|---|---|
-| GG_Administracion | Modificar | Sin acceso | Modificar |
-| GG_Soporte | Sin acceso | Modificar | Modificar |
-| Administradores | Control total | Control total | Control total |
-| SYSTEM | Control total NTFS | Control total NTFS | Control total NTFS |
+| GG_Administracion | NTFS Modify / SMB Change | Sin concesión | NTFS Modify / SMB Change |
+| GG_Soporte | Sin concesión | NTFS Modify / SMB Change | NTFS Modify / SMB Change |
+| Administrators | Full NTFS/SMB | Full NTFS/SMB | Full NTFS/SMB |
+| SYSTEM | Full NTFS | Full NTFS | Full NTFS |
 
-## Permisos paso a paso
+Herencia desactivada en cada carpeta convirtiendo entradas; removidas dos Users y CREATOR OWNER, conservados Administrators/SYSTEM. Grupos con (OI)(CI)(M), admins/SYSTEM (OI)(CI)(F), sin (I) en la carpeta raíz. Sin Deny ni Everyone SMB. No reactivar Enable inheritance: reintroduciría permisos del padre. No cambiar ACL de C: completo ni de otros servicios.
 
-1. Propiedades de carpeta → Seguridad → Opciones avanzadas: inspeccionar la herencia. Deshabilitarla cuando sea necesario para retirar concesiones generales que contradigan la matriz.
-2. Mantener SYSTEM y Administradores con control total. No eliminar esas entradas.
-3. Otorgar Modificar al grupo autorizado, heredable a subcarpetas y archivos. En Comun otorgarlo a ambos grupos.
-4. En Uso compartido avanzado → Permisos otorgar Cambiar al grupo autorizado y Control total a Administradores; retirar acceso amplio innecesario.
-5. No agregar Denegar por defecto: basta ausencia de concesiones, siempre que no existan permisos heredados que abran acceso.
-6. Revisar permisos efectivos: por red aplican SMB y NTFS juntos; prevalece la restricción efectiva de ambos niveles.
+Consulta de verificación ya usada:
 
-## Validación
+```powershell
+icacls C:\Datos\Administracion
+icacls C:\Datos\Soporte
+icacls C:\Datos\Comun
+Get-SmbShareAccess -Name Administracion
+Get-SmbShareAccess -Name Soporte
+Get-SmbShareAccess -Name Comun
+```
 
-Con adm01 crear, modificar y borrar un archivo de prueba en Administracion; comprobar rechazo en Soporte. Con sop01 realizar lo inverso. Ambas cuentas deben operar en Comun. Repetir desde una cuenta/móvil del otro sector cuando corresponda.
+Shares creadas con -FullAccess BUILTIN\Administrators y -ChangeAccess grupo(s) de tabla; no volver a crearlas si existen. NTFS/SMB se combinan al acceder por red. El mapeo de unidades no sustituye estas ACL.
 
-Cerrar sesiones y credenciales guardadas antes de cambiar de identidad; una sesión SMB previa puede reutilizar permisos. No validar la matriz con una cuenta administradora. Registrar usuario genérico, recurso, acción, resultado y evidencia sin contraseña.
+## Validación pendiente con cuentas comunes
+
+adm01: crear/modificar/borrar en Administracion/Comun y rechazo en Soporte. sop01: inverso. Repetir desde ambos sectores y móviles requeridos. Cerrar sesiones/credenciales del recurso de prueba antes de cambiar identidad; no borrar indiscriminadamente conexiones del equipo. No usar Administrator para dar por aprobada la matriz. Registrar cuenta genérica, recurso, acción, resultado y captura sin clave. Consultar [guía de reunión](retomar-con-equipo.md).

@@ -33,3 +33,7 @@ Thumbs.db
 
 # Resultados locales sin revisión
 salidas-locales/
+privado/
+respaldos-locales/
+*.etl
+*.vmgs

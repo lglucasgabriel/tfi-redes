@@ -1,5 +1,5 @@
 {
-  "estado": "AD_DNS_verificados_DHCP_autorizado_ambitos_inactivos_G1_G2_pendientes",
+  "estado": "DHCP_relay_2PC_verificado_servidor_preparado_clientes_definitivos_pendientes",
   "internet": false,
   "nat_entre_lans": false,
   "segmentos": {
@@ -12,16 +12,14 @@
     "AP-ADM": "192.168.50.2/26",
     "AP-SOP": "192.168.50.66/26",
     "SRV-01": "192.168.50.10/26",
-    "HOST-01": "192.168.50.11/26",
-    "PC-ADM-TEMP": "192.168.50.60/26",
-    "PC-SOP-TEMP": "192.168.50.120/26"
+    "HOST-01": "192.168.50.11/26"
   },
   "dhcp": {
     "administracion": {
       "inicio": "192.168.50.20",
       "fin": "192.168.50.49",
       "gateway": "192.168.50.1",
-      "estado_observado": "Inactive",
+      "estado_observado": "Active",
       "lease_horas": 8,
       "dns": "192.168.50.10",
       "sufijo": "tecno.test"
@@ -30,7 +28,7 @@
       "inicio": "192.168.50.80",
       "fin": "192.168.50.109",
       "gateway": "192.168.50.65",
-      "estado_observado": "Inactive",
+      "estado_observado": "Active",
       "lease_horas": 8,
       "dns": "192.168.50.10",
       "sufijo": "tecno.test"
@@ -59,10 +57,10 @@
   "advertencia_gateway_wan": "No es router; ruta por defecto pendiente de resolver, no configuracion final aprobada",
   "validacion": {
     "G1": "pendiente",
-    "G2": "pendiente",
+    "G2": "funcional_dos_PC_validado_cierre_integrado_pendiente",
     "sin_nat_capturado": true,
-    "relay": "menu_observado_no_validado",
-    "server_servicios": "AD_DNS_local_y_ambas_LAN_verificados_DHCP_configurado_inactivo",
+    "relay": "DORA_giaddr65_y_persistencia_verificados",
+    "server_servicios": "AD_DNS_PTR_DC_verificados_SMB_GPO_configurados_IIS_Server_ADM_probado",
     "icmp_bidireccional": "verificado_4_de_4",
     "reinicio_r01": "pings_bidireccionales_4_de_4_informados_tras_corregir_SSID",
     "evidencia_routing": "evidencias/2026-11-29-routing-verificado.md",
@@ -70,7 +68,20 @@
       "tabla_rutas_efectiva",
       "tratamiento_gateway_WAN_provisional"
     ],
-    "evidencia_server": "evidencias/2026-11-29-server-ad-dhcp.md"
+    "evidencia_server": "evidencias/2026-11-29-server-ad-dhcp.md",
+    "evidencia_servicios": "evidencias/2026-11-30-servicios-y-respaldo.md",
+    "DORA": [
+      "Discover",
+      "Offer",
+      "Request",
+      "ACK"
+    ],
+    "giaddr_observado": "192.168.50.65",
+    "pendientes_G2": [
+      "moviles",
+      "clientes_definitivos"
+    ],
+    "intranet_SOP_moviles": false
   },
   "roles": {
     "R-01": "TL-WR850N V3",
@@ -114,14 +125,107 @@
   "host_actual": {
     "rol": "PC-ADM y host Hyper-V en mismo equipo",
     "interfaz": "vEthernet (vSwitch-ADM)",
-    "IPv4": "192.168.50.60/26",
+    "IPv4": "192.168.50.20/26",
     "direccion_11": "reservada_no_aplicada",
     "RAM_visible_GB": 15.25,
-    "procesadores_logicos": 12
+    "procesadores_logicos": 12,
+    "metodo_IPv4": "DHCP_sin_reserva_confirmada"
   },
   "clientes": {
     "SOP_actual": "temporal_no_unido_a_dominio",
-    "ADM_automatico": "indicado_pendiente_no_confirmado",
-    "SOP_automatico": "pendiente_relay"
-  }
+    "ADM_automatico": "lease20_verificado",
+    "SOP_automatico": "lease80_verificado_relay",
+    "dominio_clientes": "union_e_inicio_sesion_pendientes"
+  },
+  "direcciones_diagnostico_historicas": {
+    "PC-ADM-TEMP": "192.168.50.60/26",
+    "PC-SOP-TEMP": "192.168.50.120/26"
+  },
+  "leases_observados": {
+    "PC-ADM": "192.168.50.20/26",
+    "PC-SOP-temporal": "192.168.50.80/26",
+    "reservas_confirmadas": false
+  },
+  "recursos_compartidos": {
+    "Administracion": {
+      "ruta": "C:\\Datos\\Administracion",
+      "grupos_modify_change": [
+        "GG_Administracion"
+      ],
+      "admins_system_ntfs": "Full",
+      "admins_smb": "Full",
+      "acceso_alumno_verificado": false
+    },
+    "Soporte": {
+      "ruta": "C:\\Datos\\Soporte",
+      "grupos_modify_change": [
+        "GG_Soporte"
+      ],
+      "admins_system_ntfs": "Full",
+      "admins_smb": "Full",
+      "acceso_alumno_verificado": false
+    },
+    "Comun": {
+      "ruta": "C:\\Datos\\Comun",
+      "grupos_modify_change": [
+        "GG_Administracion",
+        "GG_Soporte"
+      ],
+      "admins_system_ntfs": "Full",
+      "admins_smb": "Full",
+      "acceso_alumno_verificado": false
+    }
+  },
+  "GPO": {
+    "TFI-Equipos": {
+      "OU": "Equipos",
+      "inactividad_segundos": 300,
+      "cliente_verificado": false
+    },
+    "TFI-Usuarios": {
+      "OU": "Usuarios",
+      "unidades": {
+        "A:": "\\\\SRV-01\\Administracion",
+        "S:": "\\\\SRV-01\\Soporte",
+        "Z:": "\\\\SRV-01\\Comun"
+      },
+      "cliente_verificado": false
+    },
+    "dominio": {
+      "minimo": 12,
+      "historial": 5,
+      "complejidad": true,
+      "umbral": 5,
+      "duracion_minutos": 15,
+      "ventana_minutos": 15,
+      "consulta_efectiva_verificada": true
+    }
+  },
+  "intranet": {
+    "nombre": "intranet.tecno.test",
+    "IP": "192.168.50.10",
+    "sitio": "TFI-Intranet",
+    "ruta": "C:\\TFI\\Intranet",
+    "puerto": 80,
+    "host_header": "",
+    "pruebas": [
+      "localhost",
+      "nombre_en_Server",
+      "nombre_en_ADM"
+    ]
+  },
+  "respaldos": {
+    "GPO": "copias_invitado_y_host_confirmadas",
+    "VM": "D:\\TFI-Respaldos\\Exportacion-20261130\\SRV-01",
+    "exportacion_completada": true,
+    "restauracion_probada": false,
+    "otra_unidad": false
+  },
+  "dcdiag_parcial": [
+    "Connectivity",
+    "Advertising",
+    "SysVolCheck",
+    "NetLogons",
+    "Services"
+  ]
 }

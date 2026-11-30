@@ -1,6 +1,6 @@
 # 09 Clientes Windows y móviles
 
-Antes de DHCP/AD, seguir [incorporación de dispositivos](incorporar-dispositivos.md): conexión por sector, IP manual única, rutas y reglas ICMP. Los rangos automáticos siguientes son futuros, no el estado actual.
+Antes de DHCP/AD, seguir [incorporación de dispositivos](incorporar-dispositivos.md): conexión por sector, IP manual única, rutas y reglas ICMP. Los rangos automáticos siguientes ya se comprobaron con dos PC; clientes definitivos y móviles aún deben validarlos.
 
 ## Clientes cableados
 
@@ -27,6 +27,10 @@ Los móviles se autentican contra SMB con credenciales de AD; no se afirma que e
 
 Clientes y móviles alcanzan los servicios internos desde ambas LAN, reciben el ámbito correcto y respetan permisos por identidad. Conectarse al SSID por sí solo no demuestra nada de lo anterior.
 
-## Estado de clientes al corte Server/DHCP
+## Estado de clientes al corte histórico Server/DHCP29/11
 
 DNS A/SRV hacia .10 respondió en ambas PC manuales. La PC-SOP es temporal; no se unió al dominio ni se instaló software para esas consultas. Cliente definitivo y su unión siguen pendientes. ADM física aloja Hyper-V y usa vEthernet (vSwitch-ADM) .60; prueba automática de ADM indicada pero no ejecutada. Ajustar reglas ICMP si cambia .60. No registrar como ya recibido un pool de DHCP hasta ver ipconfig /all y lease en .10.
+
+## Estado vigente30/11
+
+ADM física/host obtuvo DHCP .20, SOP temporal .80, ambos con opciones y lease confirmados; relay capturado/persistente. No son reservas. SOP temporal apagable, no se unió al dominio. Los clientes definitivos de la reunión deben unirse y probar cuentas, shares/GPO e intranet; seguir [guía del equipo](retomar-con-equipo.md). No repetir instrucciones de IP manual anteriores como estado actual. Claves por [canal privado](accesos-equipo.md).

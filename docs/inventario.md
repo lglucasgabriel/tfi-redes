@@ -9,10 +9,10 @@
 | VMG5940-T20K | 1 | Reserva; 2.00(ABMS.1)b1; panel limitado, sin configurar como AP |
 | Belkin F7D5301 v1 | 1 | Reserva desconectada |
 | Huawei SmartAX MT882 | 1 | Reserva fuera del montaje |
-| PC-ADM / PC-SOP | 2 para pruebas | Dos equipos distintos confirmados; ADM Ethernet .60, SOP Wi-Fi .120; pruebas y capturas bidireccionales |
+| PC-ADM / PC-SOP | 2 para pruebas | Dos equipos distintos confirmados; ADM vEthernet DHCP .20, SOP Wi-Fi DHCP .80; .60/.120 históricas; SOP temporal |
 | Adaptador ASIX USB–Gigabit Ethernet | 1 observado | Ethernet de la PC usada para configuración y pruebas ADM |
-| Host Hyper-V / PC-ADM | 1, mismo equipo | Windows Pro, 15,25 GB RAM, 12 lógicos; .60 en vEthernet (vSwitch-ADM); .11 reservado sin usar |
-| VM SRV-01 | 1 instalada | Server2025 Standard Evaluation Desktop Experience inglés; generación2, 4 GB, 2 vCPU, disco60 GB en D:; AD/DNS y DHCP preparado |
+| Host Hyper-V / PC-ADM | 1, mismo equipo | Windows Pro, 15,25 GB RAM, 12 lógicos; DHCP .20 en vEthernet (vSwitch-ADM); .11 reservado sin usar |
+| VM SRV-01 | 1 instalada | Server2025 Standard Evaluation Desktop Experience inglés; generación2, 4 GB, 2 vCPU, disco60 GB en D:; AD/DNS y DHCP/relay verificados; SMB/GPO preparados; IIS Server/ADM probado |
 | Móviles | 2 previstos | Validaciones de DHCP/SMB aún pendientes |
 
 No publicar números de serie, MAC de clientes, nombres personales ni claves. Los roles PC-ADM/PC-SOP describen conexión e IP de la prueba, no una persona: la misma PC se utilizó sucesivamente para configurar ambos sectores.
@@ -26,3 +26,5 @@ Ver [tabla de puertos](01-armado-fisico.md). Cat 5e/6 terminado; longitudes y et
 Usar fuentes correspondientes y verificar etiqueta/polaridad/corriente. WA830RE: 9 V / 0,6 A; MW325R: 5 V / 0,6 A según etiqueta. No intercambiar por semejanza de conector. Switch y R-01 requieren sus fuentes propias. Sin rack/UPS/patch panel obligatorio para esta prueba.
 
 Switch SOP no administrable consultado como ampliación futura: modelo/montaje no confirmados; no se cuenta en inventario activo. PC-SOP actual es temporal y no debe darse por cliente definitivo del TFI.
+
+Discos observados30/11: padre SRV-01.vhdx Dynamic36MiB y diferencial AVHDX15,63GiB, nominal60GB. Exportación completa privada presente en D:\TFI-Respaldos\Exportacion-20261130\SRV-01 y GPO en D:\TFI-Respaldos\GPO; no sumar como hardware adicional. No inventariados aún clientes definitivos que llevará el equipo.

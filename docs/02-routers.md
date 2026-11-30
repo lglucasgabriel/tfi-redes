@@ -18,7 +18,7 @@ Fuente de hechos: capturas y resultados aportados durante 28–29/11/2026; ver [
 | RIPng | Desmarcado durante creación; no aparece en última captura IPv6 apagado |
 | SPI | **IPv4 desactivado**, cambio autorizado que permitió ADM→SOP; concesión de laboratorio |
 | DHCP local | Apagado |
-| Relay | Selector y Remote Server Address observados; no activado/validado |
+| Relay | Activado hacia .10; giaddr .65/DORA capturados y persistencia tras ciclo WR850N confirmada |
 | Static Routing | Tabla vacía observada; no hay ruta manual vía .130 |
 | Wi-Fi R-01 | Apagado según registro anterior; reconfirmar persistencia |
 
@@ -38,4 +38,4 @@ La secuencia histórica de fallos y pruebas está en [relevo de routing](../sesi
 
 Capturas en ambos receptores muestran origen .60 y .120 respectivamente, con solicitudes/respuestas completas; [evidencia E18–E31](../evidencias/2026-11-29-routing-verificado.md). Tras reiniciar solo R-01, el operador confirmó nuevamente 4/4 en ambos sentidos una vez corregido el SSID de SOP. La prueba inicial con SOP en Wi-Fi doméstico no cuenta como fallo de persistencia; Destination host unreachable desde .1 tampoco cuenta como éxito.
 
-G1 tiene demostración funcional ICMP sin NAT y persistencia, pero **cierre formal pendiente** por inspección de tabla efectiva y tratamiento del gateway WAN .10. No afirmar validación de todos los protocolos. Generar respaldo privado actualizado; no confirmado aún. DHCP Relay y servicios siguen pendientes. Para nuevos clientes ver [incorporación](incorporar-dispositivos.md). No usar DMZ, port forwarding ni apagar globalmente Windows Firewall como sustitutos.
+G1 tiene demostración funcional ICMP sin NAT y persistencia, pero **cierre formal pendiente** por inspección de tabla efectiva y tratamiento del gateway WAN .10. No afirmar validación de todos los protocolos. Generar respaldo privado actualizado; no confirmado aún. DHCP Relay fue verificado después, ver [evidencia30/11](../evidencias/2026-11-30-servicios-y-respaldo.md); clientes definitivos, móviles y servicios integrados siguen pendientes. Para nuevos clientes ver [incorporación](incorporar-dispositivos.md). No usar DMZ, port forwarding ni apagar globalmente Windows Firewall como sustitutos.

@@ -51,8 +51,23 @@ if set(nets) != {'administracion', 'soporte'}:
     errors.append('La prueba R-01 requiere exactamente dos segmentos')
 if plan['interfaces'].get('R-01-WAN') != '192.168.50.1/26' or plan['interfaces'].get('R-01-LAN') != '192.168.50.65/26':
     errors.append('Interfaces R-01 incoherentes')
-if plan['validacion']['G1'] != 'pendiente' or plan['validacion']['G2'] != 'pendiente':
-    errors.append('Actualizar evidencia antes de cambiar las validaciones del cierre registrado')
+if plan['validacion']['G1'] != 'pendiente':
+    errors.append('G1 conserva pendientes de tabla efectiva/gateway WAN')
+if plan['validacion']['G2'] != 'funcional_dos_PC_validado_cierre_integrado_pendiente':
+    errors.append('G2 debe distinguir funcionamiento de dos PC de cierre integrado')
+evidence = root / plan['validacion']['evidencia_servicios']
+if not evidence.is_file() or plan['validacion'].get('DORA') != ['Discover', 'Offer', 'Request', 'ACK']:
+    errors.append('Falta evidencia revisada DORA/servicios')
+if plan['validacion'].get('giaddr_observado') != '192.168.50.65':
+    errors.append('giaddr observado no identifica Soporte')
+for sector, scope in plan['dhcp'].items():
+    if scope.get('estado_observado') != 'Active':
+        errors.append(f'Estado DHCP desactualizado: {sector}')
+for cliente, sector in [('PC-ADM', 'administracion'), ('PC-SOP-temporal', 'soporte')]:
+    lease = ip.ip_interface(plan['leases_observados'][cliente])
+    scope = plan['dhcp'][sector]
+    if lease.network != nets[sector] or not ip.ip_address(scope['inicio']) <= lease.ip <= ip.ip_address(scope['fin']):
+        errors.append(f'Concesion fuera de ambito: {cliente}')
 pdf = root/'consigna/TFI-Redes-2026.pdf'
 if hashlib.sha256(pdf.read_bytes()).hexdigest() != 'a34798c82e292025a1b6c62512e62feb688a7e18d3003e7a9bfa684232f75818':
     errors.append('El PDF difiere del original registrado')

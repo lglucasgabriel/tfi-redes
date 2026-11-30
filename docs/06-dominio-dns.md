@@ -54,3 +54,7 @@ Resolve-DnsName _ldap._tcp.dc._msdcs.tecno.test -Type SRV -Server 192.168.50.10
 ```
 
 Las dos últimas consultas también se ejecutaron desde PC-ADM y PC-SOP temporal. Esta última no se unió al dominio; su reemplazo definitivo debe repetir pruebas. La zona horaria Argentina Standard Time está aplicada; no hay aún evidencia de sincronización NTP ni autenticación Kerberos desde cliente. La AAAA link-local observada localmente no demuestra routing IPv6; no se desactivó IPv6 para instalar AD.
+
+## Avance posterior30/11
+
+OU/cuentas/grupos creados; política efectiva y dcdiag parcial verificados, ver [sesión](../sesiones/2026-11-30-preparacion-equipo.md). A intranet→.10 creado, HTTP por nombre Server/ADM funciona. Inversa AD integrada50.168.192.in-addr.arpa con actualizaciones seguras y PTR10→SRV-01.tecno.test; Resolve-DnsName .10 -Type PTR -Server .10 devolvió Answer. La zona /24 no cambia interfaces /26. Estas comprobaciones sustituyen pendientes iniciales de intranet/PTR; sincronización horaria cliente y unión definitiva siguen pendientes.
