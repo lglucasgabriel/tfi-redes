@@ -1,3 +1,9 @@
+# Copia compartida
+
+**[Descargar servidor/documentación e importar aislado](servidor-compartido.md)**. Enlace aportado03/12/2026; restauración no comprobada aquí.
+
+## Historial de respaldos
+
 # Respaldos y recuperación al30/11/2026
 
 ## Qué existe

@@ -1,3 +1,11 @@
+# Inventario final de referencia03/12/2026
+
+SW-SOP: **TL-SF1005DV14.0,5puertos10/100,noadministrable**, identificado por foto. SW-ADM TL-SF1008D,8puertos10/100; R-01WR850NV3; AP-ADM WA830REV2; AP-SOP MW325R(EU)V2.
+
+Host conVM, dosclientesADM LAN, unclienteSOP LANUSB, otroWi-Fi y móviles.8cables según distribución final, sin cable extra VM. PC-PT representa portátiles según acuerdo del autor. Números exactos de bocas/longitudes/certificación no registrados.
+
+## Historial de inventario
+
 # Inventario y roles — prueba R-01
 
 | Equipo | Cantidad | Rol / identificación observada |

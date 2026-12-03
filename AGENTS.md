@@ -47,3 +47,7 @@ Leer docs/guia-companeros-ias.md. El equipo ya está reunido, SW-SOP adicional c
 Las frases de preparación anteriores son históricas. Priorizar docs/estado.md, CONTEXTO.md y sesiones/2026-11-30-clientes-monitoreo-cierre.md. Clientes adm01/02 y sop01/02, permisos/mapeos/bloqueo y móviles probados según evidencia/confirmaciones; HTTP/SMB capturado y disponibilidad10/10. Actualizar sin nombres personales, MAC de clientes ni secretos. No afirmar lectura de HTML gpresult que solo se generó.
 
 DHCP SOP se agotó por6Active+24Declined; se limpiaron solo BadLeases y volvió a24libres/6ocupadas. Retorno USB Ethernet con Wi-Fi off estable informado, causa exacta no probada. No atribuir IP manual/VMware/puente sin evidencia. Exportación de cierre guardada según operador, no inspeccionada/restaurada. .pkt/PDF y cierre formal G1 pendientes. Bloqueo de IP fue solo instrucción, no regla aplicada confirmada.
+
+## Prioridad03/12/2026
+
+Guía actual: docs/guia-completa-desde-cero.md (desde raíz). SW-SOP identificado TL-SF1005DV14;8cables según topología final suministrada. TFI aprobado con8 informado. Drive autorizado con materiales/copiaDC; no inspección/restauración verificada. Imagen incluye rótulos originales por pedido expreso, prosa genérica sin nuevos secretos. Registros anteriores conservados como históricos; sus pendientes de modelo/entrega no prevalecen. No cerrar limitaciones técnicas por aprobación académica.

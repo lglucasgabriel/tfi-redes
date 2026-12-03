@@ -1,59 +1,53 @@
 # TecnoSoporte · TFI de Redes 2026
 
-Infraestructura **en implementación experimental**: dos LAN /26, un TL-WR850N (R-01) como router, WAN hacia Administración y LAN hacia Soporte. WA830RE como AP-ADM; MW325R como AP-SOP; TL-SF1008D en ADM y switch no administrable SOP añadido según operador, modelo/puertos por relevar y funcionamiento confirmado en pruebas. Sin Internet, VLAN ni pfSense. **ICMP sin NAT, DHCP/relay y servicios en clientes comprobados; móviles confirmados por operador. SPI IPv4 off. G1 mantiene cierre formal pendiente por tabla/gateway WAN .10; el conflicto DHCP tiene recuperación informada y causa pendiente.**
+Dos departamentos, dos redes /26 y un Windows Server centralizado: Hyper-V, AD, DNS, DHCP con relay, permisos, GPO e intranet. **TFI aprobado con8**, informado por el autor el03/12/2026.
 
-**Para compañeros y sus IAs: empezar por [conectar la PC, entender ipconfig y probar](docs/guia-companeros-ias.md).**
+![Topología final suministrada por el autor](docs/diagramas/topologia-final.png)
 
-**Antes de defender: [Rutina antifallo inicial](docs/rutina-antifallo-inicial.md)** — cableado, orden de arranque, chequeos y recuperación ASIX/SMB, indicando qué ejecutar en cada equipo.
+## Empezar aquí
 
-![Topología experimental actual](docs/diagramas/topologia-r01.svg)
+- **[Guía integral desde cero y estudio](docs/guia-completa-desde-cero.md)**: montaje, configuración, teoría, diagnóstico y pruebas.
+- **[Copia del servidor: descarga e importación aislada](docs/servidor-compartido.md)**.
+- **[Packet Tracer desde cero: configuración y prácticas](docs/practicas-packet-tracer.md)**.
+- [Rutina antifallo de encendido](docs/rutina-antifallo-inicial.md).
+- [Estado actual y límites](docs/estado.md), [arquitectura](docs/arquitectura.md), [inventario](docs/inventario.md).
 
-Leer [estado y próximo paso](docs/estado.md), [registro inicial de implementación](sesiones/2026-11-29-migracion-r01.md) y [resultados con su alcance](evidencias/2026-11-29-resultados.md). La publicación registra avances del 28–30/11/2026 y no declara validación final. SRV-01 tiene AD/DNS, DHCP/relay, grupos, shares/ACL, GPO y web con pruebas de clientes ADM/SOP; el detalle vigente y sus límites están en estado. Para retomar leer [guía del equipo](docs/retomar-con-equipo.md), [accesos](docs/accesos-equipo.md) y [último relevo](sesiones/2026-11-30-clientes-monitoreo-cierre.md). Ver [sesión Server](sesiones/2026-11-29-server-ad-dhcp.md) y [evidencia de servicios](evidencias/2026-11-29-server-ad-dhcp.md). Ver [pruebas previas de routing](evidencias/2026-11-29-routing-verificado.md) y [alta de equipos nuevos](docs/incorporar-dispositivos.md).
+## Servidor original, documentación y pruebas
 
-La [imagen WAN-WAN anterior](docs/diagramas/topologia-seleccionada.png) y el [registro previo](docs/historial-router-dos-lan-transito.md) se conservan como historia, no instrucciones de montaje actual.
+**[Carpeta del TFI en Google Drive](https://drive.google.com/drive/folders/1jgM7qzmVINbLCN7BwLxqsdwYbgqPV9tF?usp=sharing)**
 
-## Resultado de la reunión y próximo paso
+Según el autor incluye copia Hyper-V con usuarios/grupos/configuración y documentación/pruebas. Contenido remoto y restauración no verificados aquí. Solicitar claves por canal privado. Importar primero en red aislada; nunca original y copia del DC juntos en la misma red.
 
-La actualización vigente está en [clientes, móviles, monitoreo e incidentes C01–C20](evidencias/2026-11-30-clientes-monitoreo-cierre.md) y [el relevo de cierre](sesiones/2026-11-30-clientes-monitoreo-cierre.md). Clientes ADM/SOP y móviles completaron pruebas según resultados y confirmaciones del operador; se corrigieron mapeos, se recuperó enlace Hyper-V y capacidad DHCP, se analizó HTTP/SMB con Wireshark y se midieron diez respuestas HTTP200. GPO/DHCP respaldados; exportación de cierre informada como guardada. Causa del conflicto DHCP y límites G1 siguen abiertos. **Faltan .pkt e informe PDF final en el repo.**
+## Resumen
 
-## Ruta de trabajo
+R-01 TL-WR850N V3: WAN .1/26 ADM, LAN .65/26 SOP. SW-ADM TL-SF1008D; SW-SOP TL-SF1005D V14.0. AP-ADM WA830RE .2; AP-SOP MW325R .66, sin DHCP local. SRV-01 .10 fijo, gateway.1,DNS.10, dominio tecno.test/TECNO. Todos los prefijos son192.168.50.x.
 
-Seguir las etapas en orden. Cada guía indica requisitos, procedimiento, resultado esperado y punto de detención.
+DHCP ADM .20–.49, SOP .80–.109, máscara255.255.255.192; relay en R-01 lado SOP hacia.10. Sin Internet/VLAN/NAT entre sectores. Grupos GG_Administracion/GG_Soporte, cuentas adm01/02 y sop01/02/03, carpetas Administracion/Soporte/Comun y unidades A/S/Z. Ocho cables, host/VM comparten un enlace.
 
-| Etapa | Documento | Resultado que habilita continuar |
-|---|---|---|
-| 00 | [Preparación y revisión de capacidades](docs/00-preparacion.md) | Modelos, firmware, acceso y capacidades registrados |
-| 01 | [Armado físico](docs/01-armado-fisico.md) | Cables etiquetados y LAN separadas |
-| 02 | [R-01 y prueba de routing](docs/02-routers.md) | G1: rutas de ida y vuelta sin NAT verificadas |
-| 03 | [AP Administración](docs/03-ap-administracion.md) | WA830RE en puente y DHCP apagado |
-| 04 | [AP Soporte](docs/04-ap-soporte.md) | MW325R por LAN/Wi-Fi y DHCP apagado |
-| 05 | [Virtualización e instalación](docs/05-virtualizacion.md) | Server virtual visible desde las dos LAN |
-| 06 | [AD DS y DNS](docs/06-dominio-dns.md) | Dominio y registros internos operativos |
-| 07 | [DHCP y relay](docs/07-dhcp-relay.md) | G2: concesiones correctas en las dos LAN |
-| 08 | [Usuarios y permisos](docs/08-usuarios-permisos.md) | Cinco cuentas y matriz de acceso aplicada |
-| 09 | [Clientes y móviles](docs/09-clientes-moviles.md) | Dominio y SMB desde ambos sectores |
-| 10 | [GPO](docs/10-gpo.md) | Políticas aplicadas y comprobadas |
-| 11 | [Intranet IIS](docs/11-intranet.md) | Servicio web por nombre desde ambas LAN |
-| 12 | [Monitoreo y seguridad](docs/12-monitoreo.md) | Tráfico, eventos y disponibilidad documentados |
-| 13 | [Packet Tracer](docs/13-packet-tracer.md) | Simulación coherente con el montaje |
-| 14 | [Pruebas y cierre](docs/14-pruebas-entrega.md) | Evidencia real y entrega final |
+## Detalle por etapa e historia
 
-## Referencias compartidas
+Las guías conservan cortes históricos: para reconstruir seguir la guía integral actual.
 
-- [Arquitectura, IP, rutas y puertos](docs/arquitectura.md).
-- [Inventario completo y materiales](docs/inventario.md).
-- [Estado vigente y lista de avance](docs/estado.md).
-- [Criterios de aceptación de la consigna](docs/requisitos.md).
-- [Diagnóstico y recuperación](docs/diagnostico.md).
-- [Decisiones vigentes](docs/decisiones.md) y [fuentes oficiales](docs/fuentes.md).
-- [PDF original del TFI](consigna/TFI-Redes-2026.pdf).
+| Etapa | Documentos |
+|---|---|
+| Preparación/cables | [00](docs/00-preparacion.md), [01](docs/01-armado-fisico.md) |
+| Router/AP | [02](docs/02-routers.md), [03](docs/03-ap-administracion.md), [04](docs/04-ap-soporte.md) |
+| Hyper-V/AD/DHCP | [05](docs/05-virtualizacion.md), [06](docs/06-dominio-dns.md), [07](docs/07-dhcp-relay.md) |
+| Permisos/clientes/GPO | [08](docs/08-usuarios-permisos.md), [09](docs/09-clientes-moviles.md), [10](docs/10-gpo.md) |
+| IIS/monitoreo/PT/entrega | [11](docs/11-intranet.md), [12](docs/12-monitoreo.md), [13](docs/13-packet-tracer.md), [14](docs/14-pruebas-entrega.md) |
 
-## Para agentes
+## Evidencia y alcance
 
-Leer [AGENTS.md](AGENTS.md) y usar el [prompt de inicio](prompts/iniciar-agente.md). Las guías son neutrales: no hay nombres de integrantes ni tareas asignadas. No ejecutar configuraciones por el solo hecho de leerlas. Registrar hechos y evidencia mediante las [plantillas](plantillas/resultado.md).
+[Consigna](consigna/TFI-Redes-2026.pdf), [criterios](docs/requisitos.md), [evidencias](evidencias/README.md), [fuentes](docs/fuentes.md), [decisiones](docs/decisiones.md), [respaldos](docs/respaldos-recuperacion.md), [actualización](sesiones/2026-12-03-guia-integral.md).
 
-El repositorio se reorganizó desde cero para esta topología. Los informes, imágenes y guías de variantes anteriores no forman parte del contenido vigente. El historial Git se conserva; ningún resultado físico previo se da por demostrado para este diseño.
+Aprobar no elimina límites técnicos: gateway WAN provisional, causa DHCP/USB sin demostrar, recuperación aislada sin ensayo documentado. Los modelos Cisco son equivalencias: no prueban firmware real ni dominio Windows. La imagen conserva rótulos originales por pedido del autor; diagramas anteriores son históricos.
 
-## Qué puede usar el equipo ahora
+## Colaborar y comprobar
 
-DHCP ADM .20–.49 y SOP .80–.109/26, DNS .10, dominio tecno.test/TECNO. Usuarios adm01/adm02 y sop01/02/03; carpetas Administracion/Soporte/Comun, GPO A/S/Z y bloqueo5min con pruebas de clientes informadas. Clientes definitivos ingresaron al dominio y comprobaron permisos/unidades; móviles y monitoreo completados con los límites del registro C01–C20. Simulación e informe final pendientes, HTML gpresult y anexos por reunir. Claves por archivo privado, no en repositorio público. [Respaldos y límites de recuperación](docs/respaldos-recuperacion.md).
+Leer [AGENTS](AGENTS.md), [CONTRIBUTING](CONTRIBUTING.md), [seguridad](SECURITY.md). No publicar claves/discos en Git. Ejecutar:
+
+~~~text
+python scripts/verificar_documentacion.py
+~~~
+
+Revisa enlaces/coherencia documental, no certifica equipos.

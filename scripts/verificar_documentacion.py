@@ -45,7 +45,7 @@ for name, scope in plan['dhcp'].items():
         errors.append(f'Pool incluye IP fija: {name}')
     if ip.ip_address(scope['gateway']) not in nets[name]:
         errors.append(f'Gateway fuera de ámbito: {name}')
-if plan['cables_en_uso'] is not None or plan['cables_base_esperados_con_SW_SOP'] != 5 or plan['internet'] or plan['nat_entre_lans']:
+if plan['cables_en_uso'] != 8 or plan['cables_base_esperados_con_SW_SOP'] != 5 or plan['internet'] or plan['nat_entre_lans']:
     errors.append('Plan distinto del diseño seleccionado')
 if set(nets) != {'administracion', 'soporte'}:
     errors.append('La prueba R-01 requiere exactamente dos segmentos')
@@ -71,7 +71,7 @@ for cliente, sector in [('PC-ADM', 'administracion'), ('PC-SOP-temporal', 'sopor
 pdf = root/'consigna/TFI-Redes-2026.pdf'
 if hashlib.sha256(pdf.read_bytes()).hexdigest() != 'a34798c82e292025a1b6c62512e62feb688a7e18d3003e7a9bfa684232f75818':
     errors.append('El PDF difiere del original registrado')
-image = root/'docs/diagramas/topologia-r01.svg'
+image = root/'docs/diagramas/topologia-final.png'
 if not image.is_file() or image.stat().st_size < 1000:
     errors.append('Falta la imagen seleccionada')
 if errors:

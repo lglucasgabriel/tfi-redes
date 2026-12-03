@@ -1,3 +1,11 @@
+# Arquitectura de referencia03/12/2026
+
+Prevalece [guía integral](guia-completa-desde-cero.md) e [imagen final](diagramas/topologia-final.png). SW-ADM TL-SF1008D: routerWAN,host/VM,AP ydosclientes LAN. SW-SOP TL-SF1005DV14.0: routerLAN,AP porLAN yclienteUSB; otrocliente y móvil porWi-Fi. Total8cables, sin enlace directo entre switches. Host y VM comparten cable, no confundirlos con cliente ADM distinto.
+
+IPs fijas .1/.65router,.2/.66AP,.10server. Host/clientesDHCP; .11solo reserva histórica. Relay en R-01,noAP. [Límites actuales](estado.md).
+
+## Historial arquitectónico
+
 # Arquitectura en implementación experimental — R-01
 
 Actualizado: 30/11/2026. Dos LAN, un router físico y dos AP. **Clientes y móviles funcionaron en pruebas integradas, con recuperación de incidente DHCP; G1 conserva tabla efectiva/gateway pendiente**. La migración fue autorizada como prueba controlada; el diseño anterior se conserva en Git y en [el registro histórico](historial-router-dos-lan-transito.md). No se declara infraestructura final validada.

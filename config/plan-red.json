@@ -93,7 +93,7 @@
       "F7D5301 v1",
       "MT882"
     ],
-    "SW-SOP": "switch_no_administrable_operativo_informado_modelo_pendiente"
+    "SW-SOP": "TP-Link TL-SF1005D V14.0"
   },
   "seguridad_router": {
     "spi_ipv4": false,
@@ -249,13 +249,13 @@
     "Services"
   ],
   "cables_base_historicos_sin_SW_SOP": 4,
-  "cables_en_uso": null,
+  "cables_en_uso": 8,
   "cables_base_esperados_con_SW_SOP": 5,
-  "conteo_cables": "pendiente_relevar_nuevo_switch_y_PC_companeros",
+  "conteo_cables": "5_ADM_3_SOP_distribucion_final_autor",
   "SW_SOP": {
     "agregado_informado": true,
     "uplink_previsto": "LAN_WR850N",
-    "modelo": null,
+    "modelo": "TL-SF1005D V14.0",
     "puertos_y_pruebas": "funcionamiento_informado_puertos_pendientes"
   },
   "incidente_DHCP": {
@@ -281,5 +281,6 @@
       "media_ms": 27.3,
       "alcance": "peticion_HTTP_ventana_breve_no_uptime_continuo"
     }
-  }
+  },
+  "materiales_url": "https://drive.google.com/drive/folders/1jgM7qzmVINbLCN7BwLxqsdwYbgqPV9tF?usp=sharing"
 }
