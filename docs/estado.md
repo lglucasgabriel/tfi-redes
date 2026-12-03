@@ -1,3 +1,13 @@
+# Actualización03/12/2026
+
+TFI **aprobado con8**, informado por autor. [Guía integral](guia-completa-desde-cero.md), [Packet Tracer](practicas-packet-tracer.md), [servidor/materiales](servidor-compartido.md).
+
+SW-SOP identificado TL-SF1005DV14.0 por etiqueta; montaje final con dosclientes ADM LAN, unSOP LAN yotroSOP Wi-Fi,8cables contando host/VM una vez. Simulación ajustada/practicada posteriormente; documentación/pruebas/copia de servidor enlazadas enDrive según autor, no inspeccionadas remotamente aquí.
+
+gpresult de usuario revisado posteriormente para informe; no prueba completa de TFI-Equipos en todos. Persisten tabla/gateway WAN.10 provisional, causa raíz de conflictos USB/DHCP, controles AP-SOP no completamente observados y restauración aislada no probada. Aprobación académica no cierra esas cuestiones.
+
+## Registro histórico30/11 (pendientes de entrega de esa fecha no son estado actual)
+
 # Estado de implementación — cierre de pruebas del 30/11/2026
 
 **Clientes de dominio, permisos, unidades, intranet y móviles probados; monitoreo y captura analizados; respaldo actualizado informado.** El informe PDF y el .pkt no están entregados en este repositorio. Se conservan limitaciones de routing/firmware y seguimiento del conflicto DHCP: no declarar cumplimiento total sin revisar la consigna y los pendientes.

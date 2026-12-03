@@ -52,3 +52,7 @@ La [sesión Server](../sesiones/2026-11-29-server-ad-dhcp.md) precisa hechos y p
 - D28: conservar capturas Pktmon512bytes y analizarlas con Wireshark; reconocer truncamiento, duplicación y named pipe sin confundirlo con escritura de archivo.
 - D29: respaldo nuevo GPO/DHCP y exportación completa a destino distinto; operador informó exportación guardada, sin restauración ensayada. No sobrescribir copia nocturna ni eliminar AVHDX.
 - D30: bloqueo temporal de IP solo explicado para ensayo; no se confirmó ejecución y no se da por control aplicado.
+
+## Prioridad03/12/2026
+
+Guía actual: docs/guia-completa-desde-cero.md (desde raíz). SW-SOP identificado TL-SF1005DV14;8cables según topología final suministrada. TFI aprobado con8 informado. Drive autorizado con materiales/copiaDC; no inspección/restauración verificada. Imagen incluye rótulos originales por pedido expreso, prosa genérica sin nuevos secretos. Registros anteriores conservados como históricos; sus pendientes de modelo/entrega no prevalecen. No cerrar limitaciones técnicas por aprobación académica.

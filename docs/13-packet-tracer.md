@@ -1,3 +1,9 @@
+# Packet Tracer: guía actual
+
+**[Construcción, configuración y prácticas](practicas-packet-tracer.md)** e [imagen final](diagramas/topologia-final.png). El modelo se ajustó y practicó después del registro histórico. SW-SOP es switch externo TL-SF1005D real, no switch interno delWR850N ni tercer equipo. [Drive](servidor-compartido.md) enlaza materiales del autor sin inventario remoto comprobado. No se añadió binario .pkt aGit aquí.
+
+## Preparación histórica (sustituida por guía actual)
+
 # 13 Packet Tracer — representación de R-01
 
 El archivo final no fue suministrado ni validado para esta variante. Crear/actualizar una simulación con un router, dos segmentos /26, dos AP, un switch externo ADM y otro switch externo SOP ya incorporado, más servicios simulables. Diagrama actual en [SVG](diagramas/topologia-r01.svg).
